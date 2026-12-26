@@ -1,7 +1,7 @@
 """Before you pay a judge for a whole run: does it agree with a human? Tested on the blog team's 640 published votes.
 
     python replicate/calibrate_judge.py --recogniser openai/clip-vit-base-patch16         # free, local
-    python replicate/calibrate_judge.py --judge accounts/fireworks/models/kimi-k3p1-pro --groups 20
+    python replicate/calibrate_judge.py --judge accounts/fireworks/models/kimi-k3p1-pro --groups 20 --pay    # billed
 
 The number to read: of all pairs of tries at the SAME request that the human scored differently, how often does the
 judge put the same one first? 0.50 is a coin. The recognisers reach 0.61 to 0.65 (guide 04). A judge that is not
@@ -37,11 +37,14 @@ def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--judge")
     p.add_argument("--recogniser")
+    p.add_argument("--pay", action="store_true", help="yes, I accept that the judge is billed")
     p.add_argument("--groups", type=int, default=80)
     p.add_argument("--workers", type=int, default=4)
     args = p.parse_args(argv)
     if bool(args.judge) == bool(args.recogniser):
         p.error("give either --judge or --recogniser")
+    if args.judge and not args.pay:
+        p.error("--judge calls a paid model: add --pay if you want that")
     path = wcfw.ROOT / "runs/round01.jsonl"
     if not path.exists():
         path.parent.mkdir(parents=True, exist_ok=True)

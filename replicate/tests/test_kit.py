@@ -15,7 +15,7 @@ sys.path.insert(0, str(HERE.parent))
 import s3_sft_data  # noqa: E402
 import s5_rl  # noqa: E402
 import s6_compare  # noqa: E402
-from wcfw import advantages, task  # noqa: E402
+from wcfw import advantages, freerun, task  # noqa: E402
 from wcfw.reward import GroupJudge, combine, paint, read_ranking  # noqa: E402
 
 GOOD = "wash vermilion 70 15 351 190 323 271 256 305 189 271 161 190 189 109 256 75 323 109\nstroke umber 3 70 10 256 322 246 370 266 425 252 475"
@@ -172,7 +172,7 @@ class FakeServer:
 
     async def answer(self, prompt, **kwargs):
         self.prompts.append((list(prompt), kwargs))
-        ids = self.tokenizer.encode(f"<|message_model|><|content_text|>{self.rng.choice(self.replies)}<|end_message|><|content_model_end_sampling|>", add_special_tokens=False)
+        ids = self.tokenizer.encode(f"{self.rng.choice(self.replies)}<|end_message|><|content_model_end_sampling|>", add_special_tokens=False)
         return [SimpleNamespace(text="", full_tokens=list(prompt) + ids, prompt_len=len(prompt), finish_reason="stop", completion_len=len(ids), inference_logprobs=[-0.5] * len(ids), sampling_logprobs=[-0.5] * len(ids), logprobs_echoed=False, routing_matrices=None, top_sampling_references=None, sampling_mask_references=None, sample_extra_references=None)]
 
     def save_weights_for_sampler(self, name):
@@ -233,11 +233,15 @@ def test_the_whole_loop_runs_against_a_fake_server(tmp_path, monkeypatch, judged
     monkeypatch.setattr(loop, "_make_service", lambda *_: server)
     monkeypatch.setattr(loop, "_router_replay_enabled", lambda *_, **__: False)
     monkeypatch.setattr(reward, "openai_judge", fake_judge)
+    closed, sessions = [], iter([[], [], [{"name": "ts-new", "baseModel": task.BASE_MODEL}]])
+    monkeypatch.setattr(freerun, "open_sessions", lambda: next(sessions))
+    monkeypatch.setattr(freerun, "close_session", closed.append)
     monkeypatch.setattr(reward, "Recogniser", StandIn)
     monkeypatch.chdir(tmp_path)
     run = tmp_path / "rl"
-    result = s5_rl.main(["--run-dir", str(run), "--smoke", "--init", "me/run-1/step-5", "--workers", "2"] + (["--judge"] if judged else []))
+    result = s5_rl.main(["--run-dir", str(run), "--smoke", "--init", "me/run-1/step-5", "--workers", "2"] + (["--judge", "--pay"] if judged else []))
 
+    assert closed == ["ts-new"] and freerun.latest(run) == ("wc-state-step-2", 2)
     assert result["steps"] == 2 and server.steps == 2 and server.loaded == ["me/run-1/step-5"]
     assert server.made["training_tier"] == "free" and server.made["rank"] == 32 and server.made["base_model"] == task.BASE_MODEL
     tries = [json.loads(line) for line in open(run / "tries.jsonl")]
@@ -251,41 +255,69 @@ def test_the_whole_loop_runs_against_a_fake_server(tmp_path, monkeypatch, judged
     data = [d for batch, name, _ in server.trained for d in batch]
     assert {name for _, name, _ in server.trained} == {"ppo"} and data
     prompt = tokenizer.decode(server.prompts[0][0])
-    assert prompt.count("Thinking effort level: 0<|end_message|>") == 1 and prompt.endswith("<|end_message|>")
-    assert server.prompts[0][1]["max_tokens"] == 660 and server.prompts[0][1]["temperature"] == 1.0
+    assert prompt.count("Thinking effort level: 0<|end_message|>") == 1 and prompt.endswith("<|end_message|><|message_model|><|content_text|>")
+    assert server.prompts[0][1]["max_tokens"] == 640 and server.prompts[0][1]["temperature"] == 1.0
     for d in data:
         adv, mask = list(d.loss_fn_inputs["advantages"].data), list(d.loss_fn_inputs.get("loss_mask", d.loss_fn_inputs.get("weights", d.loss_fn_inputs["advantages"])).data)
         assert len(adv) == len(mask) > 500 and not any(adv[:500])  # nothing acts on the request
 
 
-def test_sampling_script_against_a_fake_server(monkeypatch):
-    sdk = pytest.importorskip("fireworks.training.sdk")
-    from training.utils import load_tokenizer
+def test_sampling_script_paints_scores_and_goes_on_where_it_stopped(tmp_path, monkeypatch):
+    import contextlib
 
     import s2_sample
 
+    asked = []
+
+    class Run(contextlib.AbstractContextManager):
+        def sample(self, rows, k, max_tokens, threads):
+            for row in rows:
+                asked.append(row["thing"])
+                yield row, [GOOD, ""][:k]
+
+        def __exit__(self, *_):
+            return None
+
+    monkeypatch.setattr(s2_sample, "Recogniser", StandIn)
+    monkeypatch.setattr(s2_sample, "CHUNK", 2)
+    out = str(tmp_path / "{split}.jsonl")
+    s2_sample.main(["--split", "test", "--k", "2", "--limit", "2", "--workers", "1", "--out", out], run=Run())
+    got = s2_sample.main(["--split", "test", "dev", "--k", "2", "--limit", "3", "--workers", "1", "--out", out], run=Run())
+    assert asked[:3] == ["crocodile", "cup", "diamond"] and len(asked) == 6
+    assert [(r["tries"], r["things"], r["painted"]) for r in got] == [(6, 3, 0.5), (6, 3, 0.5)]
+    assert json.loads(open(tmp_path / "test.jsonl").readline())["program"] == GOOD
+
+
+def test_the_reply_is_opened_for_the_model_and_read_back():
+    from training.utils import load_tokenizer
+
+    from wcfw.opened import renderer_for
+
     tokenizer = load_tokenizer(task.TOKENIZER)
-    ids = tokenizer.encode(f"<|message_model|><|content_text|>{GOOD}<|end_message|><|content_model_end_sampling|>", add_special_tokens=False)
-    cut = tokenizer.encode(f"<|message_model|><|content_text|>{GOOD}", add_special_tokens=False)
-    opened = []
+    opened = renderer_for(tokenizer, task.TOKENIZER, task.RENDERER)
+    from training.renderer import get_text_content
+    from training.utils.rl.rollout.renderer import model_input_to_token_ids
 
-    class Service:
-        def __init__(self, **_):
-            pass
+    messages = task.rows("test", every_wording=False)[0]["messages"]
+    prompt = model_input_to_token_ids(opened.build_generation_prompt(messages))
+    ids = tokenizer.encode(GOOD + "<|end_message|><|content_model_end_sampling|>", add_special_tokens=False)
+    read = lambda x: get_text_content(opened.parse_response(x)[0])  # noqa: E731
+    assert read(ids) == GOOD and opened.parse_response(ids)[1].is_clean and read(ids[:-2]) == ""
+    # what SFT trains on is, token for token, what sampling produces
+    whole, weights = opened.build_supervised_example([*messages, {"role": "assistant", "content": GOOD}])
+    assert [t for c in whole.chunks for t in c.tokens] == prompt + ids and int(weights.sum()) == len(ids) + 2
 
-        def create_sampling_client(self, **kwargs):
-            opened.append(kwargs)
-            answer = Done(SimpleNamespace(sequences=[SimpleNamespace(tokens=ids), SimpleNamespace(tokens=cut)]))
-            return SimpleNamespace(sample=lambda prompt, num_samples, sampling_params: answer, close=lambda: None)
 
-    monkeypatch.setenv("FIREWORKS_API_KEY", "test-key")
-    monkeypatch.setattr(sdk, "FiretitanServiceClient", Service)
-    rows = task.rows("test", every_wording=False)[:2]
-    got = list(s2_sample.sample(rows, 2, None, task.RENDERER, 660, 2))
-    assert opened[0]["base_model"] == task.BASE_MODEL and [row["thing"] for row, _ in got] == ["crocodile", "cup"]
-    records = [r for r, _ in s2_sample.score(got, StandIn("", task.labels()[1]), 1)]
-    assert [r["painted"] for r in records] == [True, False, True, False]  # a reply cut off by the limit paints nothing
-    assert records[0]["program"] == GOOD
+def test_nothing_can_be_paid_by_accident():
+    import calibrate_judge
+
+    with pytest.raises(SystemExit):
+        s5_rl.parse(["--run-dir", "x", "--judge"])
+    with pytest.raises(SystemExit):
+        calibrate_judge.main(["--judge", "x"])
+    code = "".join(p.read_text() for p in HERE.parent.rglob("*.py") if "tests" not in p.parts)
+    assert '"paid"' not in code and "deployment" not in "".join(l for l in code.splitlines() if "create" in l)
+    assert s5_rl.config_of(s5_rl.parse(["--run-dir", "x"]), [{}]).training_tier == "free"
 
 
 def test_calibration_counts_pairs(monkeypatch, tmp_path):
@@ -306,4 +338,4 @@ def test_calibration_counts_pairs(monkeypatch, tmp_path):
 
     monkeypatch.setattr(c.wcfw, "ROOT", tmp_path)
     monkeypatch.setattr(c, "openai_judge", judge)
-    assert c.main(["--judge", "x", "--workers", "1"]) == (0.5, 6)
+    assert c.main(["--judge", "x", "--pay", "--workers", "1"]) == (0.5, 6)

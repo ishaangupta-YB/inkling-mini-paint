@@ -1,0 +1,55 @@
+"""Step 4: supervised fine-tuning on the free tier, with Fireworks' own recipe.
+
+    python replicate/s4_sft.py data/sft.jsonl --run-dir runs/sft
+
+A tenth of the rows (at most 100) is held back to watch the loss on examples it does not train on. Prints the training
+checkpoint that step 5 starts from, and frees the slot. Rank and alpha must stay the same in step 5.
+"""
+import argparse
+import json
+import logging
+import os
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent))
+from wcfw import freerun, task  # noqa: E402
+
+
+def config_of(args):
+    from training.recipes.sft_loop import Config
+    from training.utils import WandBConfig
+
+    return Config(
+        serverless=True, training_tier="free", close_session_on_exit=True, log_path=str(Path(args.run_dir).resolve()),
+        base_model=task.BASE_MODEL, tokenizer_model=task.TOKENIZER, renderer_name="inkling2_disable_thinking", dataset=str(Path(args.data).resolve()),
+        epochs=args.epochs, batch_size=args.batch, learning_rate=args.lr, warmup_steps=5, weight_decay=0.01, grad_clip_norm=1.0,
+        lora_rank=args.rank, lora_alpha=args.alpha, max_seq_len=4096, eval_auto_carveout=True, dcp_save_interval=20, wandb=WandBConfig(entity=None, project="watercolor"),
+    )  # fmt: skip
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("data")
+    p.add_argument("--run-dir", default="runs/sft")
+    p.add_argument("--epochs", type=int, default=2)
+    p.add_argument("--batch", type=int, default=16)
+    p.add_argument("--lr", type=float, default=1e-4)
+    p.add_argument("--rank", type=int, default=32)
+    p.add_argument("--alpha", type=int, default=32)
+    args = p.parse_args(argv)
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s", datefmt="%H:%M:%S")
+    freerun.key()
+    os.environ["FIREWORKS_TRAINING_TIER"] = "free"
+    from training.recipes import sft_loop
+    from training.utils.progress import run_with_progress
+
+    with freerun.slot():
+        result = dict(run_with_progress(sft_loop.main, config_of(args), run_dir=args.run_dir, method="sft", title="Watercolor SFT"))
+    Path(args.run_dir, "result.json").write_text(json.dumps(result, indent=1, default=str))
+    print(json.dumps(result, indent=1, default=str))
+    return result
+
+
+if __name__ == "__main__":
+    main()

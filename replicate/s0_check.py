@@ -34,11 +34,12 @@ if __name__ == "__main__":
     for split in ("train", "dev", "test", "wide"):
         print(f"{split:6} {len(task.things(split)):4} things, {len(task.rows(split)):4} wordings")
     try:
-        from training.utils import build_renderer, load_tokenizer
+        from training.utils import load_tokenizer
         from training.utils.rl.rollout.renderer import model_input_to_token_ids
+        from wcfw.opened import renderer_for
 
         tokenizer = load_tokenizer(task.TOKENIZER)
-        renderer = build_renderer(tokenizer, task.TOKENIZER, task.RENDERER, load_image_processor=False)
+        renderer = renderer_for(tokenizer, task.TOKENIZER, task.RENDERER)
         ids = model_input_to_token_ids(renderer.build_generation_prompt(task.rows("test")[0]["messages"]))
         print(f"\nOne request is {len(ids)} tokens. Its end, as the model sees it:\n...{tokenizer.decode(ids)[-260:]}")
     except ImportError:

@@ -6,6 +6,8 @@ About the blog [Training Inkling 2 small to generate multimedia poem cards](http
 
 ![Eight tries at a backpack](figures/one_group.png)
 
+**Status:** the untrained model reproduces the blog's starting point on Fireworks (0.2353 against 0.2341), at $0. Training is next; progress is recorded in `results/`.
+
 ## Read in this order
 
 | | What | Time |
@@ -24,24 +26,32 @@ About the blog [Training Inkling 2 small to generate multimedia poem cards](http
 1. **RL is "more of what beat its siblings".** Eight tries, score each, compare with the group's average, nudge.
 2. **The result is real, and it hit a wall**: 23% → 64% of unseen things recognised, flat from round 13 on.
 3. **The blog's formula is not what the main stage used**, there is no DPO in the published pipeline, and the RL part needs no images.
-4. **Fireworks trains this exact model, free of charge on its free tier**, and it trains layers the blog had to freeze.
+4. **Fireworks trains this exact model for free**, if you sample only inside your own open run. The kit does that and cannot switch to paid by itself.
 5. **Fix the test before you chase the score.** 34 things cannot show a gain under about 6 points.
 
-## Start the kit
+## Run it
 
 ```bash
-bash replicate/setup.sh
+bash replicate/setup.sh && source .venv/bin/activate
 ```
 
 ```bash
-source .venv/bin/activate && python replicate/s0_check.py
+python replicate/s0_check.py
 ```
 
 ```bash
-python -m pytest replicate/tests -q
+python replicate/pipeline.py prepare
 ```
 
-The rest is in [guide 5](guide/05-replicate-on-fireworks.md). No step before number 1 `--expand` needs a key or costs anything.
+```bash
+python replicate/pipeline.py train
+```
+
+```bash
+python replicate/pipeline.py finish
+```
+
+`s0_check.py` needs no key. The rest needs `FIREWORKS_API_KEY`, runs on the free tier and can be stopped and restarted. What each part does, how long it takes and what to expect: [guide 5](guide/05-replicate-on-fireworks.md). What it has cost: `python replicate/bill.py`.
 
 ## What is where
 
@@ -50,7 +60,8 @@ The rest is in [guide 5](guide/05-replicate-on-fireworks.md). No step before num
 | `guide/` | The explanations |
 | `explainer/` | The interactive page |
 | `learn/` | A one-file GRPO you can read in one sitting |
-| `replicate/` | The Fireworks kit and its tests |
+| `replicate/` | The Fireworks kit, its data and its tests |
+| `results/` | What has been run, and the numbers |
 | `figures/` | Charts, and the scripts and numbers behind them |
 | `research_notes/` | Raw research with sources |
 

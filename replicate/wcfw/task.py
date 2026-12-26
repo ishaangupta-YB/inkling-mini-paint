@@ -18,7 +18,7 @@ import common  # noqa: E402
 
 BASE_MODEL = "accounts/fireworks/models/inkling-2-small"
 TOKENIZER = "thinkingmachines/Inkling-2-Small"
-RENDERER = "inkling2_disable_thinking"  # effort 0, as the blog sampled; "inkling2" lets the model think (an experiment)
+RENDERER = "inkling2_disable_thinking"  # effort 0 and the reply opened (opened.py), as the blog sampled
 MAX_NEW_TOKENS = 640
 VIEWS = wcfw.ROOT / "replicate/data/extra_views.json"  # written by s1_prompts.py --expand
 CLOSE = {  # train things that are nearly a held-out thing under another name: left out of training

@@ -4,61 +4,30 @@
     python replicate/s2_sample.py --split test --k 8 --examiner test --out runs/base-test.jsonl
     # raw material for SFT: 16 tries of every training request, scored by the reward's recogniser
     python replicate/s2_sample.py --split train --k 16 --out runs/base-train.jsonl
-    # a checkpoint (the path that training printed)
+    # a trained model: the TRAINING checkpoint that steps 4 and 5 report
     python replicate/s2_sample.py --split dev --k 8 --examiner test --checkpoint <account>/<run-id>/<name> --out runs/x-dev.jsonl
 
-Sampling without a training run is billed: roughly $0.40 per 1,000 tries at $0.30 / $1.00 per million tokens.
+Not billed: everything is sampled from a snapshot inside a free-tier run (wcfw/freerun.py). Several files at once share one
+run, which saves the minutes it takes to open:  --split test wide dev --out runs/base-{split}.jsonl
+Stopped half-way? The same command goes on where it stopped (--fresh begins again).
 """
 import argparse
 import json
 import os
 import sys
-from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-import wcfw  # noqa: E402
 from wcfw import task  # noqa: E402
 from wcfw.reward import REWARD_MODEL, TEST_MODEL, Recogniser, combine, paint, painters  # noqa: E402
 
-
-def text_of(renderer, tokens):
-    from training.renderer import get_text_content
-
-    return get_text_content(renderer.parse_response(list(tokens))[0])
+CHUNK = 25  # requests sampled, painted, scored and written together: what a crash can lose
 
 
-def sample(rows, k, checkpoint, renderer_name, max_tokens, threads):
-    """-> [(row, [reply, ...])]: temperature 1 and top_p 1, as the blog's test."""
-    from fireworks.training.sdk import FiretitanServiceClient, types
-    from training.utils import build_renderer, load_tokenizer
-
-    tokenizer = load_tokenizer(task.TOKENIZER)
-    renderer = build_renderer(tokenizer, task.TOKENIZER, renderer_name, load_image_processor=False)
-    service = FiretitanServiceClient(api_key=os.environ["FIREWORKS_API_KEY"], base_url="https://api.fireworks.ai/training/v1/serverless")
-    which = {"model_path": checkpoint} if checkpoint else {"base_model": task.BASE_MODEL}
-    sampler = service.create_sampling_client(tokenizer=tokenizer, **which)
-    params = types.SamplingParams(max_tokens=max_tokens, temperature=1.0, top_p=1.0, stop=renderer.get_stop_sequences())
-
-    def one(row):
-        result = sampler.sample(prompt=renderer.build_generation_prompt(row["messages"]), num_samples=k, sampling_params=params).result()
-        return row, [text_of(renderer, s.tokens or []) for s in result.sequences]
-
-    try:
-        with ThreadPoolExecutor(threads) as pool:
-            for i, got in enumerate(pool.map(one, rows), 1):
-                if i % 20 == 0:
-                    print(f"  sampled {i} of {len(rows)} requests", flush=True)
-                yield got
-    finally:
-        sampler.close()
-
-
-def score(got, recogniser, workers):
-    """Paints and scores: one record a try."""
+def score(got, recogniser, pool):
+    """Paints and scores: one (record, picture) a try."""
     jobs = [(row, k, reply) for row, replies in got for k, reply in enumerate(replies)]
-    with painters(workers) as pool:
-        painted = list(pool.map(paint, [reply for _, _, reply in jobs], chunksize=4))
+    painted = list(pool.map(paint, [reply for _, _, reply in jobs], chunksize=4))
     fine = [i for i, p in enumerate(painted) if p.ok]
     reads = dict(zip(fine, recogniser.score([painted[i].image() for i in fine], [jobs[i][0]["thing"] for i in fine])))
     for i, ((row, k, reply), p) in enumerate(zip(jobs, painted)):
@@ -66,33 +35,62 @@ def score(got, recogniser, workers):
         yield {"thing": row["thing"], "ask": row["ask"], "split": row["split"], "k": k, "painted": p.ok, "why": p.why, **r, "slips": p.slips, "steps": p.steps, "reward": combine(p, r["recognised"], None), "program": p.program, "reply": reply}, p.png
 
 
-if __name__ == "__main__":
+def report(path, name):
+    records = [json.loads(line) for line in open(path)]
+    n = max(1, len(records))
+    result = {"file": str(path), "examiner": name, "tries": len(records), "things": len({r["thing"] for r in records}), "painted": round(sum(r["painted"] for r in records) / n, 4), "read": round(sum(r["read"] for r in records) / n, 4), "reward": round(sum(r["reward"] for r in records) / n, 4)}
+    print(json.dumps(result), flush=True)
+    return result
+
+
+def main(argv=None, run=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--split", choices=("train", "dev", "test", "wide"), required=True)
+    p.add_argument("--split", nargs="+", choices=("train", "dev", "test", "wide"), required=True)
     p.add_argument("--k", type=int, default=8)
-    p.add_argument("--checkpoint", help="sampler checkpoint path; leave out for the model as released")
+    p.add_argument("--checkpoint", help="TRAINING checkpoint; leave out for the model as released")
     p.add_argument("--examiner", choices=("reward", "test"), default="reward", help="test: the blog's SigLIP2-base")
     p.add_argument("--renderer", default=task.RENDERER, help="inkling2 lets the model think first (raise --max-tokens)")
-    p.add_argument("--max-tokens", type=int, default=task.MAX_NEW_TOKENS + 20, help="20 more than the blog: here the model also writes its two header tokens")
-    p.add_argument("--limit", type=int)
+    p.add_argument("--max-tokens", type=int, default=task.MAX_NEW_TOKENS)
+    p.add_argument("--limit", type=int, help="only the first N requests of a split")
     p.add_argument("--threads", type=int, default=16)
     p.add_argument("--workers", type=int, default=max(1, (os.cpu_count() or 2) - 1))
-    p.add_argument("--pictures", help="also save every painting in this folder")
-    p.add_argument("--out", required=True)
-    args = p.parse_args()
-    rows = task.rows(args.split, every_wording=args.split == "train")[: args.limit]
+    p.add_argument("--pictures", help="also save every painting in this folder ({split} is filled in)")
+    p.add_argument("--fresh", action="store_true")
+    p.add_argument("--out", required=True, help="{split} is filled in")
+    args = p.parse_args(argv)
+    if len(args.split) > 1 and "{split}" not in args.out:
+        p.error("several splits need {split} in --out")
+    todo = []
+    for split in args.split:
+        out = Path(args.out.format(split=split))
+        out.parent.mkdir(parents=True, exist_ok=True)
+        if args.fresh:
+            out.unlink(missing_ok=True)
+        done = {json.loads(line)["ask"] for line in open(out)} if out.exists() else set()
+        rows = [r for r in task.rows(split, every_wording=split == "train")[: args.limit] if r["ask"] not in done]
+        todo.append((split, out, rows))
+    examiner = TEST_MODEL if args.examiner == "test" else REWARD_MODEL
     # the blog's own test uses the blog's own 359 labels, so that the number compares; the others see every label
-    labels = task.labels()[0 if args.split == "test" else 1]
-    recogniser = Recogniser(TEST_MODEL if args.examiner == "test" else REWARD_MODEL, labels)
-    Path(args.out).parent.mkdir(parents=True, exist_ok=True)
-    records = []
-    with open(args.out, "w") as out:
-        got = list(sample(rows, args.k, args.checkpoint, args.renderer, args.max_tokens, args.threads))
-        for record, png in score(got, recogniser, args.workers):
-            out.write(json.dumps(record, ensure_ascii=False) + "\n")
-            records.append(record)
-            if args.pictures and png:
-                Path(args.pictures).mkdir(parents=True, exist_ok=True)
-                (Path(args.pictures) / f"{record['thing'].replace(' ', '-')}-{record['k']}.png").write_bytes(png)
-    n = max(1, len(records))
-    print(f"{len(records)} tries | painted {sum(r['painted'] for r in records) / n:.3f} | read as the thing {sum(r['read'] for r in records) / n:.4f} | {recogniser.name} -> {args.out}")
+    eyes = {split: Recogniser(examiner, task.labels()[0 if split == "test" else 1]) for split, _, rows in todo if rows}
+    if eyes:
+        from wcfw.freerun import FreeRun
+
+        with painters(args.workers) as pool, (run or FreeRun(args.checkpoint, renderer_name=args.renderer)) as free:
+            for split, out, rows in todo:
+                for start in range(0, len(rows), CHUNK):
+                    got = list(free.sample(rows[start : start + CHUNK], args.k, args.max_tokens, threads=args.threads))
+                    records = list(score(got, eyes[split], pool))
+                    with open(out, "a") as file:  # a chunk is written whole or not at all
+                        file.write("".join(json.dumps(r, ensure_ascii=False) + "\n" for r, _ in records))
+                    print(f"{split}: {min(start + CHUNK, len(rows))} of {len(rows)} requests done", flush=True)
+                    if args.pictures:
+                        folder = Path(args.pictures.format(split=split))
+                        folder.mkdir(parents=True, exist_ok=True)
+                        for r, png in records:
+                            if png:
+                                (folder / f"{r['thing'].replace(' ', '-')}-{r['k']}.png").write_bytes(png)
+    return [report(out, examiner) for _, out, _ in todo]
+
+
+if __name__ == "__main__":
+    main()

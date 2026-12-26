@@ -30,15 +30,20 @@ def choose(records, keep, floor):
                 yield {"messages": [*task.row(thing, ask, "train")["messages"], {"role": "assistant", "content": r["program"]}]}
 
 
-if __name__ == "__main__":
+def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("scored", nargs="+")
     p.add_argument("--keep", type=int, default=2)
     p.add_argument("--floor", type=float, default=0.5)
     p.add_argument("--out", required=True)
-    args = p.parse_args()
+    args = p.parse_args(argv)
     records = [json.loads(line) for path in args.scored for line in open(path)]
     rows = list(choose(records, args.keep, args.floor))
     Path(args.out).write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows))
-    asks = len({(r["thing"], r["ask"]) for r in records})
-    print(f"{len(rows)} examples from {len({r['messages'][1]['content'] for r in rows})} of {asks} requests -> {args.out}")
+    result = {"examples": len(rows), "requests_with_an_example": len({r["messages"][1]["content"] for r in rows}), "requests": len({(r["thing"], r["ask"]) for r in records}), "tries": len(records)}
+    print(json.dumps(result), "->", args.out)
+    return result
+
+
+if __name__ == "__main__":
+    main()

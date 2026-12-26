@@ -25,10 +25,11 @@ class Task:
 
 def make_rollout_fn(setup, *, task: Task):
     from training.renderer import get_text_content
-    from training.utils import build_renderer
     from training.utils.rl.rollout import single_turn_renderer_rollout
 
-    renderer = build_renderer(setup.tokenizer, setup.tokenizer_id, task.renderer_name, load_image_processor=False)
+    from wcfw.opened import renderer_for
+
+    renderer = renderer_for(setup.tokenizer, setup.tokenizer_id, task.renderer_name)
     pool = painters(task.workers)
     one_at_a_time = asyncio.Lock()  # the recogniser is one model in this process
     judge = GroupJudge(task.judge, setup.completions_per_prompt) if task.judge else None

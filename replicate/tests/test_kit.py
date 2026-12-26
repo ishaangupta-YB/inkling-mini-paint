@@ -363,3 +363,16 @@ def test_a_plain_kill_runs_the_clean_up():
     finally:
         signal.signal(signal.SIGTERM, before)
     assert closed
+
+
+def test_a_stopped_sft_goes_on_from_its_last_save(tmp_path):
+    import types
+
+    import s4_sft
+
+    args = types.SimpleNamespace(data="x.jsonl", run_dir=str(tmp_path), epochs=2, batch=16, lr=1e-4, rank=32, alpha=32)
+    assert s4_sft.config_of(args).init_from_checkpoint is None
+    saves = {f"me/run-1/step-{n}": {"step": n, "cursor_state": {"data_consumed": n * 16, "resolved_ranges": [], "source_signature": None}} for n in (20, 40)}
+    (tmp_path / "dataloader.json").write_text(json.dumps({"schema_version": 3, "checkpoints": saves}))
+    config = s4_sft.config_of(args)
+    assert config.init_from_checkpoint == "me/run-1/step-40" and config.training_tier == "free"

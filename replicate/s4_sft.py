@@ -20,8 +20,11 @@ def config_of(args):
     from training.recipes.sft_loop import Config
     from training.utils import WandBConfig
 
+    found = freerun.latest(args.run_dir)  # stopped before? The full reference brings back weights, optimizer, step and place in the data
+    if found:
+        print(f"going on after step {found[1]}: {found[0]}", flush=True)
     return Config(
-        serverless=True, training_tier="free", close_session_on_exit=True, log_path=str(Path(args.run_dir).resolve()),
+        init_from_checkpoint=found[0] if found else None, serverless=True, training_tier="free", close_session_on_exit=True, log_path=str(Path(args.run_dir).resolve()),
         base_model=task.BASE_MODEL, tokenizer_model=task.TOKENIZER, renderer_name="inkling2_disable_thinking", dataset=str(Path(args.data).resolve()),
         epochs=args.epochs, batch_size=args.batch, learning_rate=args.lr, warmup_steps=5, weight_decay=0.01, grad_clip_norm=1.0,
         lora_rank=args.rank, lora_alpha=args.alpha, max_seq_len=4096, eval_auto_carveout=True, dcp_save_interval=20, wandb=WandBConfig(entity=None, project="watercolor"),

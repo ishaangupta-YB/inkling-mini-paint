@@ -39,10 +39,10 @@ The trap is evaluation: the obvious way to test the base model, or your finished
 | | The blog | This kit | Why |
 |---|---|---|---|
 | **What gets trained** | Attention only | Attention **and the experts** ([Fireworks' LoRA for Inkling 2](https://docs.fireworks.ai/models/serving-compatibility.md)) | The model makers' own study found attention-only LoRA clearly weaker, also in RL |
-| **Things to paint** | 225, each about 4 times by round 20 | **433**, in several wordings | Small prompt pools saturate early |
+| **Things to paint** | 225, each about 4 times by round 20 | **429**, in several wordings | Small prompt pools saturate early |
 | **Reward** | A judge's score, on a curve, in 7 levels | A **graded recogniser score** | Finer, and it asks directly for what the test measures |
 | **Freshness** | 6 updates per batch of samples | **1 update per batch** | Learn from current mistakes |
-| **Test** | 34 things, looked at after nearly every round | **Dev** set to look at; the 34 opened **once**; **97** more things | Small gains become visible; the test stays honest |
+| **Test** | 34 things, looked at after nearly every round | **Dev** set to look at; the 34 opened **once**; **93** more things | Small gains become visible; the test stays honest |
 | **Examiner** | SigLIP2 | The same, **never** in the reward, which uses another model (CLIP) | Never train against your own exam |
 
 The evidence for each comes from *other* tasks ([notes with sources](../research_notes/Inkling%202%20watercolor%20RL%20explained/rl_methods_and_related_work.md)).
@@ -73,7 +73,7 @@ Each step is recorded in `results/state.json`. After a crash or on another machi
 
 | Phase | Step | What happens | Tries | Time |
 |---|---|---|---|---|
-| **prepare** | wordings | Inkling writes fuller requests for the 305 extra things | 610 short texts | ~10 min |
+| **prepare** | wordings | Inkling writes fuller requests for the 297 extra things | 610 short texts | ~10 min |
 | | baseline | The untrained model on test, dev and wide | 1,368 | ~20 min |
 | | raw | 8 tries at every training request | about 7,000 | 1 to 1½ h |
 | | sft_data | Keeps the best two of each, if recognised and clean → `replicate/data/sft.jsonl` | | seconds |
@@ -111,7 +111,7 @@ The steps also exist one by one (`s0_check.py` to `s6_compare.py`); each file be
 | After RL, blog's test | 0.24 | 0.55 to 0.75 | The blog reached 0.64; we train more layers on more things with a more direct reward |
 | Painted | 0.71 | above 0.97 | The blog reached 0.99 |
 
-These are guesses, not measurements. RL can also fail: the reward rises while the pictures get odd, or nothing moves because the learning rate is off. **Success is not "my number is above 0.637".** With 34 things the uncertainty is several points. Success is a gain over your own baseline whose interval excludes zero, on the 34 **and** on the 97.
+These are guesses, not measurements. RL can also fail: the reward rises while the pictures get odd, or nothing moves because the learning rate is off. **Success is not "my number is above 0.637".** With 34 things the uncertainty is several points. Success is a gain over your own baseline whose interval excludes zero, on the 34 **and** on the 93.
 
 **While RL runs, watch** (`runs/rl/metrics.jsonl`, `runs/rl/tries.jsonl`):
 

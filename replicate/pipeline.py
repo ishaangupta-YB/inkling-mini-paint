@@ -151,7 +151,7 @@ def report():
     from s6_compare import by_thing, compare
 
     lines, results = ["# Results", "", "Share of paintings that SigLIP2, never used in training, names correctly. Intervals: 95%, drawn over things.", "", "| Test | Things | Untrained | After SFT | After RL | Gain of RL over untrained |", "|---|---|---|---|---|---|"], {}
-    for split, label in (("test", "the blog's 34 things"), ("wide", "97 more things")):
+    for split, label in (("test", "the blog's 34 things"), ("wide", "93 more things")):
         base, sft_, rl_ = (by_thing(RUNS / f"{who}-{split}.jsonl") for who in ("base", "sft", "rl"))
         a, b = compare(base, sft_), compare(base, rl_)
         results[split] = {"sft": a, "rl": b}

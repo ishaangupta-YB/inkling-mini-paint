@@ -27,7 +27,6 @@ boiled egg
 bonsai tree
 bow and arrow
 bowl of ramen
-bowl of soup
 bowling pin
 box of crayons
 briefcase
@@ -81,7 +80,6 @@ dragonfly
 dream catcher
 durian
 eggplant
-electric kettle
 envelope with a wax seal
 espresso machine
 fern
@@ -185,12 +183,10 @@ paint palette
 pancakes
 paper airplane
 paper lantern
-parasol
 party hat
 peacock
 pepper mill
 perfume bottle
-picnic basket
 pie
 piggy bank
 pinecone
@@ -200,7 +196,6 @@ pistachio
 pitcher
 platypus
 plunger
-polar bear
 pomegranate
 poppy
 porcupine
@@ -222,7 +217,6 @@ rolling pin
 rooster
 rose
 rowboat
-rubber duck
 rubber stamp
 safety pin
 salamander
@@ -263,7 +257,6 @@ tea bag
 thermometer
 thimble
 throne
-toadstool
 toolbox
 top hat
 totem pole
@@ -274,7 +267,6 @@ trophy
 tuba
 turkey
 turnip
-turtle dove
 typewriter
 ukulele
 unicorn

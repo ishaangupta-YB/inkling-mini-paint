@@ -67,7 +67,10 @@ def main(argv=None, run=None):
         if args.fresh:
             out.unlink(missing_ok=True)
         done = {json.loads(line)["ask"] for line in open(out)} if out.exists() else set()
-        rows = [r for r in task.rows(split, every_wording=split == "train")[: args.limit] if r["ask"] not in done]
+        rows = task.rows(split, every_wording=split == "train")
+        if done - {r["ask"] for r in rows}:  # two wordings in one file would compare unlike things
+            raise SystemExit(f"{out} holds requests that are no longer asked (the wordings changed): move it away or use --fresh")
+        rows = [r for r in rows[: args.limit] if r["ask"] not in done]
         todo.append((split, out, rows))
     examiner = TEST_MODEL if args.examiner == "test" else REWARD_MODEL
     # the blog's own test uses the blog's own 359 labels, so that the number compares; the others see every label

@@ -2,6 +2,20 @@ third_party/
 .venv*/
 __pycache__/
 *.pyc
-runs/
+# runs/ is mostly bulky and can be made again. Kept: the scores behind the report, and what a stopped run needs to go on.
+runs/*
+!runs/base-dev.jsonl
+!runs/base-test.jsonl
+!runs/base-wide.jsonl
+!runs/sft-*.jsonl
+!runs/rl-*.jsonl
+!runs/sft/
+!runs/rl/
+runs/sft/*
+runs/rl/*
+!runs/*/args.json
+!runs/*/dataloader.json
+!runs/*/metrics.jsonl
+!runs/*/result.json
 .pytest_cache/
 .env

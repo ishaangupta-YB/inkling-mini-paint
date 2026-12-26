@@ -2,5 +2,51 @@
  "wordings": {
   "things": 297,
   "training_requests": 874
+ },
+ "baseline": [
+  {
+   "file": "base-test.jsonl",
+   "examiner": "google/siglip2-base-patch16-224",
+   "tries": 272,
+   "things": 34,
+   "painted": 0.7096,
+   "read": 0.2353,
+   "reward": 0.2426
+  },
+  {
+   "file": "base-dev.jsonl",
+   "examiner": "google/siglip2-base-patch16-224",
+   "tries": 320,
+   "things": 40,
+   "painted": 0.7406,
+   "read": 0.3563,
+   "reward": 0.3329
+  },
+  {
+   "file": "base-wide.jsonl",
+   "examiner": "google/siglip2-base-patch16-224",
+   "tries": 744,
+   "things": 93,
+   "painted": 0.672,
+   "read": 0.1801,
+   "reward": 0.2095
+  }
+ ],
+ "raw": [
+  {
+   "file": "base-train.jsonl",
+   "examiner": "openai/clip-vit-base-patch16",
+   "tries": 6992,
+   "things": 429,
+   "painted": 0.6096,
+   "read": 0.095,
+   "reward": 0.1439
+  }
+ ],
+ "sft_data": {
+  "examples": 715,
+  "requests_with_an_example": 452,
+  "requests": 874,
+  "tries": 6992
  }
 }

@@ -2,8 +2,9 @@
 
 **Status, measured on the live service on 26 December 2026:**
 
-- The untrained model scores **0.2353** on the blog's test. The blog reports 0.2341. The pipeline matches.
-- Fireworks' own books show **$0** for it.
+- The untrained model scores **0.2353** on the blog's test. The blog reports 0.2341. The pipeline matches. On the 93 extra things it scores 0.1801.
+- The training data is ready: 715 examples from 6,992 tries.
+- Fireworks' own books show **$0** after 10 million tokens.
 - The kit needs no GPU and no image training. Painting and scoring run on an ordinary CPU.
 
 What nobody knows yet is whether training will beat 0.637. No result is promised here; section 5.6 says how you will tell.
@@ -69,14 +70,14 @@ python replicate/pipeline.py train
 python replicate/pipeline.py finish
 ```
 
-Each step is recorded in `results/state.json`. After a crash or on another machine, the same command goes on where it stopped; checkpoints stay on Fireworks for about 30 days.
+Each step is recorded in `results/state.json`. After a crash, a time limit or a stop, the same command goes on where it stopped: RL loses at most the last 10 updates. To go on from another machine, commit first; git keeps `results/` and the small files in `runs/` that a restart needs. Checkpoints stay on Fireworks for about 30 days.
 
 | Phase | Step | What happens | Tries | Time |
 |---|---|---|---|---|
 | **prepare** | wordings | Inkling writes fuller requests for the 297 extra things | 610 short texts | ~10 min |
 | | baseline | The untrained model on test, dev and wide | 1,368 | ~20 min |
-| | raw | 8 tries at every training request | about 7,000 | 1 to 1½ h |
-| | sft_data | Keeps the best two of each, if recognised and clean → `replicate/data/sft.jsonl` | | seconds |
+| | raw | 8 tries at every training request | 6,992 | 1¾ h |
+| | sft_data | Keeps the best two clean, recognisable tries of each: **715 examples** of 290 things → `replicate/data/sft.jsonl` | | seconds |
 | **train** | sft | Teaches the model its own best tries; two passes | | ½ to 1 h |
 | | smoke | Two tiny RL updates as a rehearsal | 40 | ~10 min |
 | | rl | **120 updates**, 16 requests × 8 tries; dev check every 10 | 17,440 | 3 to 6 h |
@@ -84,7 +85,7 @@ Each step is recorded in `results/state.json`. After a crash or on another machi
 | | final | Opens the test, once, with 24 tries a thing. Also the SFT model, for comparison | 4,200 | ~45 min |
 | | report | `results/REPORT.md` with error bars | | seconds |
 
-Times come from a measured 2 tries a second and about 3 minutes to open a free run; training speed is an estimate. At busy hours it can take much longer.
+`prepare` is **done**; its times are measured. The others come from a measured 1½ to 2 tries a second and about 3 minutes to open a free run; training speed is an estimate. At busy hours it can take much longer.
 
 The steps also exist one by one (`s0_check.py` to `s6_compare.py`); each file begins with how to use it.
 
@@ -101,13 +102,14 @@ The steps also exist one by one (`s0_check.py` to `s6_compare.py`); each file be
 
 - **The reply must be opened for the model.** The blog's sampler wrote the first two header tokens of each reply. Without them Inkling starts to *think*, even at "effort 0", and runs out of tokens: 11 of 12 tries painted nothing. With them it paints. Fireworks' standard renderer does not do this; `wcfw/opened.py` does. Had we skipped the baseline, RL would have trained on empty replies for hours.
 - **71% of the untrained tries paint** (the blog: 79%). The rest are mostly cut off at the token limit. This is the first thing SFT should repair.
+- **Fuller requests are harder at first.** On the training requests, 61% of the tries painted and 9.5% were named correctly among more than 600 names. Many of the rest are close calls, such as a turnip read as a radish. So the examples for SFT are chosen by a graded score, not by right or wrong.
 - **The free tier limits the request rate.** The SDK waits and retries; you only see it in the clock.
 
 ## 5.6 What to expect, honestly
 
 | Point | Untrained | My guess | Reason |
 |---|---|---|---|
-| After SFT, blog's test | 0.24 | 0.35 to 0.55 | Valid programs alone give about 0.33; best-of-8 adds some quality |
+| After SFT, blog's test | 0.24 | 0.30 to 0.45 | Valid programs alone give about 0.33; the examples are good, not great |
 | After RL, blog's test | 0.24 | 0.55 to 0.75 | The blog reached 0.64; we train more layers on more things with a more direct reward |
 | Painted | 0.71 | above 0.97 | The blog reached 0.99 |
 

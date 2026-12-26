@@ -120,8 +120,8 @@ def test_group_judge_calls_once_and_survives_missing_tries_and_outages():
 
 def test_sft_rows_keep_only_clean_recognised_training_tries():
     base = dict(split="train", thing="ant", ask=task.asks("ant")[0], painted=True, read=1, slips=0.0, recognised=0.9)
-    tries = [dict(base, reward=0.9, program="A"), dict(base, reward=0.9, program="A"), dict(base, reward=0.7, program="B"), dict(base, reward=0.6, program="C"), dict(base, reward=0.99, program="D", slips=0.05), dict(base, reward=0.99, program="E", read=0)]
-    rows = list(s3_sft_data.choose(tries, keep=2, floor=0.5))
+    tries = [dict(base, reward=0.9, program="A"), dict(base, reward=0.9, program="A"), dict(base, reward=0.7, program="B"), dict(base, reward=0.6, program="C"), dict(base, reward=0.99, program="D", slips=0.05), dict(base, reward=0.99, program="E", painted=False), dict(base, reward=0.99, program="F", recognised=0.1)]
+    rows = list(s3_sft_data.choose(tries, keep=2, floor=0.2))
     assert [r["messages"][-1]["content"] for r in rows] == ["A", "B"]
     assert [m["role"] for m in rows[0]["messages"]] == ["system", "user", "assistant"]
     with pytest.raises(SystemExit):
@@ -339,3 +339,27 @@ def test_calibration_counts_pairs(monkeypatch, tmp_path):
     monkeypatch.setattr(c.wcfw, "ROOT", tmp_path)
     monkeypatch.setattr(c, "openai_judge", judge)
     assert c.main(["--judge", "x", "--pay", "--workers", "1"]) == (0.5, 6)
+
+
+def test_a_resumed_run_keeps_its_settings_but_not_the_old_machines_folder(tmp_path):
+    (tmp_path / "args.json").write_text(json.dumps(vars(s5_rl.parse(["--run-dir", "/another/machine/rl", "--lr", "1e-5", "--updates", "77"]))))
+    args = s5_rl.parse(["--run-dir", str(tmp_path), "--resume"])
+    assert (args.run_dir, args.lr, args.updates, args.resume) == (str(tmp_path), 1e-5, 77, True)
+
+
+def test_a_plain_kill_runs_the_clean_up():
+    import os
+    import signal
+
+    before, closed = signal.getsignal(signal.SIGTERM), []
+    try:
+        with pytest.raises(KeyboardInterrupt):
+            freerun.tidy_when_stopped()
+            try:
+                os.kill(os.getpid(), signal.SIGTERM)
+                signal.pause()
+            finally:
+                closed.append(True)
+    finally:
+        signal.signal(signal.SIGTERM, before)
+    assert closed

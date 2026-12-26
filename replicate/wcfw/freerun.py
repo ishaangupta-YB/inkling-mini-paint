@@ -15,6 +15,8 @@ import collections
 import datetime as dt
 import json
 import os
+import signal
+import threading
 import time
 import urllib.parse
 import urllib.request
@@ -32,6 +34,17 @@ def key():
     return value
 
 
+def tidy_when_stopped():
+    """A plain kill (a time limit, a closing machine) ends like Ctrl-C, so the clean-up below runs and frees the slot."""
+
+    def stop(*_):
+        signal.signal(signal.SIGTERM, signal.SIG_IGN)  # a second one must not cut the clean-up short
+        raise KeyboardInterrupt("stopped from outside")
+
+    if threading.current_thread() is threading.main_thread():
+        signal.signal(signal.SIGTERM, stop)
+
+
 class FreeRun:
     """with FreeRun() as run: replies = run.sample(rows, k)      sampling and training on the free tier"""
 
@@ -44,6 +57,7 @@ class FreeRun:
 
         from wcfw.opened import renderer_for
 
+        tidy_when_stopped()
         self.tokenizer = load_tokenizer(task.TOKENIZER)
         self.renderer = renderer_for(self.tokenizer, task.TOKENIZER, self.renderer_name)
         self.service = FiretitanServiceClient(api_key=key(), base_url=SERVERLESS)
@@ -137,6 +151,7 @@ class slot:
     """with slot(): recipe.main(...)      the recipes leave their session open; this closes every one they opened."""
 
     def __enter__(self):
+        tidy_when_stopped()
         self.before = {s["name"] for s in open_sessions()}
         mine = [s["name"] for s in open_sessions() if s.get("baseModel") == task.BASE_MODEL]
         if mine:

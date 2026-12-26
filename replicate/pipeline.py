@@ -83,6 +83,7 @@ def smoke():
     """Two tiny RL updates from the SFT model: every part of the RL loop meets the real service before the long run."""
     import s5_rl
 
+    shutil.rmtree(RUNS / "smoke", ignore_errors=True)  # a rehearsal that was cut off begins again
     result = s5_rl.main(["--run-dir", str(RUNS / "smoke"), "--smoke", "--init", load()["sft"]["final_training_checkpoint"]])
     assert result["steps"] == 2, result
     return {"steps": result["steps"]}

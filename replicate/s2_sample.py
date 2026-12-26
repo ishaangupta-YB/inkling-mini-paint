@@ -38,7 +38,7 @@ def score(got, recogniser, pool):
 def report(path, name):
     records = [json.loads(line) for line in open(path)]
     n = max(1, len(records))
-    result = {"file": str(path), "examiner": name, "tries": len(records), "things": len({r["thing"] for r in records}), "painted": round(sum(r["painted"] for r in records) / n, 4), "read": round(sum(r["read"] for r in records) / n, 4), "reward": round(sum(r["reward"] for r in records) / n, 4)}
+    result = {"file": Path(path).name, "examiner": name, "tries": len(records), "things": len({r["thing"] for r in records}), "painted": round(sum(r["painted"] for r in records) / n, 4), "read": round(sum(r["read"] for r in records) / n, 4), "reward": round(sum(r["reward"] for r in records) / n, 4)}
     print(json.dumps(result), flush=True)
     return result
 

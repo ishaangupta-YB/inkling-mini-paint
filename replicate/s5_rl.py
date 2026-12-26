@@ -47,7 +47,7 @@ def parse(argv=None):
     p.add_argument("--smoke", action="store_true")
     args = p.parse_args(argv)
     if args.resume:
-        args = argparse.Namespace(**{**json.load(open(Path(args.run_dir) / "args.json")), "resume": True, "workers": args.workers})
+        args = argparse.Namespace(**{**json.load(open(Path(args.run_dir) / "args.json")), "resume": True, "workers": args.workers, "run_dir": args.run_dir})
     if args.judge and not args.pay:
         p.error("--judge calls a paid model. Add --pay if you want that; without a judge the run is free.")
     if args.advantage == "signed":

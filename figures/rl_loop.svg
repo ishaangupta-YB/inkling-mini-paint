@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 330" font-family="Helvetica,Arial,sans-serif" role="img" aria-label="The RL loop: sample a group of tries, score them, compare within the group, update the model, repeat">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#444"/></marker></defs>
+<rect width="960" height="330" fill="#fff"/>
+<g fill="#fff" stroke="#444" stroke-width="1.5"><rect x="24" y="70" width="190" height="120" rx="8"/><rect x="274" y="70" width="190" height="120" rx="8"/><rect x="524" y="70" width="190" height="120" rx="8"/><rect x="774" y="70" width="162" height="120" rx="8"/></g>
+<g font-size="17" font-weight="700" fill="#191919" text-anchor="middle"><text x="119" y="98">1. Sample</text><text x="369" y="98">2. Score</text><text x="619" y="98">3. Compare</text><text x="855" y="98">4. Update</text></g>
+<g font-size="13.5" fill="#444" text-anchor="middle"><text x="119" y="124">the current model writes</text><text x="119" y="143">8 programs for</text><text x="119" y="162">the same request</text><text x="369" y="124">the renderer paints them,</text><text x="369" y="143">a reward gives each</text><text x="369" y="162">one number</text><text x="619" y="124">reward minus the</text><text x="619" y="143">group's average</text><text x="619" y="162">= advantage</text><text x="855" y="124">good tries become</text><text x="855" y="143">a bit likelier,</text><text x="855" y="162">bad ones less</text></g>
+<g stroke="#444" stroke-width="1.5" fill="none" marker-end="url(#a)"><path d="M214 130H270"/><path d="M464 130H520"/><path d="M714 130H770"/><path d="M855 190V262H119V194"/></g>
+<g font-size="12.5" fill="#444" text-anchor="middle"><text x="242" y="120">text</text><text x="492" y="120">scores</text><text x="742" y="120">+ / −</text><text x="487" y="284">new weights: sample again, because the mistakes are now different</text></g>
+<text x="119" y="50" font-size="13" fill="#444" text-anchor="middle">"Paint a red backpack…"</text><path d="M119 55V67" stroke="#444" stroke-width="1.5" marker-end="url(#a)"/>
+</svg>

@@ -1,0 +1,57 @@
+# Inkling mini paint
+
+How a language model learned to paint watercolors, explained from zero, and a tested kit to replicate it on Fireworks AI and try to beat it.
+
+About the blog [Training Inkling 2 small to generate multimedia poem cards](https://huggingface.co/spaces/xikron/inkling-2-small-multimedia).
+
+![Eight tries at a backpack](figures/one_group.png)
+
+## Read in this order
+
+| | What | Time |
+|---|---|---|
+| 0 | [`explainer/index.html`](explainer/index.html): open in a browser. Score paintings, write paint programs, watch a policy learn | 15 min |
+| 1 | [RL from zero](guide/01-rl-from-zero.md), beside [`learn/toy_grpo.py`](learn/toy_grpo.py) | 25 min |
+| 2 | [The blog, line by line](guide/02-blog-line-by-line.md) | 35 min |
+| 3 | [What really ran](guide/03-what-really-ran.md) | 15 min |
+| 4 | [How solid are the results?](guide/04-results-audit.md) | 15 min |
+| 5 | [Replicate it on Fireworks](guide/05-replicate-on-fireworks.md) | 20 min, then the work |
+| 6 | [Other uses and ideas](guide/06-use-cases-and-ideas.md) | 10 min |
+| | [Glossary](guide/glossary.md) | keep it open |
+
+## The five things to remember
+
+1. **RL is "more of what beat its siblings".** Eight tries, score each, compare with the group's average, nudge.
+2. **The result is real, and it hit a wall**: 23% → 64% of unseen things recognised, flat from round 13 on.
+3. **The blog's formula is not what the main stage used**, there is no DPO in the published pipeline, and the RL part needs no images.
+4. **Fireworks trains this exact model, free of charge on its free tier**, and it trains layers the blog had to freeze.
+5. **Fix the test before you chase the score.** 34 things cannot show a gain under about 6 points.
+
+## Start the kit
+
+```bash
+bash replicate/setup.sh
+```
+
+```bash
+source .venv/bin/activate && python replicate/s0_check.py
+```
+
+```bash
+python -m pytest replicate/tests -q
+```
+
+The rest is in [guide 5](guide/05-replicate-on-fireworks.md). No step before number 1 `--expand` needs a key or costs anything.
+
+## What is where
+
+| Folder | Content |
+|---|---|
+| `guide/` | The explanations |
+| `explainer/` | The interactive page |
+| `learn/` | A one-file GRPO you can read in one sitting |
+| `replicate/` | The Fireworks kit and its tests |
+| `figures/` | Charts, and the scripts and numbers behind them |
+| `research_notes/` | Raw research with sources |
+
+**Credits.** The method, renderer, prompts, votes and dataset are the work of @xikronz and team ([code](https://github.com/xikronz/halo/tree/ft-inkling-watercolor/competition/watercolor), [data](https://huggingface.co/datasets/xikron/inkling-2-small-multimedia-data)). This repository downloads their code instead of copying it. The before/after pictures in `explainer/img` are cut from their write-up.

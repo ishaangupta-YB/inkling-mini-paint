@@ -1,0 +1,44 @@
+"""Step 3: keep the best tries as SFT examples ("best of N"): the model learns from its own lucky moments.
+
+    python replicate/s3_sft_data.py runs/base-train.jsonl --keep 2 --out runs/sft.jsonl
+
+From every request: its `keep` best tries, if the recogniser's first guess was right and the program needed no repair.
+The program is written in its canonical form. A request with no good try gives nothing: SFT must not teach failures.
+"""
+import argparse
+import collections
+import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent))
+from wcfw import task  # noqa: E402
+
+
+def choose(records, keep, floor):
+    by_ask = collections.defaultdict(list)
+    for r in records:
+        if r["split"] != "train":
+            raise SystemExit(f"{r['thing']!r} is from the {r['split']} split: only training things may become SFT rows")
+        by_ask[(r["thing"], r["ask"])].append(r)
+    for (thing, ask), tries in sorted(by_ask.items()):
+        good = [r for r in tries if r["painted"] and r["read"] and not r["slips"] and r["recognised"] >= floor]
+        seen = set()
+        for r in sorted(good, key=lambda r: -r["reward"]):
+            if r["program"] not in seen and len(seen) < keep:
+                seen.add(r["program"])
+                yield {"messages": [*task.row(thing, ask, "train")["messages"], {"role": "assistant", "content": r["program"]}]}
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("scored", nargs="+")
+    p.add_argument("--keep", type=int, default=2)
+    p.add_argument("--floor", type=float, default=0.5)
+    p.add_argument("--out", required=True)
+    args = p.parse_args()
+    records = [json.loads(line) for path in args.scored for line in open(path)]
+    rows = list(choose(records, args.keep, args.floor))
+    Path(args.out).write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows))
+    asks = len({(r["thing"], r["ask"]) for r in records})
+    print(f"{len(rows)} examples from {len({r['messages'][1]['content'] for r in rows})} of {asks} requests -> {args.out}")

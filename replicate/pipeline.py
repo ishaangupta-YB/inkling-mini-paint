@@ -98,8 +98,9 @@ def sft():
 
 # A free-tier update is almost all waiting in line: 13 minutes for 5 seconds of work in the rehearsal. The wait is per call and
 # not per try, so few large updates learn from as many tries as many small ones in a fraction of the time. The learning rate
-# grows with the square root of the batch. Saved often, because a process here lives two hours at most.
-RL_PLAN = ["--updates", "40", "--prompts", "64", "--group", "8", "--lr", "6e-5", "--save-every", "2", "--eval-every", "4"]
+# grows with the square root of the batch. A save takes seconds, so every update is saved;
+# 32 tries at a time, because 64 ran into the free tier's rate limit.
+RL_PLAN = ["--updates", "40", "--prompts", "64", "--group", "8", "--lr", "6e-5", "--save-every", "1", "--eval-every", "4", "--concurrency", "32"]
 
 
 @step("rl")

@@ -23,18 +23,28 @@ class Task:
     log: str | None = None  # every try is appended here as one JSON line
 
 
-def patient(call, waits=(5, 15, 30, 60, 120, 240)):
-    """`call`, asked again after a dropped connection. Fireworks' recipe retries what the service refuses, but one failed
-    connection (a proxy that hiccups for a second) ended a whole run. A sample changes nothing, so asking again is safe."""
+def patient(call, waits=(15, 30, 60, 120, 240, 300)):
+    """`call`, asked again later after a dropped connection or a "busy" answer (429, 5xx) that outlasted the SDK's own
+    retries. Fireworks' recipe ends the run after one lost connection or five busy answers in a row; on the free tier both
+    are ordinary. A sample changes nothing, so asking again is safe. The waits are spread, so tries do not return together."""
+    import random
+
     import httpx
+
+    def passing(error):
+        status = getattr(error, "final_status", None)
+        return isinstance(error, httpx.TransportError) or status == 429 or (status or 0) >= 500
 
     async def ask(*args, **kwargs):
         for wait in waits:
             try:
                 return await call(*args, **kwargs)
-            except httpx.TransportError as error:
-                print(f"connection lost ({error!r}"[:160] + f"), asking again in {wait} s", flush=True)
-                await asyncio.sleep(wait)
+            except Exception as error:  # noqa: BLE001  anything that will not pass by itself is raised again
+                if not passing(error):
+                    raise
+                wait *= 0.7 + 0.6 * random.random()
+                print(f"no answer ({error!r}"[:130] + f"), asking again in {wait:.0f} s", flush=True)
+            await asyncio.sleep(wait)
         return await call(*args, **kwargs)
 
     return ask

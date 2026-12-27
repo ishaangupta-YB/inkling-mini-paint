@@ -13,11 +13,11 @@
  "judge_model": "accounts/fireworks/models/kimi-k3p1-pro",
  "judge_weight": 0.4,
  "eval_every": 4,
- "save_every": 2,
+ "save_every": 1,
  "rank": 32,
  "alpha": 32,
  "strict": false,
- "concurrency": 64,
+ "concurrency": 32,
  "workers": 3,
  "seed": 0,
  "smoke": false

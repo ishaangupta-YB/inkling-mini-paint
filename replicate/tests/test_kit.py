@@ -406,6 +406,15 @@ def test_a_lost_connection_is_asked_again_and_other_errors_are_not():
         return "painted"
 
     assert asyncio.run(patient(shaky, waits=(0, 0, 0))(httpx.ProxyError("503"))) == "painted" and len(seen) == 3
+    for status, tries in ((429, 3), (503, 3), (400, 1)):  # busy: again; a wrong request: not
+        seen.clear()
+        error = RuntimeError("refused")
+        error.final_status = status
+        try:
+            asyncio.run(patient(shaky, waits=(0, 0, 0))(error))
+        except RuntimeError:
+            assert status == 400
+        assert len(seen) == tries
     seen.clear()
     with pytest.raises(ValueError):
         asyncio.run(patient(shaky, waits=(0, 0, 0))(ValueError("a real mistake")))

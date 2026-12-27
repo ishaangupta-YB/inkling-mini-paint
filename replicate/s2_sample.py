@@ -14,6 +14,7 @@ Stopped half-way? The same command goes on where it stopped (--fresh begins agai
 import argparse
 import json
 import os
+import random
 import sys
 from pathlib import Path
 
@@ -52,6 +53,7 @@ def main(argv=None, run=None):
     p.add_argument("--renderer", default=task.RENDERER, help="inkling2 lets the model think first (raise --max-tokens)")
     p.add_argument("--max-tokens", type=int, default=task.MAX_NEW_TOKENS)
     p.add_argument("--limit", type=int, help="only the first N requests of a split")
+    p.add_argument("--shuffle", action="store_true", help="mixed order (else by name), so that a run stopped early covers everything")
     p.add_argument("--threads", type=int, default=16)
     p.add_argument("--workers", type=int, default=max(1, (os.cpu_count() or 2) - 1))
     p.add_argument("--pictures", help="also save every painting in this folder ({split} is filled in)")
@@ -71,6 +73,8 @@ def main(argv=None, run=None):
         if done - {r["ask"] for r in rows}:  # two wordings in one file would compare unlike things
             raise SystemExit(f"{out} holds requests that are no longer asked (the wordings changed): move it away or use --fresh")
         rows = [r for r in rows[: args.limit] if r["ask"] not in done]
+        if args.shuffle:
+            random.Random(0).shuffle(rows)
         todo.append((split, out, rows))
     examiner = TEST_MODEL if args.examiner == "test" else REWARD_MODEL
     # the blog's own test uses the blog's own 359 labels, so that the number compares; the others see every label

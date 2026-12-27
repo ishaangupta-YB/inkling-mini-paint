@@ -7,7 +7,7 @@ runs/*
 !runs/base-dev.jsonl
 !runs/base-test.jsonl
 !runs/base-wide.jsonl
-!runs/sft-*.jsonl
+!runs/sft*-dev.jsonl
 !runs/rl-*.jsonl
 !runs/sft/
 !runs/sft2/

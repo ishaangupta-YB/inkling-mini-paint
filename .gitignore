@@ -12,10 +12,12 @@ runs/*
 !runs/sft/
 !runs/sft2/
 !runs/sft3/
+!runs/sft4/
 !runs/rl/
 runs/sft/*
 runs/sft2/*
 runs/sft3/*
+runs/sft4/*
 runs/rl/*
 !runs/*/args.json
 !runs/*/dataloader.json

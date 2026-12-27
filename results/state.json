@@ -57,5 +57,11 @@
  },
  "smoke": {
   "steps": 2
+ },
+ "sft2": {
+  "steps": 75,
+  "final_training_checkpoint": "ishaangupta12-8tlt62/run-2461dc5e7d8b49a1a6700f644f1c06e9/step-75",
+  "data": "replicate/data/sft2.jsonl",
+  "from": "sft"
  }
 }

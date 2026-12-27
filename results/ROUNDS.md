@@ -7,6 +7,9 @@
 | Untrained | | 0.741 | 0.356 | 0.481 |
 | Round 1 | 715 of its own best (step 80) | 0.928 | 0.456 | 0.492 |
 | Round 2, step 50 | 817 picked by two recognisers and a little beauty | 0.963 | 0.478 | 0.497 |
-| **Round 2, step 75** | the same | 0.953 | **0.500** | 0.525 |
+| Round 2, step 75 | the same | 0.953 | 0.500 | 0.525 |
+| **Round 3, step 80** | the best of 6,300 new tries (700) and 164 strong ones of round 2 | 0.984 | **0.566** | 0.575 |
 
 Round 2 against round 1: recognised +0.044 (95% -0.013 to +0.103), graded recognition +0.034 (+0.007 to +0.062). Steps 50 and 75 do not differ measurably; 75 goes on.
+
+Round 3 against round 2: recognised +0.066 (95% +0.006 to +0.125), graded recognition +0.050 (+0.017 to +0.086), painted +0.031 (+0.003 to +0.075). These 40 things have been used for decisions, so the numbers lean a little to the high side.

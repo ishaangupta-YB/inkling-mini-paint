@@ -65,9 +65,10 @@
   "from": "sft"
  },
  "sft3": {
-  "steps": 81,
-  "final_training_checkpoint": "ishaangupta12-8tlt62/run-83858132c3c549cba1004b1055872ad6/step-81",
+  "steps": 80,
+  "final_training_checkpoint": "ishaangupta12-8tlt62/run-83858132c3c549cba1004b1055872ad6/step-80",
   "data": "replicate/data/sft3.jsonl",
-  "from": "sft2"
+  "from": "sft2",
+  "note": "step 80 is the save that was measured on dev; the run ended at 81"
  }
 }

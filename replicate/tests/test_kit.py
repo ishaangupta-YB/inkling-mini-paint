@@ -376,3 +376,14 @@ def test_a_stopped_sft_goes_on_from_its_last_save(tmp_path):
     (tmp_path / "dataloader.json").write_text(json.dumps({"schema_version": 3, "checkpoints": saves}))
     config = s4_sft.config_of(args)
     assert config.init_from_checkpoint == "me/run-1/step-40" and config.training_tier == "free"
+
+
+def test_the_rl_plan_is_free_and_saves_what_it_measures():
+    import pipeline
+    import s5_rl
+
+    args = s5_rl.parse(["--run-dir", "x", "--init", "me/run-1/step-80", *pipeline.RL_PLAN])
+    config = s5_rl.config_of(args, s5_rl.training_rows(args.updates * args.prompts, 0, False))
+    assert config.training_tier == "free" and not args.judge and not args.pay
+    assert args.updates * args.prompts * args.group == 20480 and config.max_rows == 2560
+    assert args.eval_every % args.save_every == 0  # every update measured on dev can be chosen

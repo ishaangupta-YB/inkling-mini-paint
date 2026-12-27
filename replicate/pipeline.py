@@ -96,6 +96,12 @@ def sft():
     return s4_sft.main([str(DATA / "sft.jsonl"), "--run-dir", str(RUNS / "sft")])
 
 
+# A free-tier update is almost all waiting in line: 13 minutes for 5 seconds of work in the rehearsal. The wait is per call and
+# not per try, so few large updates learn from as many tries as many small ones in a fraction of the time. The learning rate
+# grows with the square root of the batch. Saved often, because a process here lives two hours at most.
+RL_PLAN = ["--updates", "40", "--prompts", "64", "--group", "8", "--lr", "6e-5", "--save-every", "2", "--eval-every", "4"]
+
+
 @step("rl")
 def rl():
     import s5_rl
@@ -105,7 +111,7 @@ def rl():
     if freerun.latest(folder):
         result = s5_rl.main(["--run-dir", str(folder), "--resume"])
     else:
-        result = s5_rl.main(["--run-dir", str(folder), "--init", load()["sft"]["final_training_checkpoint"]])
+        result = s5_rl.main(["--run-dir", str(folder), "--init", load()["sft"]["final_training_checkpoint"], *RL_PLAN])
     curve = {}
     for line in open(folder / "metrics.jsonl"):
         m = json.loads(line)

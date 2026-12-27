@@ -370,8 +370,8 @@ def test_a_stopped_sft_goes_on_from_its_last_save(tmp_path):
 
     import s4_sft
 
-    args = types.SimpleNamespace(data="x.jsonl", run_dir=str(tmp_path), epochs=2, batch=16, lr=1e-4, rank=32, alpha=32)
-    assert s4_sft.config_of(args).init_from_checkpoint is None
+    args = types.SimpleNamespace(data="x.jsonl", run_dir=str(tmp_path), epochs=2, batch=16, lr=1e-4, rank=32, alpha=32, init="me/run-0/step-9", save_every=10)
+    assert s4_sft.config_of(args).init_from_checkpoint == "me/run-0/step-9"  # a new round
     saves = {f"me/run-1/step-{n}": {"step": n, "cursor_state": {"data_consumed": n * 16, "resolved_ranges": [], "source_signature": None}} for n in (20, 40)}
     (tmp_path / "dataloader.json").write_text(json.dumps({"schema_version": 3, "checkpoints": saves}))
     config = s4_sft.config_of(args)
@@ -419,3 +419,31 @@ def test_a_lost_connection_is_asked_again_and_other_errors_are_not():
     with pytest.raises(ValueError):
         asyncio.run(patient(shaky, waits=(0, 0, 0))(ValueError("a real mistake")))
     assert len(seen) == 1
+
+
+def test_a_new_sft_round_takes_weights_only():
+    import s4_sft
+    from training.utils.checkpoints import TrainingCheckpoints
+
+    seen = {}
+    real, TrainingCheckpoints.resume = TrainingCheckpoints.resume, lambda self, **kw: seen.update(kw)
+    try:
+        with s4_sft.weights_only():
+            TrainingCheckpoints.resume(None, init_from_checkpoint="a/b/c", strict_resume=False)
+        assert seen == {"init_from_checkpoint": "a/b/c", "strict_resume": False, "restore_optimizer": False}
+    finally:
+        TrainingCheckpoints.resume = real
+
+
+def test_picking_wants_both_recognisers_and_lets_beauty_break_ties():
+    import s3b_pick
+
+    row = lambda thing, k, **kw: {"thing": thing, "ask": f"Paint a {thing}.", "program": f"p{k}", **kw}  # noqa: E731
+    found = [row("house", 1, seen=0.9, beauty=4.0), row("house", 2, seen=0.88, beauty=6.0), row("house", 3, seen=0.2, beauty=9.0), row("house", 4, seen=0.5, beauty=4.0), row("boat", 5, seen=0.1, beauty=9.0)]
+    picked = list(s3b_pick.pick(found, keep=2, floor=0.3, weight=0.5))
+    assert [r["program"] for r in picked] == ["p2", "p1"]  # beauty decides a near-tie, never rescues an unreadable picture
+    held = [{"thing": "crocodile", "ask": "x", "painted": True, "recognised": 0.9, "reward": 0.9, "reply": "r"}]
+    import pytest
+
+    with pytest.raises(AssertionError):
+        s3b_pick.propose(held, 4, 0.1)

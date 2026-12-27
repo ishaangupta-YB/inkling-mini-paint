@@ -6,6 +6,7 @@ A tenth of the rows (at most 100) is held back to watch the loss on examples it 
 checkpoint that step 5 starts from, and frees the slot. Rank and alpha must stay the same in step 5.
 """
 import argparse
+import contextlib
 import json
 import logging
 import os
@@ -16,6 +17,17 @@ sys.path.insert(0, str(Path(__file__).parent))
 from wcfw import freerun, task  # noqa: E402
 
 
+def weights_only():
+    """For a new round that starts from an earlier model: take its weights, not its optimizer, step or place in the data.
+    The recipe's checkpoint code can do this; its SFT loop has no switch for it."""
+    from unittest import mock
+
+    from training.utils.checkpoints import TrainingCheckpoints
+
+    real = TrainingCheckpoints.resume
+    return mock.patch.object(TrainingCheckpoints, "resume", lambda self, **kw: real(self, **{**kw, "restore_optimizer": False}))
+
+
 def config_of(args):
     from training.recipes.sft_loop import Config
     from training.utils import WandBConfig
@@ -24,10 +36,10 @@ def config_of(args):
     if found:
         print(f"going on after step {found[1]}: {found[0]}", flush=True)
     return Config(
-        init_from_checkpoint=found[0] if found else None, serverless=True, training_tier="free", close_session_on_exit=True, log_path=str(Path(args.run_dir).resolve()),
+        init_from_checkpoint=found[0] if found else args.init, serverless=True, training_tier="free", close_session_on_exit=True, log_path=str(Path(args.run_dir).resolve()),
         base_model=task.BASE_MODEL, tokenizer_model=task.TOKENIZER, renderer_name="inkling2_disable_thinking", dataset=str(Path(args.data).resolve()),
         epochs=args.epochs, batch_size=args.batch, learning_rate=args.lr, warmup_steps=5, weight_decay=0.01, grad_clip_norm=1.0,
-        lora_rank=args.rank, lora_alpha=args.alpha, max_seq_len=4096, eval_auto_carveout=True, dcp_save_interval=20, wandb=WandBConfig(entity=None, project="watercolor"),
+        lora_rank=args.rank, lora_alpha=args.alpha, max_seq_len=4096, eval_auto_carveout=True, dcp_save_interval=args.save_every, wandb=WandBConfig(entity=None, project="watercolor"),
     )  # fmt: skip
 
 
@@ -35,6 +47,8 @@ def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("data")
     p.add_argument("--run-dir", default="runs/sft")
+    p.add_argument("--init", help="begin a new round from this training checkpoint's weights")
+    p.add_argument("--save-every", type=int, default=20)
     p.add_argument("--epochs", type=int, default=2)
     p.add_argument("--batch", type=int, default=16)
     p.add_argument("--lr", type=float, default=1e-4)
@@ -47,7 +61,8 @@ def main(argv=None):
     from training.recipes import sft_loop
     from training.utils.progress import run_with_progress
 
-    with freerun.slot():
+    fresh = args.init and not freerun.latest(args.run_dir)
+    with weights_only() if fresh else contextlib.nullcontext(), freerun.slot():
         result = dict(run_with_progress(sft_loop.main, config_of(args), run_dir=args.run_dir, method="sft", title="Watercolor SFT"))
     Path(args.run_dir, "result.json").write_text(json.dumps(result, indent=1, default=str))
     print(json.dumps(result, indent=1, default=str))

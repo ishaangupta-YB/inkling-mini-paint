@@ -19,3 +19,4 @@ runs/rl/*
 !runs/*/result.json
 .pytest_cache/
 .env
+replicate/data/*.judged.json

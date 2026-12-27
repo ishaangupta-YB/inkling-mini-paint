@@ -15,7 +15,7 @@ runs/sft/*
 runs/rl/*
 !runs/*/args.json
 !runs/*/dataloader.json
-!runs/*/metrics.jsonl
+!runs/*/metrics-saved.jsonl
 !runs/*/result.json
 .pytest_cache/
 .env

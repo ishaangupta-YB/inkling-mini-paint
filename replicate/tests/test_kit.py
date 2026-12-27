@@ -387,3 +387,26 @@ def test_the_rl_plan_is_free_and_saves_what_it_measures():
     assert config.training_tier == "free" and not args.judge and not args.pay
     assert args.updates * args.prompts * args.group == 20480 and config.max_rows == 2560
     assert args.eval_every % args.save_every == 0  # every update measured on dev can be chosen
+
+
+def test_a_lost_connection_is_asked_again_and_other_errors_are_not():
+    import asyncio
+
+    import httpx
+    import pytest
+
+    from wcfw.rollout import patient
+
+    seen = []
+
+    async def shaky(error):
+        seen.append(error)
+        if len(seen) < 3:
+            raise error
+        return "painted"
+
+    assert asyncio.run(patient(shaky, waits=(0, 0, 0))(httpx.ProxyError("503"))) == "painted" and len(seen) == 3
+    seen.clear()
+    with pytest.raises(ValueError):
+        asyncio.run(patient(shaky, waits=(0, 0, 0))(ValueError("a real mistake")))
+    assert len(seen) == 1

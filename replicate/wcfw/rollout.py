@@ -23,6 +23,23 @@ class Task:
     log: str | None = None  # every try is appended here as one JSON line
 
 
+def patient(call, waits=(5, 15, 30, 60, 120, 240)):
+    """`call`, asked again after a dropped connection. Fireworks' recipe retries what the service refuses, but one failed
+    connection (a proxy that hiccups for a second) ended a whole run. A sample changes nothing, so asking again is safe."""
+    import httpx
+
+    async def ask(*args, **kwargs):
+        for wait in waits:
+            try:
+                return await call(*args, **kwargs)
+            except httpx.TransportError as error:
+                print(f"connection lost ({error!r}"[:160] + f"), asking again in {wait} s", flush=True)
+                await asyncio.sleep(wait)
+        return await call(*args, **kwargs)
+
+    return ask
+
+
 def make_rollout_fn(setup, *, task: Task):
     from training.renderer import get_text_content
     from training.utils.rl.rollout import single_turn_renderer_rollout
@@ -58,7 +75,7 @@ def make_rollout_fn(setup, *, task: Task):
 
         try:
             run = await single_turn_renderer_rollout(
-                row, renderer=renderer, sample_with_prompt_tokens=setup.sampler.sample_with_prompt_tokens,
+                row, renderer=renderer, sample_with_prompt_tokens=patient(setup.sampler.sample_with_prompt_tokens),
                 message_builder=lambda r: r["messages"], reward_fn=score, sample_kwargs=setup.sample_kwargs, tokenizer=setup.tokenizer,
             )  # fmt: skip
         finally:

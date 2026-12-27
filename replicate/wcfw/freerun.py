@@ -18,6 +18,7 @@ import os
 import signal
 import threading
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -120,8 +121,14 @@ class FreeRun:
 
 def _get(path, **query):
     request = urllib.request.Request(f"{API}/v1/{path}" + ("?" + urllib.parse.urlencode(query) if query else ""), headers={"Authorization": f"Bearer {key()}", "User-Agent": "wcfw"})
-    with urllib.request.urlopen(request, timeout=30) as answer:
-        return json.load(answer)
+    for wait in (2, 5, 15, 30, None):  # reading is safe to repeat; a refusal (4xx) is an answer and is not repeated
+        try:
+            with urllib.request.urlopen(request, timeout=30) as answer:
+                return json.load(answer)
+        except (urllib.error.URLError, TimeoutError, ConnectionError) as error:
+            if wait is None or getattr(error, "code", 500) < 500:
+                raise
+            time.sleep(wait)
 
 
 def account():

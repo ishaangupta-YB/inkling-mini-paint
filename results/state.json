@@ -48,5 +48,11 @@
   "requests_with_an_example": 452,
   "requests": 874,
   "tries": 6992
+ },
+ "sft": {
+  "steps": 80,
+  "planned_steps": 87,
+  "final_training_checkpoint": "ishaangupta12-8tlt62/run-aecef91766274e138aa630bb1fa46ea0/step-80",
+  "note": "taken from the save at step 80: the last steps were cut off twice (time limit, machine restart) and the free queue had slowed down"
  }
 }

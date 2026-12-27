@@ -10,8 +10,10 @@ runs/*
 !runs/sft-*.jsonl
 !runs/rl-*.jsonl
 !runs/sft/
+!runs/sft2/
 !runs/rl/
 runs/sft/*
+runs/sft2/*
 runs/rl/*
 !runs/*/args.json
 !runs/*/dataloader.json

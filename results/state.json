@@ -63,5 +63,11 @@
   "final_training_checkpoint": "ishaangupta12-8tlt62/run-2461dc5e7d8b49a1a6700f644f1c06e9/step-75",
   "data": "replicate/data/sft2.jsonl",
   "from": "sft"
+ },
+ "sft3": {
+  "steps": 81,
+  "final_training_checkpoint": "ishaangupta12-8tlt62/run-83858132c3c549cba1004b1055872ad6/step-81",
+  "data": "replicate/data/sft3.jsonl",
+  "from": "sft2"
  }
 }

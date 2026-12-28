@@ -140,6 +140,53 @@ class Recogniser:
         return {"margin": round(margin, 3), "recognised": round(1 / (1 + math.exp(-margin / self.softness)), 4), "read": int(top in ids), "top": self.labels[top]}
 
 
+LARGE_MODEL = "openai/clip-vit-large-patch14"
+BEAUTY = ("shunk031/aesthetics-predictor-v2-sac-logos-ava1-l14-linearMSE", "684098de3856fa4678bf800efc05635de5b6cde5")
+
+
+def beauty_head():
+    """The LAION "improved aesthetic predictor": a small network on CLIP L/14's picture features. Weights only, no foreign code."""
+    import torch
+    from huggingface_hub import hf_hub_download
+    from safetensors.torch import load_file
+
+    kept = {k[7:]: v for k, v in load_file(hf_hub_download(BEAUTY[0], "model.safetensors", revision=BEAUTY[1])).items() if k.startswith("layers.")}
+    skip = torch.nn.Identity
+    net = torch.nn.Sequential(torch.nn.Linear(768, 1024), skip(), torch.nn.Linear(1024, 128), skip(), torch.nn.Linear(128, 64), skip(), torch.nn.Linear(64, 16), torch.nn.Linear(16, 1))
+    net.load_state_dict(kept)
+    return net.eval()
+
+
+class Taste:
+    """Two recognisers and a little beauty, with the interface of a Recogniser. A try that fools one recogniser rarely fools
+    both, and beauty parts tries that are equally clear. On the blog's 640 votes this blend agreed with people on 64% of
+    pairs, CLIP B/16 alone on 61% (results/TASTE_CHECK.md). SigLIP2, the examiner, takes no part. `read` stays B/16's, so
+    that dev curves compare with earlier runs."""
+
+    USUAL, WEIGHT = 4.62, 0.33  # the usual beauty of our paintings; half a spread of recognition for a spread of beauty
+
+    def __init__(self, labels):
+        self.small, self.large, self.head = Recogniser(REWARD_MODEL, labels), Recogniser(LARGE_MODEL, labels), beauty_head()
+
+    def score(self, pictures, things):
+        from PIL import ImageOps
+
+        out, large, torch = self.small.score(pictures, things), self.large, self.large.torch
+        for i, (picture, thing) in enumerate(zip(pictures, things)):
+            with torch.no_grad():
+                seen = large._unit(large.model.get_image_features(**large.proc(images=[picture, ImageOps.mirror(picture)], return_tensors="pt").to(large.device)))
+                beauty = float(self.head(seen[:1].cpu())[0, 0])
+            straight, mirrored = (100 * seen @ large.text.T).cpu().numpy()
+            second = large._one(straight, mirrored, [large.index[n] for n in large.names(thing)])
+            both = (out[i]["recognised"] + second["recognised"]) / 2
+            out[i] |= {"small": out[i]["recognised"], "large": second["recognised"], "beauty": round(beauty, 3), "recognised": self.blend(both, beauty)}
+        return out
+
+    @classmethod
+    def blend(cls, both, beauty):
+        return round(min(1.0, max(0.0, both + cls.WEIGHT * (beauty - cls.USUAL))), 4)
+
+
 JUDGE_SYSTEM = """You compare small watercolor paintings that a program made from one written request.
 Judge like someone leafing through a picture book for small children: at first glance, which is a nice, clean little picture of the thing?
 What decides, most important first: (1) it reads at once as the thing, in its classic outline; (2) it is built right and in one piece, main parts present, in place and joined; (3) the paint is clean, with clear colours and shapes, no mud, no blur, no scribble across the object; (4) it has the telling small details; (5) it has a comfortable size and sits inside the sheet; (6) the colour fits.

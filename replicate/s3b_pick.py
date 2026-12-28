@@ -18,23 +18,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 import numpy as np  # noqa: E402
 
 from wcfw import task  # noqa: E402
-from wcfw.reward import REWARD_MODEL, Recogniser, paint, painters  # noqa: E402
-
-LARGE = "openai/clip-vit-large-patch14"
-BEAUTY = ("shunk031/aesthetics-predictor-v2-sac-logos-ava1-l14-linearMSE", "684098de3856fa4678bf800efc05635de5b6cde5")
-
-
-def beauty_head():
-    """The LAION "improved aesthetic predictor": a small network on CLIP L/14's picture features. Weights only, no foreign code."""
-    import torch
-    from huggingface_hub import hf_hub_download
-    from safetensors.torch import load_file
-
-    kept = {k[7:]: v for k, v in load_file(hf_hub_download(BEAUTY[0], "model.safetensors", revision=BEAUTY[1])).items() if k.startswith("layers.")}
-    skip = torch.nn.Identity
-    net = torch.nn.Sequential(torch.nn.Linear(768, 1024), skip(), torch.nn.Linear(1024, 128), skip(), torch.nn.Linear(128, 64), skip(), torch.nn.Linear(64, 16), torch.nn.Linear(16, 1))
-    net.load_state_dict(kept)
-    return net.eval()
+from wcfw.reward import LARGE_MODEL, Recogniser, beauty_head, paint, painters  # noqa: E402
 
 
 def propose(records, count, floor):
@@ -81,8 +65,7 @@ def main(argv=None):
     with painters(args.workers) as pool:
         painted = list(pool.map(paint, [r["reply"] for r in chosen], chunksize=8))
     both = [(r, x) for r, x in zip(chosen, painted) if x.ok and not x.slips]
-    large, head, found = Recogniser(LARGE, task.labels()[1]), beauty_head(), []
-    assert REWARD_MODEL != LARGE
+    large, head, found = Recogniser(LARGE_MODEL, task.labels()[1]), beauty_head(), []
     from PIL import ImageOps
 
     for start in range(0, len(both), 16):

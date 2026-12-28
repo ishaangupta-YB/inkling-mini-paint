@@ -14,11 +14,13 @@ runs/*
 !runs/sft3/
 !runs/sft4/
 !runs/rl/
+!runs/rl2/
 runs/sft/*
 runs/sft2/*
 runs/sft3/*
 runs/sft4/*
 runs/rl/*
+runs/rl2/*
 !runs/*/args.json
 !runs/*/dataloader.json
 !runs/*/metrics-saved.jsonl

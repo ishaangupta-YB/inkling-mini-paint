@@ -32,6 +32,7 @@ def parse(argv=None):
     p.add_argument("--lr", type=float, default=3e-5)
     p.add_argument("--advantage", choices=advantages.METHODS, default="centered")
     p.add_argument("--recogniser", help="another Hugging Face CLIP-like model for the reward; never the examiner")
+    p.add_argument("--taste", action="store_true", help="reward: two recognisers and a little beauty (local and free, about a second a try)")
     p.add_argument("--judge", action="store_true")
     p.add_argument("--pay", action="store_true", help="yes, I accept that the judge is billed")
     p.add_argument("--judge-model", default="accounts/fireworks/models/kimi-k3p1-pro")
@@ -95,7 +96,7 @@ def main(argv=None):
     from training.utils.progress import TerminalProgress
     from training.utils.rl.heldout import make_heldout_evaluation
     from training.utils.rl.losses import has_reward_variance
-    from wcfw.reward import REWARD_MODEL, TEST_MODEL, Recogniser, openai_judge
+    from wcfw.reward import REWARD_MODEL, TEST_MODEL, Recogniser, Taste, openai_judge
     from wcfw.rollout import Task, dev_metrics, make_rollout_fn
 
     assert args.recogniser != TEST_MODEL, "the examiner must not be the reward"
@@ -109,7 +110,8 @@ def main(argv=None):
     held = set(task.things("dev") + task.things("test") + task.things("wide"))
     assert not held & {r["thing"] for r in rows}, "a held-out thing is among the training requests"
     dev = task.rows("dev", every_wording=False)[: 4 if args.smoke else None]
-    this = Task(recogniser=Recogniser(args.recogniser or REWARD_MODEL, task.labels()[1]), judge=openai_judge(args.judge_model) if args.judge else None, w_judge=args.judge_weight, renderer_name=task.RENDERER, workers=args.workers, log=str(run / "tries.jsonl"))
+    eyes = Taste(task.labels()[1]) if getattr(args, "taste", False) else Recogniser(args.recogniser or REWARD_MODEL, task.labels()[1])
+    this = Task(recogniser=eyes, judge=openai_judge(args.judge_model) if args.judge else None, w_judge=args.judge_weight, renderer_name=task.RENDERER, workers=args.workers, log=str(run / "tries.jsonl"))
     freerun.key()
     os.environ["FIREWORKS_TRAINING_TIER"] = "free"
     with freerun.slot(), TerminalProgress(accuracy_metric="eval/read", run_dir=run, title=f"Watercolor RL · {run.name}") as progress:

@@ -447,3 +447,21 @@ def test_picking_wants_both_recognisers_and_lets_beauty_break_ties():
 
     with pytest.raises(AssertionError):
         s3b_pick.propose(held, 4, 0.1)
+
+
+def test_taste_wants_both_recognisers_and_only_nudges_with_beauty():
+    from wcfw.reward import Taste
+
+    usual = Taste.USUAL
+    assert Taste.blend(0.6, usual) == 0.6 and Taste.blend(0.6, usual + 0.35) > 0.6 > Taste.blend(0.6, usual - 0.35)
+    assert Taste.blend(0.9, usual - 0.35) > Taste.blend(0.6, usual + 0.35)  # a clear picture beats a merely pretty one
+    assert Taste.blend(0.0, usual - 1) == 0.0 and Taste.blend(1.0, usual + 1) == 1.0
+
+
+def test_the_second_rl_plan_is_free():
+    import pipeline
+    import s5_rl
+
+    args = s5_rl.parse(["--run-dir", "x", "--init", "me/run-1/step-80", *pipeline.RL2_PLAN])
+    config = s5_rl.config_of(args, s5_rl.training_rows(args.updates * args.prompts, args.seed, False))
+    assert config.training_tier == "free" and args.taste and not args.judge and not args.pay and config.max_rows == 1920

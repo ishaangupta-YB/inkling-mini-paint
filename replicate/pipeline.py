@@ -103,6 +103,21 @@ def sft():
 RL_PLAN = ["--updates", "40", "--prompts", "64", "--group", "8", "--lr", "2e-4", "--save-every", "1", "--eval-every", "2", "--concurrency", "32"]
 
 
+# Run 1 (above) did not learn. Run 2 starts from round 3 of "learn from your own best" and makes many small updates, as the
+# blog did (about 114 of 64 tries), with the better judge.
+RL2_PLAN = ["--taste", "--updates", "120", "--prompts", "16", "--group", "8", "--lr", "5e-5", "--save-every", "4", "--eval-every", "10", "--concurrency", "32", "--seed", "1"]
+
+
+def rl2():
+    """Not a recorded step: run it again after a stop, it goes on from its last save."""
+    import s5_rl
+    from wcfw import freerun
+
+    folder = RUNS / "rl2"
+    start = ["--resume"] if freerun.latest(folder) else ["--init", load()["sft3"]["final_training_checkpoint"], *RL2_PLAN]
+    return s5_rl.main(["--run-dir", str(folder), *start])
+
+
 @step("rl")
 def rl():
     import s5_rl

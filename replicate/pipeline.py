@@ -144,6 +144,39 @@ def snapshots():
     return {state.step: ref for ref, state in states.items()}
 
 
+FINAL_TRIES = 24
+
+
+@step("choice2")
+def choice2():
+    """Which save of RL run 2? The last one and the two best by the running dev check, measured on dev by the examiner."""
+    import s2_sample
+
+    saved = json.loads((RUNS / "rl2/dataloader.json").read_text())["checkpoints"]
+    at = {state["step"]: ref for ref, state in saved.items()}
+    curve = {}
+    for line in open(RUNS / "rl2/metrics.jsonl"):
+        m = json.loads(line)
+        if "eval/reward" in m:
+            curve.setdefault(int(m["rollout/step"]), []).append(m["eval/reward"])
+    curve = {u: sum(v) / len(v) for u, v in curve.items() if u in at}
+    last = max(at)
+    tried = {}
+    for u in [last, *[u for u in sorted(curve, key=lambda u: -curve[u]) if u != last][:2]]:
+        r = s2_sample.main(["--split", "dev", "--k", "8", "--examiner", "test", "--checkpoint", at[u], "--out", str(RUNS / f"rl2-{u}-dev.jsonl"), "--pictures", str(RUNS / f"pics/rl2-{u}-dev")])
+        tried[u] = r[0]["read"]
+    pick = max(tried, key=lambda u: (tried[u], u))
+    return {"dev_read": tried, "update": pick, "checkpoint": at[pick]}
+
+
+@step("final2")
+def final2():
+    """Opens the blog's 34 things and the 93 wide ones, once, for the chosen model."""
+    import s2_sample
+
+    return s2_sample.main(["--split", "test", "wide", "--k", str(FINAL_TRIES), "--examiner", "test", "--checkpoint", load()["choice2"]["checkpoint"], "--out", str(RUNS / "final-{split}.jsonl"), "--pictures", str(RUNS / "pics/final-{split}")])
+
+
 @step("choice")
 def choice():
     """The three best updates by the running dev check are measured again on dev, with more tries and the real examiner."""
@@ -187,7 +220,7 @@ def report():
     return results
 
 
-PHASES = {"prepare": [wordings, baseline, raw, sft_data], "train": [sft, smoke, rl], "finish": [choice, final, report]}
+PHASES = {"prepare": [wordings, baseline, raw, sft_data], "train": [sft, smoke, rl], "finish": [choice, final, report], "finish2": [choice2, final2]}
 
 if __name__ == "__main__":
     what = sys.argv[1] if len(sys.argv) == 2 else ""

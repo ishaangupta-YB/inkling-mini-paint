@@ -174,7 +174,7 @@ def final2():
     """Opens the blog's 34 things and the 93 wide ones, once, for the chosen model."""
     import s2_sample
 
-    return s2_sample.main(["--split", "test", "wide", "--k", str(FINAL_TRIES), "--examiner", "test", "--checkpoint", load()["choice2"]["checkpoint"], "--out", str(RUNS / "final-{split}.jsonl"), "--pictures", str(RUNS / "pics/final-{split}")])
+    return s2_sample.main(["--split", "test", "wide", "--k", str(FINAL_TRIES), "--threads", "5", "--examiner", "test", "--checkpoint", load()["choice2"]["checkpoint"], "--out", str(RUNS / "final-{split}.jsonl"), "--pictures", str(RUNS / "pics/final-{split}")])
 
 
 @step("choice")

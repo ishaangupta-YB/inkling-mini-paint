@@ -76,5 +76,14 @@
   "final_training_checkpoint": "ishaangupta12-8tlt62/run-6e8a6ee5ba354903be85836e549304f0/step-93",
   "data": "replicate/data/sft4.jsonl",
   "from": "sft3"
+ },
+ "choice2": {
+  "dev_read": {
+   "120": 0.6094,
+   "100": 0.625,
+   "110": 0.6094
+  },
+  "update": 100,
+  "checkpoint": "ishaangupta12-8tlt62/run-56ea819da49f4936861a600055fbe50f/wc-state-step-100"
  }
 }

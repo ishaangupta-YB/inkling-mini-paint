@@ -91,7 +91,16 @@ class FreeRun:
         params = types.SamplingParams(max_tokens=max_tokens, temperature=temperature, top_p=1.0, stop=self.renderer.get_stop_sequences())
 
         def one(row):
-            result = self.sampler.sample(prompt=self.renderer.build_generation_prompt(row["messages"]), num_samples=k, sampling_params=params).result()
+            for wait in (30, 60, 120, 240, None):  # "busy" (429, 5xx) or a lost connection: later again. A sample changes nothing
+                try:
+                    result = self.sampler.sample(prompt=self.renderer.build_generation_prompt(row["messages"]), num_samples=k, sampling_params=params).result()
+                    break
+                except Exception as error:  # noqa: BLE001  anything that will not pass by itself is raised again
+                    status = getattr(error, "final_status", None) or 0
+                    if wait is None or not (status == 429 or status >= 500 or type(error).__name__ in ("ProxyError", "ConnectError", "ReadError", "ReadTimeout", "ConnectTimeout", "RemoteProtocolError")):
+                        raise
+                    say(f"  busy ({status or type(error).__name__}), asking again in {wait} s", flush=True)
+                    time.sleep(wait)
             texts = [get_text_content(self.renderer.parse_response(list(s.tokens or []))[0]) for s in result.sequences]
             for s, text in zip(result.sequences, texts):  # kept to explain empty replies: a reply cut off by the limit reads as empty
                 self.stops["read" if text else f"empty, stopped by {s.stop_reason}"] += 1

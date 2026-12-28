@@ -14,12 +14,15 @@
  "judge_model": "accounts/fireworks/models/kimi-k3p1-pro",
  "judge_weight": 0.4,
  "eval_every": 10,
- "save_every": 4,
+ "save_every": 2,
  "rank": 32,
  "alpha": 32,
  "strict": false,
  "concurrency": 32,
  "workers": 3,
  "seed": 1,
- "smoke": false
+ "smoke": false,
+ "changes": [
+  "from the second restart on: save every 2 updates"
+ ]
 }

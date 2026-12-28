@@ -1,0 +1,17 @@
+{
+ "steps": 120,
+ "accepted_groups": 1915,
+ "resolved_rows": 1920,
+ "training_session": "accounts/ishaangupta12-8tlt62/trainingSessions/ts-abc38a763dc2499796983509075c5da3",
+ "training_run": "accounts/ishaangupta12-8tlt62/trainingRuns/run-dda3dd94bf6847a48f749fc8dc61bd51",
+ "final_sampler_snapshot": "ishaangupta12-8tlt62/run-dda3dd94bf6847a48f749fc8dc61bd51/wc-step-120-7a7dabb7",
+ "periodic_training_checkpoints": [
+  "ishaangupta12-8tlt62/run-dda3dd94bf6847a48f749fc8dc61bd51/wc-state-step-110",
+  "ishaangupta12-8tlt62/run-dda3dd94bf6847a48f749fc8dc61bd51/wc-state-step-112",
+  "ishaangupta12-8tlt62/run-dda3dd94bf6847a48f749fc8dc61bd51/wc-state-step-114",
+  "ishaangupta12-8tlt62/run-dda3dd94bf6847a48f749fc8dc61bd51/wc-state-step-116",
+  "ishaangupta12-8tlt62/run-dda3dd94bf6847a48f749fc8dc61bd51/wc-state-step-118",
+  "ishaangupta12-8tlt62/run-dda3dd94bf6847a48f749fc8dc61bd51/wc-state-step-120"
+ ],
+ "final_training_checkpoint": "ishaangupta12-8tlt62/run-dda3dd94bf6847a48f749fc8dc61bd51/wc-state-step-120"
+}

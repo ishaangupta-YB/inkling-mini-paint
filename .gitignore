@@ -11,6 +11,7 @@ runs/*
 !runs/rl2-*-dev.jsonl
 !runs/final-*.jsonl
 !runs/rl-*.jsonl
+!runs/stress/
 !runs/sft/
 !runs/sft2/
 !runs/sft3/
@@ -23,6 +24,7 @@ runs/sft3/*
 runs/sft4/*
 runs/rl/*
 runs/rl2/*
+runs/stress/pictures/
 !runs/*/args.json
 !runs/*/dataloader.json
 !runs/*/metrics-saved.jsonl

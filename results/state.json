@@ -85,5 +85,25 @@
   },
   "update": 100,
   "checkpoint": "ishaangupta12-8tlt62/run-56ea819da49f4936861a600055fbe50f/wc-state-step-100"
- }
+ },
+ "final2": [
+  {
+   "file": "final-test.jsonl",
+   "examiner": "google/siglip2-base-patch16-224",
+   "tries": 816,
+   "things": 34,
+   "painted": 0.9669,
+   "read": 0.6348,
+   "reward": 0.57
+  },
+  {
+   "file": "final-wide.jsonl",
+   "examiner": "google/siglip2-base-patch16-224",
+   "tries": 2232,
+   "things": 93,
+   "painted": 0.9624,
+   "read": 0.5,
+   "reward": 0.5007
+  }
+ ]
 }

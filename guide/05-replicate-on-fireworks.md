@@ -1,5 +1,7 @@
 # 5. Replicate it on Fireworks AI, and try to beat it
 
+> **28 December: it has run.** The result is a tie with the blog, 63.5% against 63.7%: [report](../results/REPORT.md). The way there differed from the plan below: one round of learning from its own best tries became three, the RL run planned here (`pipeline.py rl`) did not learn, and a second one with many small updates and a better judge (`pipeline.rl2()`) did. `pipeline.py finish2` made the final test.
+
 **Status, measured on the live service on 26 December 2026:**
 
 - The untrained model scores **0.2353** on the blog's test. The blog reports 0.2341. The pipeline matches. On the 93 extra things it scores 0.1801.
@@ -7,7 +9,7 @@
 - Fireworks' own books show **$0** after 10 million tokens.
 - The kit needs no GPU and no image training. Painting and scoring run on an ordinary CPU.
 
-What nobody knows yet is whether training will beat 0.637. No result is promised here; section 5.6 says how you will tell.
+This guide was written before the training; section 5.6 keeps the guesses as they were.
 
 ---
 

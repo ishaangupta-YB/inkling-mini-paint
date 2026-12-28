@@ -6,7 +6,9 @@ About the blog [Training Inkling 2 small to generate multimedia poem cards](http
 
 ![Eight tries at a backpack](figures/one_group.png)
 
-**Status:** the untrained model reproduces the blog's starting point on Fireworks (0.2353 against 0.2341), and the training data is ready: 715 examples from 6,992 tries. Cost so far: $0. Training is next; progress is recorded in `results/`.
+**Result (28 December 2026): a tie with the blog, for $0.** Our model's paintings of the blog's 34 held-out things are recognised 63.5% of the time (95%: 52.7 to 73.5); the blog reports 63.7%, the untrained model reaches 23.5%. On 93 further things: 50.0%, from 18.0%. It was trained only on its own tries, never on example paintings, on Fireworks' free tier. [Read the report](results/REPORT.md).
+
+![First try at each of the 34 test things](results/pictures/final-test-first-try.png)
 
 ## Read in this order
 

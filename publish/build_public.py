@@ -13,7 +13,7 @@ seen = {}
 
 
 def tidy(text):
-    text = text.replace("ishaangupta12-8tlt62", "ACCOUNT").replace(str(ROOT) + "/", "")
+    text = text.replace("ishaangupta12-8tlt62", "ACCOUNT").replace(str(ROOT) + "/", "").replace("/home/user/inkling-mini-paint/", "")
     return re.sub(r"\b(run|ts)-[0-9a-f]{32}\b", lambda m: seen.setdefault(m[0], f"{m[1]}-{len(seen) + 1:02d}"), text)
 
 

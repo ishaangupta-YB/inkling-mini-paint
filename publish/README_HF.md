@@ -30,8 +30,8 @@ A LoRA adapter (rank 32, alpha 32) that teaches Inkling 2 Small to paint. The mo
 
 | Test | Untrained | This model |
 |---|---|---|
-| 34 held-out things, final test, 24 tries each | 23.5% | **63.5%** (52.7 to 73.5) |
-| 93 more held-out things, final test, 24 tries each | 18.0% | **50.0%** (43.3 to 56.6) |
+| 34 held-out things, final test, 24 tries each (untrained: 8) | 23.5% | **63.5%** (52.7 to 73.5) |
+| 93 more held-out things, final test, 24 tries each (untrained: 8) | 18.0% | **50.0%** (43.3 to 56.6) |
 | 60 new things, short wording, 8 tries each | 3.8% (2.1 to 5.4) | **31.5%** (23.5 to 39.8) |
 | 40 general questions, not about painting | 40 right | 40 right |
 
@@ -109,7 +109,7 @@ python replicate/s7_verify.py
 python replicate/s8_stress.py report
 ```
 
-Training again needs a Fireworks API key. Start with the notes at the top of [`replicate/pipeline.py`](replicate/pipeline.py). Finished steps are skipped, so move `results/state.json` and `runs/` away first. Check current prices before you start: the free training offer used here was announced to run through January 7, 2027.
+Training again needs a Fireworks API key. Start with the notes at the top of [`replicate/pipeline.py`](replicate/pipeline.py). Finished steps are skipped, so move `results/state.json` and `runs/` away first. Check current prices before you start: the free training offer used here is limited in time.
 
 ## Licence
 

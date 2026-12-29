@@ -1,0 +1,7 @@
+[transformers] Model config: bos_token_id must be `None` or an integer within the vocabulary (between 0 and 31999), got 49406. This may result in unexpected behavior.
+[transformers] Model config: eos_token_id must be `None` or an integer within the vocabulary (between 0 and 31999), got 49407. This may result in unexpected behavior.
+Loading weights:   0%|          | 0/408 [00:00<?, ?it/s]Loading weights:  59%|█████▉    | 241/408 [00:00<00:00, 2399.33it/s]Loading weights: 100%|██████████| 408/408 [00:00<00:00, 3588.89it/s]
+Loading weights:   0%|          | 0/408 [00:00<?, ?it/s]Loading weights:  54%|█████▍    | 221/408 [00:00<00:00, 2202.57it/s]Loading weights: 100%|██████████| 408/408 [00:00<00:00, 2971.83it/s]
+Loading weights:   0%|          | 0/792 [00:00<?, ?it/s]Loading weights:  26%|██▌       | 205/792 [00:00<00:00, 2044.14it/s]Loading weights:  57%|█████▋    | 455/792 [00:00<00:00, 2310.01it/s]Loading weights: 100%|██████████| 792/792 [00:00<00:00, 3603.91it/s]
+Loading weights:   0%|          | 0/792 [00:00<?, ?it/s]Loading weights:  23%|██▎       | 179/792 [00:00<00:00, 1769.58it/s]Loading weights:  52%|█████▏    | 410/792 [00:00<00:00, 2083.77it/s]Loading weights: 100%|██████████| 792/792 [00:00<00:00, 3087.46it/s]
+trained-again.jsonl 1016

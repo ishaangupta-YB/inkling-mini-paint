@@ -109,7 +109,7 @@ def ask(who):
                 print(f"{who} {name}: {min(start + 30, len(rows))} of {len(rows)}", flush=True)
 
 
-def score(workers=4):
+def score(only=None, workers=4):
     from wcfw.reward import TEST_MODEL, Recogniser, paint, painters
 
     old, all_labels = task.labels()
@@ -119,7 +119,7 @@ def score(workers=4):
         for path in sorted(OUT.glob("*.raw.jsonl")):
             who, name = path.name.split(".")[0].split("-")
             target = OUT / f"{who}-{name}.jsonl"
-            if name == "chat" or target.exists():
+            if name == "chat" or target.exists() or (only and only != f"{who}-{name}"):
                 continue
             jobs = [(r, k, t) for r in map(json.loads, open(path)) for k, t in enumerate(r["replies"])]
             painted = list(pool.map(paint, [t for _, _, t in jobs], chunksize=4))
@@ -191,7 +191,8 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("what", choices=("things", "ask", "score", "report"))
     p.add_argument("--who", choices=("trained", "untrained"))
+    p.add_argument("--only", help="score: just this file, e.g. trained-again")
     args = p.parse_args()
     if args.what == "ask" and not args.who:
         p.error("ask needs --who")
-    {"things": lambda: print(len(new_things()), new_things()), "ask": lambda: ask(args.who), "score": score, "report": report}[args.what]()
+    {"things": lambda: print(len(new_things()), new_things()), "ask": lambda: ask(args.who), "score": lambda: score(args.only), "report": report}[args.what]()

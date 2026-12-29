@@ -1,0 +1,19 @@
+Free tier run: lower rate limits and slower than paid; it can wait behind paid work. Use training_tier='paid' for a faster run.
+free run open: accounts/ishaangupta12-8tlt62/trainingSessions/ts-67f40c381f8247a2909b1525b47bf5c2
+  25 of 30 requests, 200 tries, 195 s
+  30 of 30 requests, 240 tries, 246 s
+  replies: {'empty, stopped by length': 153, 'read': 87}; an unread one began 'We need answer only program, no extra text. Need create painting program <=48 steps. Need depict a sphinx on 512x512. Need output lines commands. Need understand watercolor simulation semantics. We can use washes, ellipses, strokes, dry/wet'
+untrained new: 30 of 60
+Free tier rate limit hit; retrying. Paid runs have higher limits.
+  25 of 30 requests, 200 tries, 168 s
+  30 of 30 requests, 240 tries, 168 s
+  replies: {'read': 115, 'empty, stopped by length': 125}; an unread one began 'scratchpad: sombrero = wide brim hat with domed crown, red/gold on straw color. Canvas 512x512.\nBackground: warm light wash? Leave paper. Paint straw body: wide brim ellipse ochre, domed crown ellipse, band red. Decorative zigzag stitch.\nSt'
+untrained new: 60 of 60
+  25 of 30 requests, 25 tries, 65 s
+  30 of 30 requests, 30 tries, 105 s
+  replies: {'read': 30}
+untrained chat: 30 of 40
+  10 of 10 requests, 10 tries, 44 s
+  replies: {'read': 10}
+untrained chat: 40 of 40
+free run closed, its slot is free again

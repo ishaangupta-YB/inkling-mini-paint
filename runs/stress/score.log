@@ -1,0 +1,13 @@
+[transformers] Model config: bos_token_id must be `None` or an integer within the vocabulary (between 0 and 31999), got 49406. This may result in unexpected behavior.
+[transformers] Model config: eos_token_id must be `None` or an integer within the vocabulary (between 0 and 31999), got 49407. This may result in unexpected behavior.
+Loading weights:   0%|          | 0/408 [00:00<?, ?it/s]Loading weights:  60%|█████▉    | 244/408 [00:00<00:00, 2431.67it/s]Loading weights: 100%|██████████| 408/408 [00:00<00:00, 3525.24it/s]
+Loading weights:   0%|          | 0/792 [00:00<?, ?it/s]Loading weights:  31%|███       | 247/792 [00:00<00:00, 2466.59it/s]Loading weights:  62%|██████▏   | 494/792 [00:00<00:00, 2410.43it/s]Loading weights: 100%|██████████| 792/792 [00:00<00:00, 3395.78it/s]
+trained-new.jsonl 480
+Loading weights:   0%|          | 0/408 [00:00<?, ?it/s]Loading weights:  60%|██████    | 246/408 [00:00<00:00, 2457.25it/s]Loading weights: 100%|██████████| 408/408 [00:00<00:00, 3607.11it/s]
+Loading weights:   0%|          | 0/408 [00:00<?, ?it/s]Loading weights:  62%|██████▏   | 253/408 [00:00<00:00, 2514.21it/s]Loading weights: 100%|██████████| 408/408 [00:00<00:00, 3704.81it/s]
+Loading weights:   0%|          | 0/792 [00:00<?, ?it/s]Loading weights:  31%|███       | 242/792 [00:00<00:00, 2412.77it/s]Loading weights:  64%|██████▍   | 510/792 [00:00<00:00, 2561.03it/s]Loading weights: 100%|██████████| 792/792 [00:00<00:00, 3615.96it/s]
+Loading weights:   0%|          | 0/792 [00:00<?, ?it/s]Loading weights:  24%|██▍       | 194/792 [00:00<00:00, 1934.06it/s]Loading weights:  55%|█████▌    | 438/792 [00:00<00:00, 2219.26it/s]Loading weights: 100%|██████████| 792/792 [00:00<00:00, 3377.17it/s]
+trained-plain.jsonl 508
+Loading weights:   0%|          | 0/408 [00:00<?, ?it/s]Loading weights:  47%|████▋     | 190/408 [00:00<00:00, 1889.64it/s]Loading weights: 100%|██████████| 408/408 [00:00<00:00, 2621.42it/s]
+Loading weights:   0%|          | 0/792 [00:00<?, ?it/s]Loading weights:  32%|███▏      | 250/792 [00:00<00:00, 2489.78it/s]Loading weights:  63%|██████▎   | 499/792 [00:00<00:00, 2488.25it/s]Loading weights: 100%|██████████| 792/792 [00:00<00:00, 3356.81it/s]
+untrained-new.jsonl 480

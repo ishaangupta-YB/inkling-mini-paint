@@ -1,0 +1,59 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Your IP address has downloaded a large amount without being logged in over the last 30 days. To protect our platform health, once it reaches the max quota for anonymous downloads, downloads will be throttled or blocked. Log in to use your account's own allowance.
+Free tier run: lower rate limits and slower than paid; it can wait behind paid work. Use training_tier='paid' for a faster run.
+free run open: accounts/ishaangupta12-8tlt62/trainingSessions/ts-014c287811d940d4984a7b301e6202fa
+Free tier rate limit hit; retrying. Paid runs have higher limits.
+  25 of 30 requests, 200 tries, 165 s
+  30 of 30 requests, 240 tries, 165 s
+  replies: {'read': 237, 'empty, stopped by length': 3}; an unread one began 'dry 2\nwash olive 70 12 470 350 380 345 300 340 220 335 150 345 90 370 40 400 15 430 30 445 80 430 140 410 220 385 300 370 380 365 450 360\nwash olive 70 12 150 350 120 330 95 290 88 240 100 200 125 190 140 230 145 290 160 345\nwash olive 70 1'
+trained again: 30 of 127
+  25 of 30 requests, 200 tries, 120 s
+  30 of 30 requests, 240 tries, 216 s
+  replies: {'read': 226, 'empty, stopped by length': 14}; an unread one began 'wet 256 256 160 160 30\nwash ochre 45 18 256 96 356 116 416 196 426 276 386 366 296 416 196 416 116 356 76 256 96 156 116 96 196 86 276 116 356\ndry 4\nwash ochre 60 10 256 116 336 132 386 200 396 272 360 344 292 386 208 386 142 344 108 268 11'
+trained again: 60 of 127
+  25 of 30 requests, 200 tries, 127 s
+  30 of 30 requests, 240 tries, 127 s
+  replies: {'read': 238, 'empty, stopped by length': 2}; an unread one began 'wash indigo 5 12 30 400 482 400 482 440 30 440\ndry 3\nwash umber 30 15 150 250 150 350 175 360 365 355 385 335 385 240 360 205 175 205\nwash umber 30 15 120 145 120 290 150 300 185 290 185 150 160 128\nwash umber 30 15 145 270 145 415 175 415 '
+trained again: 90 of 127
+  25 of 30 requests, 200 tries, 149 s
+  30 of 30 requests, 240 tries, 191 s
+  replies: {'read': 229, 'empty, stopped by length': 11}; an unread one began 'wash lemon 12 12 0 430 511 430 511 511 0 511\ndry 2\nstroke umber 10 90 8 256 180 256 445\nstroke umber 8 90 8 150 250 362 250\ndry 3\nwash indigo 55 12 150 250 182 258 176 330 150 300 128 292 138 262\ndry 2\nwash sky 45 14 122 168 256 158 390 168'
+trained again: 120 of 127
+  7 of 7 requests, 56 tries, 86 s
+  replies: {'read': 55, 'empty, stopped by length': 1}; an unread one began 'dry 2\nwash olive 30 12 60 430 452 430 452 500 60 500\nstroke umber 6 60 12 200 430 260 340 285 250\ndry 3\nwash ink 80 12 268 120 300 118 322 150 330 220 322 300 300 365 268 385 232 380 205 330 192 250 200 170 225 130\ndry 4\nwash ink 80 12 225 '
+trained again: 127 of 127
+  25 of 30 requests, 100 tries, 146 s
+  30 of 30 requests, 120 tries, 149 s
+  replies: {'read': 120}
+trained plain: 30 of 127
+  25 of 30 requests, 100 tries, 60 s
+  30 of 30 requests, 120 tries, 136 s
+  replies: {'read': 116, 'empty, stopped by length': 4}; an unread one began 'wet 250 270 150 200 30\nwash lemon 30 18 250 110 360 130 400 210 410 250 380 380 330 430 250 445 170 430 120 380 90 250 100 210 140 130\ndry 5\nwash ochre 45 14 250 115 350 135 385 215 395 250 365 375 320 425 250 440 180 425 130 375 100 250 11'
+trained plain: 60 of 127
+  25 of 30 requests, 100 tries, 153 s
+  30 of 30 requests, 120 tries, 153 s
+  replies: {'read': 120}
+trained plain: 90 of 127
+  25 of 30 requests, 100 tries, 238 s
+  30 of 30 requests, 120 tries, 244 s
+  replies: {'read': 118, 'empty, stopped by length': 2}; an unread one began 'dry 2\nwash lemon 30 14 72 60 440 60 440 452 72 452\nstroke ink 4 60 10 72 60 440 60 440 452 72 452 72 60\ndry 3\nwash rose 55 14 82 70 242 70 242 160 82 160\nstroke ink 2 60 10 82 70 242 70 242 160 82 160 82 70\ndry 2\nwash sky 55 14 252 70 430 7'
+trained plain: 120 of 127
+  7 of 7 requests, 28 tries, 31 s
+  replies: {'read': 27, 'empty, stopped by length': 1}; an unread one began 'wash sky 15 12 0 120 511 120 511 0 0 0\ndry 2\nwash moss 60 12 60 300 90 210 120 300\nwash moss 60 12 150 300 180 205 210 300\nwash moss 60 12 300 300 330 210 360 300\nwash moss 60 12 400 300 430 205 460 300\nwash moss 50 12 100 310 140 240 180 3'
+trained plain: 127 of 127
+  25 of 30 requests, 200 tries, 158 s
+  30 of 30 requests, 240 tries, 160 s
+  replies: {'read': 237, 'empty, stopped by length': 3}; an unread one began 'stroke umber 8 80 8 256 430 256 170\ndry 2\nstroke umber 6 80 8 256 210 160 210 160 300\nstroke umber 6 80 8 256 210 352 210 352 300\nstroke umber 6 80 8 256 180 130 104 180 104 300\nstroke umber 6 80 8 256 180 408 180 408 300\nstroke umber 6 80 '
+trained new: 30 of 60
+  25 of 30 requests, 200 tries, 172 s
+  30 of 30 requests, 240 tries, 172 s
+  replies: {'read': 240}
+trained new: 60 of 60
+  25 of 30 requests, 25 tries, 100 s
+  30 of 30 requests, 30 tries, 118 s
+  replies: {'read': 30}
+trained chat: 30 of 40
+  10 of 10 requests, 10 tries, 73 s
+  replies: {'read': 10}
+trained chat: 40 of 40
+free run closed, its slot is free again

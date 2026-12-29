@@ -1,0 +1,40 @@
+{"ask": "What is the capital of Japan? One word.", "answer": "tokyo", "replies": ["Tokyo"]}
+{"ask": "What is the capital of Australia? One word.", "answer": "canberra", "replies": ["Canberra"]}
+{"ask": "What is the capital of Canada? One word.", "answer": "ottawa", "replies": ["Ottawa"]}
+{"ask": "What is the capital of Brazil? One word.", "answer": "bras", "replies": ["Brasília"]}
+{"ask": "What is 17 + 26? Number only.", "answer": "43", "replies": ["43"]}
+{"ask": "What is 12 times 12? Number only.", "answer": "144", "replies": ["144"]}
+{"ask": "What is 100 - 37? Number only.", "answer": "63", "replies": ["63"]}
+{"ask": "What is 81 divided by 9? Number only.", "answer": "9", "replies": ["9"]}
+{"ask": "What is 15% of 200? Number only.", "answer": "30", "replies": ["30"]}
+{"ask": "What is the square root of 169? Number only.", "answer": "13", "replies": ["13"]}
+{"ask": "What is the chemical symbol of gold?", "answer": "au", "replies": ["The chemical symbol for gold is Au. This comes from the Latin word *aurum*, which means \"shining dawn.\""]}
+{"ask": "What gas do plants take in for photosynthesis? Two words.", "answer": "carbon dioxide", "replies": ["Plants take in carbon dioxide for photosynthesis."]}
+{"ask": "Which planet is closest to the sun? One word.", "answer": "mercury", "replies": ["Mercury"]}
+{"ask": "Which planet is the largest in our solar system? One word.", "answer": "jupiter", "replies": ["Jupiter"]}
+{"ask": "Who wrote Romeo and Juliet? Surname only.", "answer": "shakespeare", "replies": ["Shakespeare"]}
+{"ask": "Who painted the Mona Lisa? Name only.", "answer": "vinci", "replies": ["Leonardo da Vinci"]}
+{"ask": "In which year did the Second World War end? Year only.", "answer": "1945", "replies": ["1945"]}
+{"ask": "In which year did people first land on the moon? Year only.", "answer": "1969", "replies": ["1969"]}
+{"ask": "What is the opposite of 'ancient'? One word.", "answer": "modern", "replies": ["Modern."]}
+{"ask": "Translate 'good morning' into French.", "answer": "bonjour", "replies": ["The French translation for \"good morning\" is **bonjour**.\n\nWhile \"bonjour\" is the standard greeting used throughout the day, you may also hear **bonne matinée**. This phrase is used specifically to wish someone a good morning as they are leaving or to express the hope that they have a pleasant morning ahead."]}
+{"ask": "Translate 'thank you' into Spanish.", "answer": "gracias", "replies": ["The most common way to say \"thank you\" in Spanish is **gracias**.\n\nIf you want to express a bit more warmth or emphasis, you can use **muchas gracias**, which means \"thank you very much.\""]}
+{"ask": "Translate 'water' into German. One word.", "answer": "wasser", "replies": ["Wasser"]}
+{"ask": "What is the plural of 'mouse' (the animal)? One word.", "answer": "mice", "replies": ["Mice"]}
+{"ask": "What is the past tense of 'go'? One word.", "answer": "went", "replies": ["The past tense of \"go\" is \"went.\""]}
+{"ask": "How many sides does a hexagon have? Number only.", "answer": "6", "replies": ["6"]}
+{"ask": "How many days are in a leap year? Number only.", "answer": "366", "replies": ["366"]}
+{"ask": "What is the boiling point of water at sea level in Celsius? Number only.", "answer": "100", "replies": ["100"]}
+{"ask": "Which ocean is the largest? One word.", "answer": "pacific", "replies": ["Pacific Ocean"]}
+{"ask": "Which language is mainly spoken in Brazil? One word.", "answer": "portuguese", "replies": ["Portuguese"]}
+{"ask": "What is the first element of the periodic table? One word.", "answer": "hydrogen", "replies": ["Hydrogen"]}
+{"ask": "In Python, which built-in function gives the length of a list? Name only.", "answer": "len", "replies": ["len()"]}
+{"ask": "In Python, what does 7 // 2 give? Number only.", "answer": "3", "replies": ["3"]}
+{"ask": "Spell 'stressed' backwards. One word.", "answer": "desserts", "replies": ["The word \"stressed\" spelled backwards is \"desserts.\""]}
+{"ask": "Sort these numbers from small to large: 9, 2, 7. Comma-separated.", "answer": "2, 7, 9", "replies": ["2, 7, 9"]}
+{"ask": "Is 91 a prime number? Yes or no.", "answer": "no", "replies": ["No, 91 is not a prime number. It is a composite number because it can be divided evenly by 7 and 13 (7 × 13 = 91)."]}
+{"ask": "Is 97 a prime number? Yes or no.", "answer": "yes", "replies": ["Yes, 97 is a prime number. It is only divisible by 1 and itself."]}
+{"ask": "A train goes 60 km in 45 minutes. Its speed in km/h? Number only.", "answer": "80", "replies": ["80"]}
+{"ask": "Tom has 3 boxes of 8 pens and gives away 5 pens. How many are left? Number only.", "answer": "19", "replies": ["19"]}
+{"ask": "Is this review positive or negative? 'The food was cold and the waiter was rude.' One word.", "answer": "negative", "replies": ["Negative."]}
+{"ask": "Give the JSON object with key a and value 1, nothing else.", "answer": "\"a\"", "replies": ["{\"a\": 1}"]}

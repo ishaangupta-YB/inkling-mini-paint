@@ -21,14 +21,14 @@
    "guessed_dollars": 0.0
   },
   "kimi-k3p1-pro": {
-   "calls": 23,
-   "dollars": 1.215838,
+   "calls": 45,
+   "dollars": 2.480468,
    "guessed_dollars": 0.0
   },
   "minimax-m4": {
-   "calls": 5,
+   "calls": 45,
    "dollars": 0.0,
-   "guessed_dollars": 0.272862
+   "guessed_dollars": 4.688576
   }
  }
 }

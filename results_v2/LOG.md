@@ -37,3 +37,4 @@
 
 **30 December 2026, phase 2: the rehearsal**
 - The owner, told that the gate is not passed, decided to run the rehearsal anyway (20 updates at learning rate 5e-5 and 20 at 1e-4). The long run still waits for the owner's OK.
+- `v2/rl.py` tested live, 2 tiny updates (2 requests x 4 tries), $0: training step, save, stop and going on from a save all work. Then 5 of 8 programs painted in the second one; ordinary invented calls, two of the three failures on one request. Rehearsal started 16:30 UTC.

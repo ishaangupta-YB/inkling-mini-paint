@@ -3,6 +3,8 @@
     python v2/build_votes.py INKLING.jsonl OPPONENTS.jsonl
 The page holds only opaque names; which model painted what stands in the key alone.
 190 pairs of two tries of the untrained model, 90 of it against an open model, 20 shown again swapped (how steady is the voter?).
+The untrained model painted with two system prompts. Half the requests pair prompt against prompt (the votes choose the prompt), the
+other half pair two tries of one prompt (what the judges must tell apart in RL). An open model always meets the same prompt it had.
 """
 import hashlib
 import json
@@ -24,7 +26,7 @@ def good(file):
     for r in map(json.loads, open(file)):
         p = done.get(key(r))
         if p and p["ok"]:
-            out.setdefault(r["id"], []).append({**{k: r.get(k) for k in ("id", "thing", "level", "ask", "k")}, "model": r.get("model", "inkling-2-small"), "png": p["png"]})
+            out.setdefault(r["id"], []).append({**{k: r.get(k) for k in ("id", "thing", "level", "ask", "k", "system")}, "model": r.get("model", "inkling-2-small"), "png": p["png"]})
     return out
 
 
@@ -33,14 +35,18 @@ def main(ours, theirs, own=190, open_=90, again=20, seed=7):
     pairs = []
     for i in sorted(b):
         if a.get(i):
-            pairs += [(rng.choice(a[i]), x) for x in b[i]]
+            pairs += [(rng.choice(same), x) for x in b[i] if (same := [y for y in a[i] if y["system"] == x["system"]])]
     rng.shuffle(pairs)
     pairs = pairs[:open_]
-    used, pool = set(), []
-    for i in sorted(a):
-        tries = rng.sample(a[i], len(a[i]))
-        for n, (x, y) in enumerate([(tries[m], tries[m + 1]) for m in range(0, len(tries) - 1, 2)]):  # each picture once first
+    pool, ids = [], sorted(a)
+    rng.shuffle(ids)
+    for spot, i in enumerate(ids):
+        c, r = ([x for x in rng.sample(a[i], len(a[i])) if x["system"] == s] for s in ("corner", "rich"))
+        made = list(zip(c, r)) if spot % 2 else [t[m : m + 2] for t in (c, r) for m in range(0, len(t) - 1, 2)]
+        for n, (x, y) in enumerate(made):  # each picture once first
             pool.append((n, rng.random(), x, y))
+        spare = [t[:2] for t in (c, r) if len(t) > 1] if spot % 2 else list(zip(c, r))
+        pool += [(9, rng.random(), *t) for t in spare]  # only if paintings that failed leave us short of pairs
     pool.sort(key=lambda t: t[:2])
     pairs += [(x, y) for _, _, x, y in pool[: own + open_ - len(pairs)]]
     rng.shuffle(pairs)
@@ -65,14 +71,14 @@ def main(ours, theirs, own=190, open_=90, again=20, seed=7):
         p = f"p{spot + 1:03d}"
         page.append({"id": p, "ask": x["ask"], "L": names[x["png"]], "R": names[y["png"]]})
         same = lambda u, v: {u["png"], v["png"]} == {x["png"], y["png"]}  # noqa: E731
-        sealed[p] = {"request": x["id"], "thing": x["thing"], "level": x["level"], "again": j >= n0, "ask": x["ask"], **{s: {"model": z["model"], "k": z["k"], "png": Path(z["png"]).name} for s, z in (("L", x), ("R", y))}}
+        sealed[p] = {"request": x["id"], "thing": x["thing"], "level": x["level"], "again": j >= n0, "ask": x["ask"], **{s: {"model": z["model"], "system": z["system"], "k": z["k"], "png": Path(z["png"]).name} for s, z in (("L", x), ("R", y))}}
         assert same(x, y) and x["id"] == y["id"]
     (out / "pairs.json").write_text("[\n" + ",\n".join(json.dumps(p, ensure_ascii=False) for p in page) + "\n]")
     shutil.copy(HERE / "vote/index.html", out / "index.html")
     (HERE.parent / "results_v2/votes_key.json").write_text(json.dumps(sealed, indent=0, ensure_ascii=False))
     import collections
 
-    print(len(page), "pairs,", len(names), "pictures;", collections.Counter(tuple(sorted({v["L"]["model"], v["R"]["model"]})) for v in sealed.values()), "levels", collections.Counter(v["level"] for v in sealed.values()))
+    print(len(page), "pairs,", len(names), "pictures;", collections.Counter(tuple(sorted(z["model"] + "/" + z["system"] for z in (v["L"], v["R"]))) for v in sealed.values()), "levels", collections.Counter(v["level"] for v in sealed.values()))
 
 
 if __name__ == "__main__":

@@ -16,7 +16,7 @@ Washes, the heart of the painting:
   fillTexture(texture, border)    0 to 1 each: grain of the pigment, and how dark it dries at the edge
   noFill()
 Lines, for contours, stems, whiskers, windows, dry-brush marks:
-  set(name, color, weight)        name is one of '2B', 'HB', '2H', 'cpencil', 'pen', 'rotring', 'charcoal', 'marker', 'spray'; weight 0.3 to 4
+  set(name, color, weight)        name is one of '2B', 'HB', '2H', 'cpencil', 'pen', 'rotring', 'charcoal', 'marker', 'spray'; weight 0.3 to 4. Spell the name exactly so, capitals too
   noStroke()
   line(x1, y1, x2, y2)
   spline([[x, y], [x, y], ...], curvature)     a flowing line through at least three points, curvature 0 to 1
@@ -24,7 +24,7 @@ Shapes, painted with the current fill and outlined with the current stroke:
   circle(x, y, radius)
   rect(x, y, width, height)       x, y is its top left corner
   polygon([[x, y], [x, y], ...])  straight sides
-  beginShape(curvature); vertex(x, y); ... endShape(CLOSE)     rounded sides, curvature 0 to 1: the best way to paint a body, leaf, petal or cloth
+  brush.beginShape(curvature); brush.vertex(x, y); ... brush.endShape(CLOSE)     rounded sides, curvature 0 to 1: the best way to paint a body, leaf, petal or cloth
 Hatching inside a shape:
   setHatch(name, color, weight), hatch(distance, angle), noHatch()
 After brush.set() every shape gets an outline until brush.noStroke(). After brush.fill() every shape gets a wash until brush.noFill().

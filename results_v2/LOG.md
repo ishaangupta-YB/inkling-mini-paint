@@ -27,3 +27,8 @@
 - **Check of that judge, 139 pairs: 69.1% (60.5 to 77.0). First condition (65%) met. Second (better than CLIP-L, interval above zero) not met: +5.0 points (-3.3 to +13.5).** Own pairs 65.1%, against open models 81.8%.
 - Both halves together, 278 pairs: 70.5% (65.2 to 75.7), +9.7 points on CLIP-L (3.8 to 15.4). A little flattering, because one half helped to choose it. When it is very sure (181 pairs) it agrees 78.5% of the time, when unsure (51) 49%.
 - The 20 surest misses: `pictures/judge-misses.jpg`. RL has not started; the owner decides.
+
+**30 December 2026, a clean test for the judge (rule fixed before the paintings or votes exist)**
+- 120 new pairs: the untrained model against itself, corner prompt, 120 requests and subjects that were not in the first vote, one pair each.
+- Judge tested: DeepSeek side by side, both orders, plain, exactly as chosen before.
+- **It passes if both hold:** (1) at least 65% agreement on the 120 new pairs; (2) better than CLIP-L with a 95% interval above zero on all pairs that did not help to choose it: the 139 of the checking half and the new 120 together. The new 120 alone are reported as well. If it passes, the rehearsal starts (free tier). If not, it does not, and the owner is told.

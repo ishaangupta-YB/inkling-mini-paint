@@ -50,3 +50,4 @@
 - Variety among the 8 tries of a request showed no steady fall: 0.135 on average in updates 1 to 3, 0.123 in updates 18 to 20, 0.147 at update 16.
 - The scoring shared this machine with the start of the second run, whose first update took 20 minutes instead of about 8. No try was lost.
 - Picture, try 0 of every dev request, nothing picked: `pictures/rehearsal-lr5e-5.jpg`.
+- Rule for the owner's blind vote after both runs, fixed before any vote (`v2/build_votes3.py`): up to 2 pairs for each dev request and run, trained against untrained; a run counts as better only if the owner's interval lies wholly above 50%.

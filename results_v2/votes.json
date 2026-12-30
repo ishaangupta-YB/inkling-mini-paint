@@ -1,0 +1,1502 @@
+{
+"p001": {
+"v": "L",
+"ms": 5264,
+"half": "check"
+},
+"p002": {
+"v": "L",
+"ms": 61320,
+"half": "choose"
+},
+"p003": {
+"v": "L",
+"ms": 29753,
+"half": "choose"
+},
+"p004": {
+"v": "R",
+"ms": 3625,
+"half": "choose"
+},
+"p005": {
+"v": "R",
+"ms": 6116,
+"half": "choose"
+},
+"p006": {
+"v": "L",
+"ms": 11419,
+"half": "choose"
+},
+"p007": {
+"v": "R",
+"ms": 13217,
+"half": "check"
+},
+"p008": {
+"v": "L",
+"ms": 3645,
+"half": "choose"
+},
+"p009": {
+"v": "R",
+"ms": 6012,
+"half": "choose"
+},
+"p010": {
+"v": "L",
+"ms": 7614,
+"half": "choose"
+},
+"p011": {
+"v": "R",
+"ms": 3748,
+"half": "choose"
+},
+"p012": {
+"v": "R",
+"ms": 5548,
+"half": "check"
+},
+"p013": {
+"v": "L",
+"ms": 3967,
+"half": "check"
+},
+"p014": {
+"v": "L",
+"ms": 13769,
+"half": "choose"
+},
+"p015": {
+"v": "R",
+"ms": 10980,
+"half": "choose"
+},
+"p016": {
+"v": "L",
+"ms": 5885,
+"half": "choose"
+},
+"p017": {
+"v": "L",
+"ms": 14753,
+"half": "check"
+},
+"p018": {
+"v": "L",
+"ms": 15757,
+"half": "check"
+},
+"p019": {
+"v": "L",
+"ms": 7037,
+"half": "check"
+},
+"p020": {
+"v": "R",
+"ms": 2781,
+"half": "check"
+},
+"p021": {
+"v": "L",
+"ms": 2819,
+"half": "choose"
+},
+"p022": {
+"v": "L",
+"ms": 6023,
+"half": "check"
+},
+"p023": {
+"v": "L",
+"ms": 7633,
+"half": "choose"
+},
+"p024": {
+"v": "L",
+"ms": 9623,
+"half": "check"
+},
+"p025": {
+"v": "L",
+"ms": 10083,
+"half": "check"
+},
+"p026": {
+"v": "L",
+"ms": 3647,
+"half": "check"
+},
+"p027": {
+"v": "L",
+"ms": 3374,
+"half": "choose"
+},
+"p028": {
+"v": "L",
+"ms": 2582,
+"half": "check"
+},
+"p029": {
+"v": "R",
+"ms": 8421,
+"half": "choose"
+},
+"p030": {
+"v": "L",
+"ms": 3539,
+"half": "choose"
+},
+"p031": {
+"v": "L",
+"ms": 2023,
+"half": "choose"
+},
+"p032": {
+"v": "L",
+"ms": 7028,
+"half": "check"
+},
+"p033": {
+"v": "R",
+"ms": 1673,
+"half": "check"
+},
+"p034": {
+"v": "R",
+"ms": 6216,
+"half": "choose"
+},
+"p035": {
+"v": "L",
+"ms": 4853,
+"half": "check"
+},
+"p036": {
+"v": "R",
+"ms": 3222,
+"half": "check"
+},
+"p037": {
+"v": "R",
+"ms": 5221,
+"half": "check"
+},
+"p038": {
+"v": "R",
+"ms": 6261,
+"half": "check"
+},
+"p039": {
+"v": "R",
+"ms": 1306,
+"half": "check"
+},
+"p040": {
+"v": "L",
+"ms": 1417,
+"half": "choose"
+},
+"p041": {
+"v": "L",
+"ms": 1933,
+"half": "check"
+},
+"p042": {
+"v": "L",
+"ms": 6511,
+"half": "choose"
+},
+"p043": {
+"v": "R",
+"ms": 7637,
+"half": "check"
+},
+"p044": {
+"v": "R",
+"ms": 20005,
+"half": "choose"
+},
+"p045": {
+"v": "L",
+"ms": 9392,
+"half": "check"
+},
+"p046": {
+"v": "L",
+"ms": 5434,
+"half": "check"
+},
+"p047": {
+"v": "L",
+"ms": 4315,
+"half": "choose"
+},
+"p048": {
+"v": "R",
+"ms": 3634,
+"half": "check"
+},
+"p049": {
+"v": "L",
+"ms": 2366,
+"half": "choose"
+},
+"p050": {
+"v": "R",
+"ms": 2329,
+"half": "choose"
+},
+"p051": {
+"v": "L",
+"ms": 3831,
+"half": "choose"
+},
+"p052": {
+"v": "L",
+"ms": 2137,
+"half": "choose"
+},
+"p053": {
+"v": "L",
+"ms": 6560,
+"half": "check"
+},
+"p054": {
+"v": "R",
+"ms": 2327,
+"half": "check"
+},
+"p055": {
+"v": "R",
+"ms": 6575,
+"half": "choose"
+},
+"p056": {
+"v": "L",
+"ms": 5953,
+"half": "check"
+},
+"p057": {
+"v": "R",
+"ms": 2555,
+"half": "check"
+},
+"p058": {
+"v": "L",
+"ms": 1606,
+"half": "check"
+},
+"p059": {
+"v": "R",
+"ms": 4384,
+"half": "choose"
+},
+"p060": {
+"v": "L",
+"ms": 7472,
+"half": "check"
+},
+"p061": {
+"v": "R",
+"ms": 7991,
+"half": "choose"
+},
+"p062": {
+"v": "R",
+"ms": 18546,
+"half": "choose"
+},
+"p063": {
+"v": "L",
+"ms": 8850,
+"half": "choose"
+},
+"p064": {
+"v": "R",
+"ms": 2231,
+"half": "choose"
+},
+"p065": {
+"v": "R",
+"ms": 11497,
+"half": "choose"
+},
+"p066": {
+"v": "R",
+"ms": 4320,
+"half": "check"
+},
+"p067": {
+"v": "L",
+"ms": 7369,
+"half": "choose"
+},
+"p068": {
+"v": "L",
+"ms": 7661,
+"half": "choose"
+},
+"p069": {
+"v": "L",
+"ms": 4212,
+"half": "check"
+},
+"p070": {
+"v": "L",
+"ms": 3649,
+"half": "check"
+},
+"p071": {
+"v": "L",
+"ms": 2082,
+"half": "choose"
+},
+"p072": {
+"v": "L",
+"ms": 1650,
+"half": "check"
+},
+"p073": {
+"v": "L",
+"ms": 1873,
+"half": "choose"
+},
+"p074": {
+"v": "L",
+"ms": 8075,
+"half": "choose"
+},
+"p075": {
+"v": "L",
+"ms": 7871,
+"half": "check"
+},
+"p076": {
+"v": "L",
+"ms": 5567,
+"half": "choose"
+},
+"p077": {
+"v": "L",
+"ms": 1974,
+"half": "choose"
+},
+"p078": {
+"v": "L",
+"ms": 7535,
+"half": "choose"
+},
+"p079": {
+"v": "L",
+"ms": 4946,
+"half": "check"
+},
+"p080": {
+"v": "L",
+"ms": 2652,
+"half": "check"
+},
+"p081": {
+"v": "L",
+"ms": 12556,
+"half": "check"
+},
+"p082": {
+"v": "L",
+"ms": 3482,
+"half": "choose"
+},
+"p083": {
+"v": "L",
+"ms": 2094,
+"half": "check"
+},
+"p084": {
+"v": "L",
+"ms": 8272,
+"half": "choose"
+},
+"p085": {
+"v": "L",
+"ms": 13440,
+"half": "choose"
+},
+"p086": {
+"v": "L",
+"ms": 5107,
+"half": "choose"
+},
+"p087": {
+"v": "L",
+"ms": 1848,
+"half": "choose"
+},
+"p088": {
+"v": "L",
+"ms": 5183,
+"half": "choose"
+},
+"p089": {
+"v": "L",
+"ms": 2090,
+"half": "choose"
+},
+"p090": {
+"v": "L",
+"ms": 4532,
+"half": "choose"
+},
+"p091": {
+"v": "L",
+"ms": 1758,
+"half": "check"
+},
+"p092": {
+"v": "R",
+"ms": 3529,
+"half": "choose"
+},
+"p093": {
+"v": "L",
+"ms": 4563,
+"half": "check"
+},
+"p094": {
+"v": "R",
+"ms": 5371,
+"half": "choose"
+},
+"p095": {
+"v": "L",
+"ms": 2549,
+"half": "choose"
+},
+"p096": {
+"v": "R",
+"ms": 4237,
+"half": "choose"
+},
+"p097": {
+"v": "L",
+"ms": 1736,
+"half": "check"
+},
+"p098": {
+"v": "L",
+"ms": 8786,
+"half": "check"
+},
+"p099": {
+"v": "L",
+"ms": 2146,
+"half": "choose"
+},
+"p100": {
+"v": "L",
+"ms": 24783,
+"half": "choose"
+},
+"p101": {
+"v": "R",
+"ms": 3384,
+"half": "choose"
+},
+"p102": {
+"v": "R",
+"ms": 13494,
+"half": "check"
+},
+"p103": {
+"v": "R",
+"ms": 1694,
+"half": "check"
+},
+"p104": {
+"v": "L",
+"ms": 9937,
+"half": "choose"
+},
+"p105": {
+"v": "R",
+"ms": 2583,
+"half": "choose"
+},
+"p106": {
+"v": "R",
+"ms": 5851,
+"half": "choose"
+},
+"p107": {
+"v": "L",
+"ms": 2426,
+"half": "choose"
+},
+"p108": {
+"v": "R",
+"ms": 14137,
+"half": "choose"
+},
+"p109": {
+"v": "L",
+"ms": 11766,
+"half": "check"
+},
+"p110": {
+"v": "R",
+"ms": 5182,
+"half": "choose"
+},
+"p111": {
+"v": "L",
+"ms": 1458,
+"half": "check"
+},
+"p112": {
+"v": "L",
+"ms": 1351,
+"half": "choose"
+},
+"p113": {
+"v": "R",
+"ms": 6635,
+"half": "choose"
+},
+"p114": {
+"v": "L",
+"ms": 3499,
+"half": "check"
+},
+"p115": {
+"v": "R",
+"ms": 6893,
+"half": "check"
+},
+"p116": {
+"v": "R",
+"ms": 10348,
+"half": "check"
+},
+"p117": {
+"v": "L",
+"ms": 2362,
+"half": "check"
+},
+"p118": {
+"v": "R",
+"ms": 6246,
+"half": "check"
+},
+"p119": {
+"v": "L",
+"ms": 5682,
+"half": "choose"
+},
+"p120": {
+"v": "R",
+"ms": 2455,
+"half": "check"
+},
+"p121": {
+"v": "L",
+"ms": 1542,
+"half": "choose"
+},
+"p122": {
+"v": "L",
+"ms": 3501,
+"half": "check"
+},
+"p123": {
+"v": "R",
+"ms": 3461,
+"half": "choose"
+},
+"p124": {
+"v": "L",
+"ms": 3452,
+"half": "check"
+},
+"p125": {
+"v": "L",
+"ms": 2816,
+"half": "check"
+},
+"p126": {
+"v": "R",
+"ms": 1779,
+"half": "check"
+},
+"p127": {
+"v": "R",
+"ms": 2685,
+"half": "check"
+},
+"p128": {
+"v": "L",
+"ms": 1310,
+"half": "check"
+},
+"p129": {
+"v": "L",
+"ms": 1484,
+"half": "check"
+},
+"p130": {
+"v": "L",
+"ms": 4675,
+"half": "check"
+},
+"p131": {
+"v": "L",
+"ms": 3757,
+"half": "choose"
+},
+"p132": {
+"v": "R",
+"ms": 1816,
+"half": "check"
+},
+"p133": {
+"v": "L",
+"ms": 3088,
+"half": "choose"
+},
+"p134": {
+"v": "R",
+"ms": 1388,
+"half": "check"
+},
+"p135": {
+"v": "L",
+"ms": 5184,
+"half": "choose"
+},
+"p136": {
+"v": "L",
+"ms": 1823,
+"half": "check"
+},
+"p137": {
+"v": "L",
+"ms": 1861,
+"half": "check"
+},
+"p138": {
+"v": "L",
+"ms": 7937,
+"half": "check"
+},
+"p139": {
+"v": "L",
+"ms": 1284,
+"half": "check"
+},
+"p140": {
+"v": "L",
+"ms": 1564,
+"half": "check"
+},
+"p141": {
+"v": "L",
+"ms": 2103,
+"half": "choose"
+},
+"p142": {
+"v": "R",
+"ms": 23662,
+"half": "check"
+},
+"p143": {
+"v": "R",
+"ms": 2488,
+"half": "choose"
+},
+"p144": {
+"v": "R",
+"ms": 1884,
+"half": "check"
+},
+"p145": {
+"v": "R",
+"ms": 8876,
+"half": "choose"
+},
+"p146": {
+"v": "L",
+"ms": 4067,
+"half": "check"
+},
+"p147": {
+"v": "L",
+"ms": 1763,
+"half": "choose"
+},
+"p148": {
+"v": "L",
+"ms": 14931,
+"half": "choose"
+},
+"p149": {
+"v": "R",
+"ms": 1213,
+"half": "check"
+},
+"p150": {
+"v": "L",
+"ms": 2411,
+"half": "check"
+},
+"p151": {
+"v": "L",
+"ms": 1208,
+"half": "choose"
+},
+"p152": {
+"v": "L",
+"ms": 2129,
+"half": "choose"
+},
+"p153": {
+"v": "L",
+"ms": 5352,
+"half": "choose"
+},
+"p154": {
+"v": "R",
+"ms": 17962,
+"half": "check"
+},
+"p155": {
+"v": "L",
+"ms": 5895,
+"half": "choose"
+},
+"p156": {
+"v": "R",
+"ms": 4853,
+"half": "check"
+},
+"p157": {
+"v": "R",
+"ms": 2322,
+"half": "choose"
+},
+"p158": {
+"v": "L",
+"ms": 6729,
+"half": "check"
+},
+"p159": {
+"v": "L",
+"ms": 2074,
+"half": "choose"
+},
+"p160": {
+"v": "L",
+"ms": 5241,
+"half": "check"
+},
+"p161": {
+"v": "L",
+"ms": 3828,
+"half": "check"
+},
+"p162": {
+"v": "L",
+"ms": 12553,
+"half": "check"
+},
+"p163": {
+"v": "R",
+"ms": 2718,
+"half": "check"
+},
+"p164": {
+"v": "R",
+"ms": 12647,
+"half": "check"
+},
+"p165": {
+"v": "L",
+"ms": 2232,
+"half": "check"
+},
+"p166": {
+"v": "L",
+"ms": 6537,
+"half": "check"
+},
+"p167": {
+"v": "R",
+"ms": 4303,
+"half": "choose"
+},
+"p168": {
+"v": "R",
+"ms": 1695,
+"half": "check"
+},
+"p169": {
+"v": "R",
+"ms": 4102,
+"half": "check"
+},
+"p170": {
+"v": "L",
+"ms": 3992,
+"half": "check"
+},
+"p171": {
+"v": "L",
+"ms": 1934,
+"half": "check"
+},
+"p172": {
+"v": "R",
+"ms": 12529,
+"half": "check"
+},
+"p173": {
+"v": "L",
+"ms": 9589,
+"half": "choose"
+},
+"p174": {
+"v": "R",
+"ms": 14088,
+"half": "choose"
+},
+"p175": {
+"v": "L",
+"ms": 3614,
+"half": "check"
+},
+"p176": {
+"v": "L",
+"ms": 7476,
+"half": "check"
+},
+"p177": {
+"v": "R",
+"ms": 9210,
+"half": "choose"
+},
+"p178": {
+"v": "R",
+"ms": 3140,
+"half": "choose"
+},
+"p179": {
+"v": "L",
+"ms": 3597,
+"half": "check"
+},
+"p180": {
+"v": "L",
+"ms": 9111,
+"half": "choose"
+},
+"p181": {
+"v": "L",
+"ms": 1388,
+"half": "choose"
+},
+"p182": {
+"v": "R",
+"ms": 2848,
+"half": "check"
+},
+"p183": {
+"v": "L",
+"ms": 6690,
+"half": "check"
+},
+"p184": {
+"v": "R",
+"ms": 9340,
+"half": "check"
+},
+"p185": {
+"v": "L",
+"ms": 8350,
+"half": "check"
+},
+"p186": {
+"v": "L",
+"ms": 4920,
+"half": "check"
+},
+"p187": {
+"v": "L",
+"ms": 7227,
+"half": "check"
+},
+"p188": {
+"v": "L",
+"ms": 7725,
+"half": "choose"
+},
+"p189": {
+"v": "R",
+"ms": 4636,
+"half": "choose"
+},
+"p190": {
+"v": "R",
+"ms": 2601,
+"half": "check"
+},
+"p191": {
+"v": "L",
+"ms": 4537,
+"half": "choose"
+},
+"p192": {
+"v": "L",
+"ms": 3319,
+"half": "choose"
+},
+"p193": {
+"v": "R",
+"ms": 1784,
+"half": "check"
+},
+"p194": {
+"v": "L",
+"ms": 1421,
+"half": "choose"
+},
+"p195": {
+"v": "L",
+"ms": 6604,
+"half": "check"
+},
+"p196": {
+"v": "L",
+"ms": 1814,
+"half": "check"
+},
+"p197": {
+"v": "R",
+"ms": 2765,
+"half": "choose"
+},
+"p198": {
+"v": "R",
+"ms": 11385,
+"half": "choose"
+},
+"p199": {
+"v": "L",
+"ms": 1646,
+"half": "choose"
+},
+"p200": {
+"v": "R",
+"ms": 4913,
+"half": "check"
+},
+"p201": {
+"v": "R",
+"ms": 2246,
+"half": "choose"
+},
+"p202": {
+"v": "R",
+"ms": 1270,
+"half": "choose"
+},
+"p203": {
+"v": "L",
+"ms": 2059,
+"half": "choose"
+},
+"p204": {
+"v": "R",
+"ms": 1967,
+"half": "choose"
+},
+"p205": {
+"v": "L",
+"ms": 3591,
+"half": "check"
+},
+"p206": {
+"v": "R",
+"ms": 4817,
+"half": "check"
+},
+"p207": {
+"v": "R",
+"ms": 2536,
+"half": "choose"
+},
+"p208": {
+"v": "L",
+"ms": 1291,
+"half": "choose"
+},
+"p209": {
+"v": "R",
+"ms": 3020,
+"half": "check"
+},
+"p210": {
+"v": "R",
+"ms": 3285,
+"half": "check"
+},
+"p211": {
+"v": "R",
+"ms": 7033,
+"half": "choose"
+},
+"p212": {
+"v": "L",
+"ms": 2261,
+"half": "choose"
+},
+"p213": {
+"v": "R",
+"ms": 9010,
+"half": "check"
+},
+"p214": {
+"v": "R",
+"ms": 20273,
+"half": "check"
+},
+"p215": {
+"v": "L",
+"ms": 5436,
+"half": "choose"
+},
+"p216": {
+"v": "R",
+"ms": 5222,
+"half": "check"
+},
+"p217": {
+"v": "R",
+"ms": 2937,
+"half": "choose"
+},
+"p218": {
+"v": "L",
+"ms": 3117,
+"half": "check"
+},
+"p219": {
+"v": "L",
+"ms": 1352,
+"half": "check"
+},
+"p220": {
+"v": "R",
+"ms": 5932,
+"half": "choose"
+},
+"p221": {
+"v": "L",
+"ms": 1787,
+"half": "choose"
+},
+"p222": {
+"v": "L",
+"ms": 1976,
+"half": "check"
+},
+"p223": {
+"v": "R",
+"ms": 8573,
+"half": "check"
+},
+"p224": {
+"v": "L",
+"ms": 1706,
+"half": "check"
+},
+"p225": {
+"v": "L",
+"ms": 2479,
+"half": "check"
+},
+"p226": {
+"v": "R",
+"ms": 7857,
+"half": "check"
+},
+"p227": {
+"v": "L",
+"ms": 1877,
+"half": "check"
+},
+"p228": {
+"v": "R",
+"ms": 8119,
+"half": "check"
+},
+"p229": {
+"v": "L",
+"ms": 13183,
+"half": "check"
+},
+"p230": {
+"v": "L",
+"ms": 11000,
+"half": "choose"
+},
+"p231": {
+"v": "R",
+"ms": 1966,
+"half": "check"
+},
+"p232": {
+"v": "R",
+"ms": 4008,
+"half": "check"
+},
+"p233": {
+"v": "L",
+"ms": 2916,
+"half": "choose"
+},
+"p234": {
+"v": "L",
+"ms": 7987,
+"half": "choose"
+},
+"p235": {
+"v": "R",
+"ms": 3627,
+"half": "check"
+},
+"p236": {
+"v": "L",
+"ms": 1430,
+"half": "choose"
+},
+"p237": {
+"v": "R",
+"ms": 11746,
+"half": "choose"
+},
+"p238": {
+"v": "L",
+"ms": 2678,
+"half": "choose"
+},
+"p239": {
+"v": "L",
+"ms": 6302,
+"half": "choose"
+},
+"p240": {
+"v": "L",
+"ms": 2371,
+"half": "check"
+},
+"p241": {
+"v": "R",
+"ms": 2240,
+"half": "check"
+},
+"p242": {
+"v": "L",
+"ms": 1555,
+"half": "check"
+},
+"p243": {
+"v": "L",
+"ms": 6820,
+"half": "check"
+},
+"p244": {
+"v": "L",
+"ms": 9087,
+"half": "choose"
+},
+"p245": {
+"v": "R",
+"ms": 2422,
+"half": "choose"
+},
+"p246": {
+"v": "R",
+"ms": 2766,
+"half": "choose"
+},
+"p247": {
+"v": "L",
+"ms": 4198,
+"half": "check"
+},
+"p248": {
+"v": "R",
+"ms": 11392,
+"half": "choose"
+},
+"p249": {
+"v": "L",
+"ms": 4588,
+"half": "check"
+},
+"p250": {
+"v": "R",
+"ms": 1812,
+"half": "check"
+},
+"p251": {
+"v": "R",
+"ms": 1816,
+"half": "check"
+},
+"p252": {
+"v": "R",
+"ms": 4446,
+"half": "check"
+},
+"p253": {
+"v": "R",
+"ms": 1682,
+"half": "choose"
+},
+"p254": {
+"v": "L",
+"ms": 1571,
+"half": "choose"
+},
+"p255": {
+"v": "R",
+"ms": 2466,
+"half": "choose"
+},
+"p256": {
+"v": "R",
+"ms": 3004,
+"half": "choose"
+},
+"p257": {
+"v": "R",
+"ms": 3609,
+"half": "check"
+},
+"p258": {
+"v": "R",
+"ms": 10915,
+"half": "check"
+},
+"p259": {
+"v": "R",
+"ms": 1541,
+"half": "choose"
+},
+"p260": {
+"v": "L",
+"ms": 1865,
+"half": "choose"
+},
+"p261": {
+"v": "L",
+"ms": 4180,
+"half": "check"
+},
+"p262": {
+"v": "L",
+"ms": 4506,
+"half": "check"
+},
+"p263": {
+"v": "R",
+"ms": 3847,
+"half": "choose"
+},
+"p264": {
+"v": "R",
+"ms": 5552,
+"half": "choose"
+},
+"p265": {
+"v": "R",
+"ms": 5240,
+"half": "choose"
+},
+"p266": {
+"v": "L",
+"ms": 8165,
+"half": "choose"
+},
+"p267": {
+"v": "R",
+"ms": 3031,
+"half": "choose"
+},
+"p268": {
+"v": "R",
+"ms": 3865,
+"half": "choose"
+},
+"p269": {
+"v": "L",
+"ms": 2391,
+"half": "choose"
+},
+"p270": {
+"v": "R",
+"ms": 4496,
+"half": "choose"
+},
+"p271": {
+"v": "L",
+"ms": 1949,
+"half": "check"
+},
+"p272": {
+"v": "=",
+"ms": 8110,
+"half": "choose"
+},
+"p273": {
+"v": "L",
+"ms": 8170,
+"half": "choose"
+},
+"p274": {
+"v": "R",
+"ms": 1342,
+"half": "choose"
+},
+"p275": {
+"v": "R",
+"ms": 1727,
+"half": "check"
+},
+"p276": {
+"v": "R",
+"ms": 2098,
+"half": "choose"
+},
+"p277": {
+"v": "R",
+"ms": 2725,
+"half": "check"
+},
+"p278": {
+"v": "=",
+"ms": 3286,
+"half": "check"
+},
+"p279": {
+"v": "=",
+"ms": 1529,
+"half": "check"
+},
+"p280": {
+"v": "L",
+"ms": 1786,
+"half": "check"
+},
+"p281": {
+"v": "L",
+"ms": 1793,
+"half": "choose"
+},
+"p282": {
+"v": "L",
+"ms": 12893,
+"half": "choose"
+},
+"p283": {
+"v": "R",
+"ms": 7534,
+"half": "choose"
+},
+"p284": {
+"v": "R",
+"ms": 1890,
+"half": "choose"
+},
+"p285": {
+"v": "L",
+"ms": 3725,
+"half": "check"
+},
+"p286": {
+"v": "R",
+"ms": 11055,
+"half": "check"
+},
+"p287": {
+"v": "L",
+"ms": 3376,
+"half": "check"
+},
+"p288": {
+"v": "L",
+"ms": 5846,
+"half": "check"
+},
+"p289": {
+"v": "L",
+"ms": 3966,
+"half": "choose"
+},
+"p290": {
+"v": "R",
+"ms": 6401,
+"half": "choose"
+},
+"p291": {
+"v": "R",
+"ms": 2499,
+"half": "check"
+},
+"p292": {
+"v": "R",
+"ms": 1137,
+"half": "choose"
+},
+"p293": {
+"v": "L",
+"ms": 38689,
+"half": "check"
+},
+"p294": {
+"v": "R",
+"ms": 1667,
+"half": "check"
+},
+"p295": {
+"v": "R",
+"ms": 4920,
+"half": "choose"
+},
+"p296": {
+"v": "L",
+"ms": 2159,
+"half": "check"
+},
+"p297": {
+"v": "R",
+"ms": 6781,
+"half": "choose"
+},
+"p298": {
+"v": "=",
+"ms": 2884,
+"half": "choose"
+},
+"p299": {
+"v": "R",
+"ms": 3234,
+"half": "check"
+},
+"p300": {
+"v": "L",
+"ms": 4093,
+"half": "choose"
+}
+}

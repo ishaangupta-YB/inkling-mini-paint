@@ -1,6 +1,6 @@
 You are taking over version 2 of my project: train Inkling 2 Small with RL to paint beautiful, accurate watercolors by writing code, and test honestly how it compares with the best models.
 
-Repository: ishaangupta-YB/inkling-mini-paint, branch claude/upbeat-cori-pv0nxe (the default branch).
+Repository: ishaangupta-YB/inkling-mini-paint. Everything below is on the branch claude/upbeat-cori-pv0nxe. If plan_v2/ is missing in your checkout, run: git fetch origin claude/upbeat-cori-pv0nxe && git merge --ff-only FETCH_HEAD
 
 READ FIRST, completely, in this order
 1. plan_v2/PLAN.md (the plan; follow it)

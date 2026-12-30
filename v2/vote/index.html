@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Which painting is better</title>
+<meta name="claude:search" content="A private voting page for pairs of watercolor paintings. It shows one request and two paintings side by side; a person taps the better one, or says they are about the same. Votes save by themselves and voting can stop and go on later. Also known as a blind A/B comparison or preference test.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15171a);--ink:light-dark(#17191c,#f0efec);--soft:light-dark(#646a72,#a5abb3);--line:light-dark(#d9dce0,#34383e);--go:light-dark(#0b5fd0,#7db4ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Figtree,system-ui,sans-serif;overflow-x:clip}
+main{min-height:100%;max-width:1160px;margin:auto;padding:14px 16px 20px;display:flex;flex-direction:column;gap:12px}
+header{display:flex;gap:14px;align-items:center;color:var(--soft);font-size:14px}
+#bar{flex:1;height:6px;background:var(--line);border-radius:3px;overflow:hidden}#fill{display:block;height:100%;width:0;background:var(--go)}
+h1{font-size:clamp(20px,3.2vw,28px);line-height:1.2;font-weight:700;margin:4px 0 0;min-height:2.4em;display:flex;align-items:center;text-wrap:balance}
+#pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#pair button{padding:0;border:0;background:none;border-radius:6px;cursor:pointer;position:relative;display:block;width:100%;outline:4px solid transparent;outline-offset:3px}
+#pair img{display:block;width:100%;aspect-ratio:1;border-radius:6px;background:var(--line)}
+#pair button:hover,button:focus-visible{outline-color:var(--line)}#pair button.pick{outline-color:var(--go)}
+#more{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+#more button,#done button{min-height:46px;padding:0 20px;font:500 16px Figtree,system-ui,sans-serif;color:var(--ink);background:none;border:1.5px solid var(--line);border-radius:8px;cursor:pointer}
+#more button:disabled{opacity:.4;cursor:default}
+p{margin:0;color:var(--soft);max-width:70ch}#help{text-align:center;align-self:center;font-size:15px}
+#say{min-height:1.4em;text-align:center;align-self:center;font-size:15px}#say.bad{color:light-dark(#b3261e,#ff9d95);font-weight:500}
+#done{margin:auto;text-align:center;display:grid;gap:14px;justify-items:center}#done h2{margin:0;font-size:36px;line-height:1.1}
+[hidden]{display:none!important}
+</style></head><body><main>
+<header><span id="count">Loading</span><span id="bar"><i id="fill"></i></span><span id="left"></span></header>
+<section id="vote" hidden>
+<h1 id="ask"></h1>
+<div id="pair"><button id="L" aria-label="The left painting is better"><img id="iL" alt="Left painting"></button><button id="R" aria-label="The right painting is better"><img id="iR" alt="Right painting"></button></div>
+</section>
+<div id="more" hidden><button id="undo">Go back one</button><button id="same">About the same</button></div>
+<p id="help" hidden>Tap the painting you would rather have, for this request. Trust your first look. Keys: left arrow, right arrow, down for about the same, backspace to go back.</p>
+<p id="say" role="status"></p>
+<div id="done" hidden><h2>All pairs are done</h2><p>Your votes are saved. Go back to the chat and say that you have finished.</p><button id="back">Look at the last pair again</button></div>
+</main><script>
+{
+const $=i=>document.getElementById(i),KEY='votes-v2';
+let pairs=[],votes={},at=0,db=null,shown=0,busy=false,queue=[],sending=false,synced=false;
+const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify({votes,queue}))}catch{}};
+const say=(t,bad)=>{$('say').textContent=t||'';$('say').className=bad?'bad':''};
+function next(){at=pairs.findIndex(p=>!votes[p.id]);if(at<0)at=pairs.length;show()}
+function show(){
+  const n=pairs.filter(p=>votes[p.id]).length,end=at>=pairs.length;
+  $('count').textContent=n+' of '+pairs.length;$('fill').style.width=100*n/pairs.length+'%';
+  const m=Math.ceil((pairs.length-n)*8/60);$('left').textContent=n<pairs.length?'about '+m+' min left':'';
+  $('vote').hidden=$('more').hidden=$('help').hidden=end;$('done').hidden=!end;if(end)return;
+  const p=pairs[at];$('ask').textContent=p.ask;
+  for(const s of['L','R']){$('i'+s).src='img/'+p[s]+'.jpg';$(s).classList.toggle('pick',votes[p.id]?.v===s)}
+  $('undo').disabled=at===0;shown=Date.now();
+  for(const q of pairs.slice(at+1,at+4))for(const s of['L','R'])new Image().src='img/'+q[s]+'.jpg';
+}
+function pick(v){
+  if(busy||at>=pairs.length)return;busy=true;const p=pairs[at];
+  votes[p.id]={v,ms:Date.now()-shown,at:Date.now(),n:at};queue=queue.filter(i=>i!==p.id);queue.push(p.id);keep();send();
+  if(v!=='=')$(v).classList.add('pick');
+  setTimeout(()=>{busy=false;next();document.activeElement?.blur()},160);
+}
+async function send(){
+  if(sending||!db||!synced)return;sending=true;let wait=0;
+  while(queue.length){const id=queue[0],mine=votes[id];
+    try{await db.doc('votes/'+id).set(mine);if(votes[id]===mine)queue=queue.filter(i=>i!==id);keep();wait=0;say('')}
+    catch(e){wait=Math.min(20,wait*2||2);say('Not saved yet: '+queue.length+' waiting. Keep this page open; it tries again by itself.',true);await new Promise(r=>setTimeout(r,wait*1000))}}
+  sending=false;
+}
+$('L').onclick=()=>pick('L');$('R').onclick=()=>pick('R');$('same').onclick=()=>pick('=');
+const back=()=>{if(at>0&&!busy){at--;show()}};$('undo').onclick=back;$('back').onclick=back;
+addEventListener('keydown',e=>{const k={ArrowLeft:()=>pick('L'),ArrowRight:()=>pick('R'),ArrowDown:()=>pick('='),Backspace:back}[e.key];if(k&&!e.repeat){e.preventDefault();k()}});
+(async()=>{
+  try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');votes=o.votes||{};queue=o.queue||[]}catch{}
+  try{pairs=await(await fetch('pairs.json')).json()}catch{return say('The pairs did not load. Reload the page.',true)}
+  const ids=new Set(pairs.map(p=>p.id));for(const i in votes)if(!ids.has(i))delete votes[i];queue=queue.filter(i=>ids.has(i));
+  next();
+  db=await(window.claude?.use?.('db')??null);
+  if(!db)return say('Votes cannot be saved in this view. Open the page on claude.ai while signed in, then vote.',true);
+  const read=async()=>{const s=await db.collection('votes').limit(1000).get();const touched=at,before=votes[pairs[at]?.id];
+    for(const d of s.docs)if(ids.has(d.id)&&!queue.includes(d.id))votes[d.id]=d.data();
+    const stored=new Set(s.docs.map(d=>d.id));for(const i in votes)if(!stored.has(i)&&!queue.includes(i))queue.push(i);
+    keep();synced=true;if(!before&&votes[pairs[touched]?.id])next();else show();send()};
+  for(let i=0;!synced;i++){try{await read()}catch{say('Looking for your saved votes…');await new Promise(r=>setTimeout(r,3000+i*2000))}}
+  say('');
+})();
+}
+</script></body></html>

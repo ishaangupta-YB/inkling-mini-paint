@@ -59,3 +59,18 @@
 - Dev against the untrained model (`rehearsal/lr1e-4/versus.txt`), 136 pairs where both painted, trained preferred by: DeepSeek 75.0% (67.7 to 82.3), GLM 73.5% (65.4 to 81.0), Kimi 82.0% (76.3 to 87.7). Counting failures as losses, 160 pairs: 69.1%, 67.8%, 75.0%.
 - First run for comparison, failures counted: 72.2%, 68.1%, 69.4%. The two runs are close; no judge has compared them with each other directly.
 - Owner's blind vote: 158 pairs (80 first run, 78 second), sides drawn at random, page made and tried end to end. Only paintings that painted are in it, so it says nothing about the failures.
+- **The owner's blind vote, 158 votes, 31 ties, by the rule fixed beforehand: both runs count as better than the untrained model.** 5e-5: 63.7% (53.7 to 73.8, 80 pairs: 43 better, 16 the same, 21 worse). 1e-4: 66.0% (55.7 to 75.6, 78 pairs: 44, 15, 19). The two cannot be told apart, and failures were not in the vote (99% against 89% painted).
+
+## 30 December 2026: the long run
+
+- The owner asked for it, in the first session (`claude/intelligent-pascal-gwqi8t`). The second session has stopped.
+- The two rehearsal runs compared with each other for the first time (`rehearsal/fast-vs-gentle.json`, `pictures/rehearsal-fast-vs-gentle.jpg`), failures counted as losses: the outside examiner Kimi prefers 1e-4 in 72.5% (63.7 to 81.2, 80 pairs), DeepSeek in 57.2% (48.1 to 66.6, 160 pairs). By eye 1e-4 is richer too. Its fault was length alone, and that got out of hand after update 16.
+- **So the long run goes on from the 1e-4 rehearsal at update 15** (62 of 64 painted, none cut off, median 5,277 tokens), with its optimiser state, **at learning rate 5e-5**: the rate that stayed steady, and the one the studies of this size used. Same order of requests, 300 updates in all. Update 15 itself was never measured on the dev requests; the milestone at update 25 is the first check. If it does not at least equal the 5e-5 rehearsal there, go back to that run's save (`run-e4e16a00b0814feeb4a78e8f138d04c1/s20r58257`).
+- "u20" in the milestone files is the 5e-5 rehearsal after 20 updates.
+- Changes to `v2/rl.py`, all tested offline and with a stand-in for Fireworks (`v2/test_rl.py`):
+  - A try that painted pays for length above 5,500 tokens, up to 0.25 of reward at the 8,192 limit. Reason: the 1e-4 rehearsal grew until 10 of 64 programs were cut off. At the start about four in ten tries are longer than that.
+  - Every 25 updates: 40 dev requests x 4 tries. Scored by `v2/milestone.py` against the untrained model and the milestone 50 updates earlier, by DeepSeek (the training judge) and Kimi K3.1 Pro (outside examiner, never in the reward).
+  - Stops by itself: over ten updates fewer than 90% painted, variety under 0.08 (0.13 now), more than 6 of 64 cut off, or more than 16 left out; also on any cost, a refusal of the free tier, or $25 on Nexus.
+  - CLIP uses two processor cores: with four, it and the painting browsers slowed each other down badly.
+- `v2/keep.sh` pushes the save and the numbers after each round, and makes every 50th update a lasting model `inkling2-watercolor-v2-uNNN`.
+- **To go on after a lost machine:** set up as in `replicate/setup.sh` (cookbook only), copy `results_v2/long/{state.json,metrics.jsonl,snapshots.jsonl,dev-u*.jsonl}` to `runs_v2/long/`, `results_v2/rehearsal/lr5e-5/dev.jsonl` to `runs_v2/long/dev-u20.jsonl`, the corner rows of `results_v2/base-dev.jsonl` to `runs_v2/base-dev.jsonl`, touch `dev-uN.done` for the milestones already scored, then `setsid bash v2/long.sh`.

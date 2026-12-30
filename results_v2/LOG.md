@@ -38,3 +38,15 @@
 **30 December 2026, phase 2: the rehearsal**
 - The owner, told that the gate is not passed, decided to run the rehearsal anyway (20 updates at learning rate 5e-5 and 20 at 1e-4). The long run still waits for the owner's OK.
 - `v2/rl.py` tested live, 2 tiny updates (2 requests x 4 tries), $0: training step, save, stop and going on from a save all work. Then 5 of 8 programs painted in the second one; ordinary invented calls, two of the three failures on one request. Rehearsal started 16:30 UTC.
+
+## 30 December 2026: first rehearsal run (learning rate 5e-5, 20 updates) finished
+
+- 16:28 to 19:34 UTC, one start, no crash, Fireworks books unchanged at $0.002784. Checkpoint after update 20 saved.
+- Dev, 40 requests x 4 tries, against the untrained model (corner prompt; `v2/before_after.py`, output in `rehearsal/lr5e-5/versus.txt`):
+  - painted 158 of 160 (99%), untrained 301 of 320 (94%).
+  - Side by side, 148 pairs where both painted, trained preferred by: DeepSeek (the training judge) 71.3% (63.7 to 78.3), GLM 66.9% (60.4 to 72.8), Kimi K3.1 Pro (not in the reward, never a teacher) 68.2% (58.9 to 76.7).
+  - Absolute grades: DeepSeek up on all three questions, GLM up by about 0.02 but every interval includes zero. CLIP-L +0.37 (-0.29 to +1.06), no clear change.
+- Limits: models judged this, not the owner. The training judge agreed with the owner on only 67% of pairs and its gate was not passed, so the owner's own blind vote is still the real test. One run, one seed.
+- Variety among the 8 tries of a request showed no steady fall: 0.135 on average in updates 1 to 3, 0.123 in updates 18 to 20, 0.147 at update 16.
+- The scoring shared this machine with the start of the second run, whose first update took 20 minutes instead of about 8. No try was lost.
+- Picture, try 0 of every dev request, nothing picked: `pictures/rehearsal-lr5e-5.jpg`.

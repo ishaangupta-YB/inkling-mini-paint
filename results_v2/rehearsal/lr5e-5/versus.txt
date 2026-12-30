@@ -1,0 +1,14 @@
+runs_v2/lr5e-5 40 requests
+  untrained  painted 301 of 320
+  trained    painted 158 of 160
+  glm_subject  untrained 0.722 trained 0.737 change (0.015, -0.025, 0.057)
+  glm_paint    untrained 0.710 trained 0.734 change (0.024, -0.006, 0.057)
+  glm_appeal   untrained 0.715 trained 0.737 change (0.022, -0.002, 0.046)
+  ds_subject   untrained 0.440 trained 0.451 change (0.011, 0.003, 0.018)
+  ds_paint     untrained 0.381 trained 0.415 change (0.034, 0.021, 0.049)
+  ds_appeal    untrained 0.414 trained 0.433 change (0.02, 0.01, 0.029)
+  clip         untrained 4.524 trained 4.898 change (0.375, -0.29, 1.06)
+  glm   trained preferred: 148 painted pairs (0.669, 0.604, 0.728); with failures 160 (0.681, 0.616, 0.741); unread 0
+  ds    trained preferred: 148 painted pairs (0.713, 0.637, 0.783); with failures 160 (0.722, 0.65, 0.791); unread 0
+  kimi  trained preferred: 148 painted pairs (0.682, 0.589, 0.767); with failures 160 (0.694, 0.606, 0.775); unread 0
+Nexus this month $10.74

@@ -1,0 +1,2282 @@
+{
+"q001": {
+"request": "train-90ae37d4",
+"thing": "lynx",
+"level": 1,
+"again": false,
+"ask": "Paint a grey lynx from slightly above, showing its tufted ears with dry-brush texture.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "dcecf95992066fe2.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "7374da5dcfdcc77c.png"
+}
+},
+"q002": {
+"request": "train-c69951cd",
+"thing": "doughnut",
+"level": 3,
+"again": false,
+"ask": "Paint a doughnut on a ledge with a pigeon standing beside it, pecking toward the doughnut.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "8058435364350149.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "d17912d0051b493e.png"
+}
+},
+"q003": {
+"request": "train-b10a429e",
+"thing": "surfboard",
+"level": 1,
+"again": false,
+"ask": "Paint a red surfboard seen from the front, with a long fin tip visible at the top.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "17b3194ca9721fe5.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "31e0631c629d3319.png"
+}
+},
+"q004": {
+"request": "train-379001b3",
+"thing": "zebra",
+"level": 2,
+"again": false,
+"ask": "Paint a zebra standing on a snowy field, its black and white stripes bold against the pale ground, bare trees far behind it, soft grey sky above.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "4f48b5841985ba81.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "9317904120ec84e9.png"
+}
+},
+"q005": {
+"request": "train-ff82d45f",
+"thing": "pagoda",
+"level": 3,
+"again": false,
+"ask": "Paint a tall red pagoda with a single large tulip growing near its stone steps, the flower leaning slightly toward the building.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "ed118efcff4f2340.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "5fc77c308058c554.png"
+}
+},
+"q006": {
+"request": "train-dbd65701",
+"thing": "melon",
+"level": 4,
+"again": false,
+"ask": "Paint a melon at dawn, with white paper left for the highlights.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "8862b11ea120e343.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "207c14a9ead519e9.png"
+}
+},
+"q007": {
+"request": "train-5dadb21c",
+"thing": "burrito",
+"level": 1,
+"again": false,
+"ask": "Paint a golden-brown burrito off-centre, showing its wrapped seam.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "ff495e279458edaa.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "b72ddbf76b8103bf.png"
+}
+},
+"q008": {
+"request": "train-9d9d36ac",
+"thing": "albatross",
+"level": 4,
+"again": false,
+"ask": "Paint an albatross over the sea, foam in the foreground, waves in the middle, far horizon behind.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "c103b18f516dc496.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "8433412337918f63.png"
+}
+},
+"q009": {
+"request": "train-af60ff79",
+"thing": "eagle",
+"level": 2,
+"again": false,
+"ask": "Paint an eagle on a rocky hill.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "d061e3b5c65fc1a6.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "45c33a395eb8cd6b.png"
+}
+},
+"q010": {
+"request": "train-cda04f2d",
+"thing": "river",
+"level": 3,
+"again": false,
+"ask": "Paint a covered bridge over a calm river, using pale, delicate washes for water and reflections.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "6a9ffe35daf31aa4.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "93fb988bd66aad92.png"
+}
+},
+"q011": {
+"request": "train-fc97e708",
+"thing": "flute",
+"level": 2,
+"again": false,
+"ask": "Paint a wooden flute resting on a mossy stone beside a quiet pond.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "846a0512d4ae27df.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "13e235999dc08a28.png"
+}
+},
+"q012": {
+"request": "train-7eaba02b",
+"thing": "mandarin",
+"level": 3,
+"again": false,
+"ask": "Paint a mandarin resting on the ground in front of a glowing street lamp at dusk.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "0973f6b778ac2265.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "2b8118a46c1bc7cb.png"
+}
+},
+"q013": {
+"request": "train-c8a8588d",
+"thing": "pinecone",
+"level": 1,
+"again": false,
+"ask": "Paint a brown pinecone at a three-quarter angle, showing its layered scales.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "5176faf365e7511e.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "966736355f5e1381.png"
+}
+},
+"q014": {
+"request": "train-06fb85d0",
+"thing": "carrot",
+"level": 4,
+"again": false,
+"ask": "Paint an orange carrot reflected in water with dry-brush texture.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "c64a66b91dbeb109.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "68b89389bfa18b9a.png"
+}
+},
+"q015": {
+"request": "train-d8907a56",
+"thing": "guitar",
+"level": 4,
+"again": false,
+"ask": "Paint a yellow guitar dancing in falling pink petals.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "851a5df88eaf2c11.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "7e9e934d3ca07cee.png"
+}
+},
+"q016": {
+"request": "train-9520bdd5",
+"thing": "village street",
+"level": 4,
+"again": false,
+"ask": "Paint the village street windswept and grey-blue, bare trees bent sideways, shutters rattling loose, roofs dark with rain, all built up in layered glazes.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "13a98e37215cc5e9.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "b58182e67f7f14c9.png"
+}
+},
+"q017": {
+"request": "train-03b82d00",
+"thing": "fountain pen",
+"level": 2,
+"again": false,
+"ask": "Paint a black fountain pen with a silver nib resting on a wooden desk against a plain white wall, its cap lying beside it.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "8f9ae6da68ae8e02.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "b74c83dd86f423f5.png"
+}
+},
+"q018": {
+"request": "train-1fb85b6d",
+"thing": "beret",
+"level": 4,
+"again": false,
+"ask": "Paint a proud red beret tilted high on its stem in bright sunshine, leaving the white paper bare for its shining lights.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "41125679e2c8208d.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "ebcd3ced2279cd18.png"
+}
+},
+"q019": {
+"request": "train-6bad4678",
+"thing": "scooter",
+"level": 4,
+"again": false,
+"ask": "Paint a bright yellow scooter standing tall under a clear, sunny sky, radiating pride.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "69096baeb64c8021.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "df52268e7484c209.png"
+}
+},
+"q020": {
+"request": "train-7cb7dc25",
+"thing": "tent",
+"level": 3,
+"again": false,
+"ask": "Paint a green tent pitched on a grassy bank beside a winding river.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "a540f08fdcba41f6.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "8ade3e9d4fa3d4ba.png"
+}
+},
+"q021": {
+"request": "train-ffb93e33",
+"thing": "narwhal",
+"level": 4,
+"again": false,
+"ask": "Paint a narwhal resting near an ice floe, with a trail of broken ice leading toward it.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "b82569dcd2f51311.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "2a9a0c2b7daaa7a9.png"
+}
+},
+"q022": {
+"request": "train-53f0a9f2",
+"thing": "spatula",
+"level": 3,
+"again": false,
+"ask": "Paint a wooden spatula resting beside a small green cabbage on a table, the spatula leaning against it, rendered in soft layered glazes.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "e603620c63ea68a8.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "756e75590bb45ef5.png"
+}
+},
+"q023": {
+"request": "train-5773f3ae",
+"thing": "baby stroller",
+"level": 1,
+"again": false,
+"ask": "Paint a red baby stroller off-centre, its folded canopy tilted back and one wheel missing.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "f88dc7031f4820d1.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "baa23599c8ec810a.png"
+}
+},
+"q024": {
+"request": "train-a0d93cdf",
+"thing": "falcon",
+"level": 3,
+"again": false,
+"ask": "Paint a falcon perched on a bird feeder with wet-on-wet washes",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "6643c767ab30a99f.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "2d50d0ab415ebb2e.png"
+}
+},
+"q025": {
+"request": "train-d072c9c2",
+"thing": "muffin",
+"level": 2,
+"again": false,
+"ask": "Paint a muffin on a wooden shelf.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "9dfc65e10fdcf83f.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "63518fd86bac2df4.png"
+}
+},
+"q026": {
+"request": "train-e5454ef7",
+"thing": "olive oil bottle",
+"level": 1,
+"again": false,
+"ask": "Paint a dark green olive oil bottle seen from slightly above, showing its narrow spout.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "f6353c75cfce4df4.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "ff2dee9beb7546c7.png"
+}
+},
+"q027": {
+"request": "train-deace20a",
+"thing": "wristwatch",
+"level": 4,
+"again": false,
+"ask": "Paint a large wristwatch close up in the foreground, its face filling the view, with a small wristwatch far away on a distant table.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "9b4f3ef015df961e.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "d68680de4d387c48.png"
+}
+},
+"q028": {
+"request": "train-5302ad07",
+"thing": "bow tie",
+"level": 2,
+"again": false,
+"ask": "Paint a deep saturated blue bow tie lying under a tree in dappled shade.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "1ccd4034bfaa3927.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "102a7c855cf8652e.png"
+}
+},
+"q029": {
+"request": "train-32530e8a",
+"thing": "trumpet",
+"level": 1,
+"again": false,
+"ask": "Paint a golden trumpet from the front, its flared bell gleaming, with layered glazes.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "e3fc438003715849.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "c31c20a81c131bbb.png"
+}
+},
+"q030": {
+"request": "train-19fd3e52",
+"thing": "vineyard",
+"level": 3,
+"again": false,
+"ask": "Paint a vineyard with a paper lantern hanging beside the grapevines, using dry-brush texture.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "9cdfd931a91ff7d2.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "5fea45b8f4c5e35d.png"
+}
+},
+"q031": {
+"request": "train-d6e67304",
+"thing": "artichoke",
+"level": 1,
+"again": false,
+"ask": "Paint a green artichoke at a three-quarter angle, its layered petals tipped with purple, scales tightly closed.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "21646a539683f434.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "56e6a3d45669745e.png"
+}
+},
+"q032": {
+"request": "train-9110b752",
+"thing": "sunglasses",
+"level": 4,
+"again": false,
+"ask": "Paint black sunglasses reflected in calm water.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "55a6928c252ce8a7.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "5932b3dba25b803b.png"
+}
+},
+"q033": {
+"request": "train-f10cd9f3",
+"thing": "camel",
+"level": 2,
+"again": false,
+"ask": "Paint a camel walking over a sandy dune.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "a5497980ddf8333e.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "53cc36a611ae4ad8.png"
+}
+},
+"q034": {
+"request": "train-d0918674",
+"thing": "bed",
+"level": 3,
+"again": false,
+"ask": "Paint a wooden bed beside a cottage door, loose brushwork, soft morning colors.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "8c8b81e30022970a.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "1075d97bf2999b28.png"
+}
+},
+"q035": {
+"request": "train-2de3b1cd",
+"thing": "jar of pickles",
+"level": 3,
+"again": false,
+"ask": "Paint a jar of pickles beside a cup of coffee, with soft ink outlines around both.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "b646ba0da3e1a304.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "744e55ae9150460f.png"
+}
+},
+"q036": {
+"request": "train-2d97496e",
+"thing": "gecko",
+"level": 3,
+"again": false,
+"ask": "Paint a green gecko climbing on a potted plant placed on a sunny windowsill.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "6fd482d9801a27ef.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "0aa74952b563e2da.png"
+}
+},
+"q037": {
+"request": "train-22027519",
+"thing": "first aid kit",
+"level": 4,
+"again": false,
+"ask": "Paint a first aid kit in grey rain, drooping open, dry-brush texture.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "799842093c399e88.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "a1ad1caeb41ac7be.png"
+}
+},
+"q038": {
+"request": "train-2348a1f0",
+"thing": "walrus",
+"level": 4,
+"again": false,
+"ask": "Paint three walruses lying together on ice.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "801ec112dcccc125.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "e5d494c37bd5f95d.png"
+}
+},
+"q039": {
+"request": "train-7dff460d",
+"thing": "magnifying glass",
+"level": 1,
+"again": false,
+"ask": "Paint a red magnifying glass off-centre, its round lens showing a faint green tint at the edge, with a worn wooden handle.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "4740561e819c9fc2.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "522df6227e55be3d.png"
+}
+},
+"q040": {
+"request": "train-73ea44a9",
+"thing": "potato",
+"level": 4,
+"again": false,
+"ask": "Paint a proud golden potato standing upright in bright sunlight.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "51dc83f58f814f68.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "cf14e708aef1f77a.png"
+}
+},
+"q041": {
+"request": "train-46f2e19d",
+"thing": "rubber stamp",
+"level": 4,
+"again": false,
+"ask": "Paint a large rubber stamp near the front and a small rubber stamp far away.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "5cfbfc385d59d2ae.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "c9f1661666006d86.png"
+}
+},
+"q042": {
+"request": "train-1592749e",
+"thing": "kiwi bird",
+"level": 3,
+"again": false,
+"ask": "Paint a kiwi bird standing beside a scarecrow in a farm field, the bird pecking near the scarecrow's wooden post at sunset.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "fea9c2a08555eaf3.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "09d1aec63fa03f79.png"
+}
+},
+"q043": {
+"request": "train-b547c36e",
+"thing": "carnation",
+"level": 4,
+"again": false,
+"ask": "Paint a deep, saturated red carnation in a pot casting long shadows across the table.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "d50dce23781c1dfb.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "1cffd5d41995d977.png"
+}
+},
+"q044": {
+"request": "train-b5103859",
+"thing": "dog",
+"level": 4,
+"again": false,
+"ask": "Paint a dog on a grassy path leading to it, using a limited palette of ochre and blue.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "73aa968ce87f1875.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "ce30fb600e6e3a96.png"
+}
+},
+"q045": {
+"request": "train-88f50145",
+"thing": "hen",
+"level": 1,
+"again": false,
+"ask": "Paint a brown hen filling most of the sheet, with her bright red comb standing tall.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "ed6e4f22afcb40b6.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "97453994bef8963f.png"
+}
+},
+"q046": {
+"request": "train-9b688700",
+"thing": "pear",
+"level": 3,
+"again": false,
+"ask": "Paint a pear and a snowman near each other, the pear resting beside the snowman, with crisp edges.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "3444a3b65370fd6a.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "4721dd24815c0176.png"
+}
+},
+"q047": {
+"request": "train-47155312",
+"thing": "clownfish",
+"level": 3,
+"again": false,
+"ask": "Paint a clownfish half hidden by a red carnation, its fins peeking through the soft petals.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "45d9d77fe71793d2.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "76441e782915e077.png"
+}
+},
+"q048": {
+"request": "train-bbf5be02",
+"thing": "hoodie",
+"level": 2,
+"again": false,
+"ask": "Paint a grey hoodie hanging on a branch at the edge of a wood, with soft ink outlines.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "798d2b0e2aceecf1.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "04f51e1d76b1df30.png"
+}
+},
+"q049": {
+"request": "train-42867efd",
+"thing": "dart",
+"level": 2,
+"again": false,
+"ask": "Paint a dart stuck in a rocky shore.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "6690ba855b2debf7.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "a4bd419f8a10068d.png"
+}
+},
+"q050": {
+"request": "train-bbbb8428",
+"thing": "harbour",
+"level": 1,
+"again": false,
+"ask": "Paint a grey-blue harbour up close, with wooden docks and mooring posts.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "cc4791539092a57c.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "808662d80c05f944.png"
+}
+},
+"q051": {
+"request": "train-ce139073",
+"thing": "shovel",
+"level": 1,
+"again": false,
+"ask": "Paint a red shovel seen from the side with its wooden handle.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "ba853ce66202b896.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "f412da16f30d1ba3.png"
+}
+},
+"q052": {
+"request": "train-1f0bb18f",
+"thing": "puppet",
+"level": 3,
+"again": false,
+"ask": "Paint a wooden puppet sitting beside a scallop shell on a table.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "cb844379f678b680.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "e1eefdcf28c62618.png"
+}
+},
+"q053": {
+"request": "train-a6786f4f",
+"thing": "cassette tape",
+"level": 2,
+"again": false,
+"ask": "Paint a cassette tape under a tree using layered glazes.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "fa1c65c715342091.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "f327e9e794390936.png"
+}
+},
+"q054": {
+"request": "train-28f6b217",
+"thing": "conch shell",
+"level": 1,
+"again": false,
+"ask": "Paint a pale pink conch shell, whole, alone, with its flared pointed tip showing, lots of white paper around it.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "b04e3a78ae75d3a0.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "2f09aa87ab52bb72.png"
+}
+},
+"q055": {
+"request": "train-4cd5c48e",
+"thing": "disco ball",
+"level": 1,
+"again": false,
+"ask": "Paint a silver disco ball from slightly above, its mirrored tiles catching light, with loose brushwork.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "fc9d2a4fbdc73d33.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "e85e563dceacecfc.png"
+}
+},
+"q056": {
+"request": "train-ef20b6d2",
+"thing": "hammer",
+"level": 2,
+"again": false,
+"ask": "Paint a red hammer lying in tall grass, its steel head gleaming between the green blades.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "38c19b703da4fdf7.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "6a005c2857f19e8b.png"
+}
+},
+"q057": {
+"request": "train-3af855b7",
+"thing": "macaron",
+"level": 4,
+"again": false,
+"ask": "Paint a yellow macaron on a stone ledge, its reflection rippling in the water below.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "6f623449eb126577.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "1de41cc90524d7a5.png"
+}
+},
+"q058": {
+"request": "train-362502fa",
+"thing": "baseball glove",
+"level": 2,
+"again": false,
+"ask": "Paint a worn baseball glove resting on a wooden workbench in a quiet workshop.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "a1468960d4e4a92e.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "aa6b21ebb21464ca.png"
+}
+},
+"q059": {
+"request": "train-437239af",
+"thing": "double-decker bus",
+"level": 3,
+"again": false,
+"ask": "Paint a red double-decker bus smaller than a cherry blossom branch arching over its roof.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "e62bb25bdae46e13.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "727a69a96f00e327.png"
+}
+},
+"q060": {
+"request": "train-bdb2d6f8",
+"thing": "garden shears",
+"level": 1,
+"again": false,
+"ask": "Paint the garden shears from the side, with black handles and a shiny silver blade, the screw visible where the two blades cross.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "f90986bbcaf904dd.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "e449dce7332d26e9.png"
+}
+},
+"q061": {
+"request": "train-bfdb2927",
+"thing": "chopsticks",
+"level": 3,
+"again": false,
+"ask": "Paint two chopsticks resting across a piece of salmon on a small plate.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "c72ac92c6b083c99.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "ef0377a373475079.png"
+}
+},
+"q062": {
+"request": "train-edc77bd0",
+"thing": "flag",
+"level": 2,
+"again": false,
+"ask": "Paint a red flag on a wooden pole by a river bank, cloth rippling in the wind, leaving visible white paper for the lights on the water and fabric.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "9e1b945e00b81965.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "9ff564c38089cf58.png"
+}
+},
+"q063": {
+"request": "train-ce1c293d",
+"thing": "cradle",
+"level": 3,
+"again": false,
+"ask": "Paint a wooden cradle with a lantern hanging above it, the lantern's warm light facing the cradle.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "ea66e1c55bd090ba.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "b2f1df0dada0f2a5.png"
+}
+},
+"q064": {
+"request": "train-e9388f06",
+"thing": "hare",
+"level": 1,
+"again": false,
+"ask": "Paint a brown hare from the front with long alert ears.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "94d4b98f35594ded.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "2cd309e8b6149272.png"
+}
+},
+"q065": {
+"request": "train-c2a7bdde",
+"thing": "marigold",
+"level": 1,
+"again": false,
+"ask": "Paint a single orange marigold with ruffled petals and a torn leaf, centered on white paper.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "d93622673856093b.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "e715b76388a0e49d.png"
+}
+},
+"q066": {
+"request": "train-1d72ab0f",
+"thing": "pie",
+"level": 1,
+"again": false,
+"ask": "Paint a golden-brown pie seen close up, with a steam vent slit in the crust and filling bubbling through.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "ff305a26f26ff3ab.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "1915a4f65dbb69b1.png"
+}
+},
+"q067": {
+"request": "train-8b1448dc",
+"thing": "honey jar",
+"level": 2,
+"again": false,
+"ask": "Paint an amber honey jar on a wooden workbench in a workshop, warm light falling on the glass.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "9ee51bb59383b72a.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "7259ee33f973c6a9.png"
+}
+},
+"q068": {
+"request": "train-9e04b69f",
+"thing": "elephant",
+"level": 1,
+"again": false,
+"ask": "Paint a grey elephant, whole, trunk raised, soft ink outlines, white paper around it.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "84c108b936272141.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "99af04ff6be739db.png"
+}
+},
+"q069": {
+"request": "train-3fdd85be",
+"thing": "deer",
+"level": 4,
+"again": false,
+"ask": "Paint three brown deer.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "07e7affa908b4aa3.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "d67bbf1edb33f4c3.png"
+}
+},
+"q070": {
+"request": "train-014467f6",
+"thing": "cat",
+"level": 1,
+"again": false,
+"ask": "Paint a black cat, whole, with a lot of white paper around it; show its green eyes; use wet-on-wet washes.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "0dd7dce40f369742.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "579cfd6abd70a1ec.png"
+}
+},
+"q071": {
+"request": "train-331d2f7a",
+"thing": "woolly mammoth",
+"level": 4,
+"again": false,
+"ask": "Paint a sleepy woolly mammoth in deep, saturated brown, trunk drooping, eyes half closed under a dark blue night sky.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "19cc7f6b63af3cce.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "7eef0fa1935af65f.png"
+}
+},
+"q072": {
+"request": "train-d56b4f90",
+"thing": "lollipop",
+"level": 4,
+"again": false,
+"ask": "Paint a lollipop in fog.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "0e5784a4b9e944f2.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "12bfd806f6d85ee8.png"
+}
+},
+"q073": {
+"request": "train-60d85487",
+"thing": "waterfall",
+"level": 2,
+"again": false,
+"ask": "Paint a waterfall pouring down a mossy cliff in a green forest, with tall trees on both banks and mist at its base.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "42ac45231f51b6ae.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "d6555a8d09f8f8b8.png"
+}
+},
+"q074": {
+"request": "train-59fe9fde",
+"thing": "foal",
+"level": 3,
+"again": false,
+"ask": "Paint a foal standing next to a quilt draped over a fence, its head resting on the fabric.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "06264a15be254456.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "d33d5203f5ce44f7.png"
+}
+},
+"q075": {
+"request": "train-790b84de",
+"thing": "ferris wheel",
+"level": 3,
+"again": false,
+"ask": "Paint a ferris wheel standing beside a quiet pond, its reflection visible in the water.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "3ad0de31e52a9b84.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "f2646e3d47ec1f86.png"
+}
+},
+"q076": {
+"request": "train-f968a80f",
+"thing": "pirate",
+"level": 4,
+"again": false,
+"ask": "Paint four pirates in striped shirts standing on a ship's deck at sunset.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "b32cab8b80e0bc33.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "1bf8ff0583f82db5.png"
+}
+},
+"q077": {
+"request": "train-e4ee2626",
+"thing": "geyser",
+"level": 3,
+"again": false,
+"ask": "Paint a geyser erupting in front of a cave opening, with steam rising above the water.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "324c8b8df88de67c.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "6b9f3cab2fd0e130.png"
+}
+},
+"q078": {
+"request": "train-5012fd4b",
+"thing": "cactus",
+"level": 4,
+"again": false,
+"ask": "Paint a cactus bending hard sideways under a stormy grey sky, its spines streaked with wind, the sand around it blown in loose brushwork.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "db64bd070de1ee12.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "a6be92ca038d691b.png"
+}
+},
+"q079": {
+"request": "train-6e630292",
+"thing": "gazebo",
+"level": 1,
+"again": false,
+"ask": "Paint a white wooden gazebo seen close up, its columns tall and its pointed roof detailed with a finial at the top.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "84f452e59c12ac7f.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "8f74434f5966217c.png"
+}
+},
+"q080": {
+"request": "train-92b29abc",
+"thing": "well",
+"level": 3,
+"again": false,
+"ask": "Paint a stone well with a daffodil growing beside it.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "8589ace3ce465696.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "222e069cd0dd808c.png"
+}
+},
+"q081": {
+"request": "train-7f440b3e",
+"thing": "jam jar",
+"level": 2,
+"again": false,
+"ask": "Paint a green jam jar on a sandy beach, half buried in the sand, its lid beside it, gentle waves behind.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "10e417570d0b8bd9.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "12408ee77a5e974c.png"
+}
+},
+"q082": {
+"request": "train-c999443c",
+"thing": "canoe",
+"level": 1,
+"again": false,
+"ask": "Paint a red canoe from the front, its pointed bow sharp, in layered glazes.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "e809be01035a8003.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "027533674472d525.png"
+}
+},
+"q083": {
+"request": "train-7c137c1d",
+"thing": "succulent",
+"level": 3,
+"again": false,
+"ask": "Paint a succulent in front of a stone wall.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "739074ab481c40b7.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "ac7daeedebfae6a8.png"
+}
+},
+"q084": {
+"request": "train-9c20cf06",
+"thing": "pocket watch",
+"level": 4,
+"again": false,
+"ask": "Paint a silver pocket watch at dawn, leaving visible white paper for the lights on its face.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "da516fc304c3d625.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "b6182cf40285c461.png"
+}
+},
+"q085": {
+"request": "train-e3c5cd6d",
+"thing": "snowy field",
+"level": 2,
+"again": false,
+"ask": "Paint a snowy field beside a rocky shore, leaving the white paper bare for the sunlit snow.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "aa7b6375d079806b.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "b3395d04a5f1c3d4.png"
+}
+},
+"q086": {
+"request": "train-6866e00d",
+"thing": "temple",
+"level": 4,
+"again": false,
+"ask": "Paint a sleepy temple in soft purple evening light, its doors half closed and roof sagging gently, under a hazy sky with pale clouds drifting low and warm golden mist settling over its worn steps.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "00630fadb2b516dc.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "5d9108c5ba97a229.png"
+}
+},
+"q087": {
+"request": "train-893bb525",
+"thing": "thistle",
+"level": 2,
+"again": false,
+"ask": "Paint a thistle on a windowsill with pale, delicate washes.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "7c222d2315eb73f1.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "2cd782667b4478d4.png"
+}
+},
+"q088": {
+"request": "train-5c2d2141",
+"thing": "coat hanger",
+"level": 4,
+"again": false,
+"ask": "Paint a large coat hanger close by and a small coat hanger far away.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "a9117a249c30c25b.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "8b80b65d88283921.png"
+}
+},
+"q089": {
+"request": "train-996b6b34",
+"thing": "polar bear",
+"level": 3,
+"again": false,
+"ask": "Paint a polar bear sitting next to a large bell resting on the snow.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "e35b465bb3fe1e2c.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "7c946f70fca36421.png"
+}
+},
+"q090": {
+"request": "train-b54051c8",
+"thing": "milk jug",
+"level": 3,
+"again": false,
+"ask": "Paint a white milk jug on a grassy bank with a goose standing beside it.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "4298e9a0f1fe03d5.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "8411eb49e0f77e7f.png"
+}
+},
+"q091": {
+"request": "train-04e6cf6e",
+"thing": "moth",
+"level": 1,
+"again": false,
+"ask": "Paint a pale grey moth, whole, with lots of white paper around it, showing its feathery antennae.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "570b6bff97b7c224.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "12601eb07d76521e.png"
+}
+},
+"q092": {
+"request": "train-3aa6ccc2",
+"thing": "monarch butterfly",
+"level": 4,
+"again": false,
+"ask": "Paint a monarch butterfly perched on a fence post in late afternoon, its long shadow stretching across the ground.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "6c8cfe12061ef893.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "df1ece003f5ef466.png"
+}
+},
+"q093": {
+"request": "train-49191ab4",
+"thing": "crane",
+"level": 2,
+"again": false,
+"ask": "Paint a crane at the edge of a misty wood, using wet-on-wet washes for the trees.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "9ad1aba507f04b2a.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "a1f0fac8c094d8eb.png"
+}
+},
+"q094": {
+"request": "train-980d3d1a",
+"thing": "carousel horse",
+"level": 2,
+"again": false,
+"ask": "Paint a white carousel horse with a golden pole and red saddle standing in a snowy field, its painted mane catching pale winter light.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "1871ddc8f357de04.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "645bf46a1b8bc0c6.png"
+}
+},
+"q095": {
+"request": "train-2c8c81d8",
+"thing": "gooseberry",
+"level": 3,
+"again": false,
+"ask": "Paint a gooseberry resting beside a fruit bowl.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "8d73fff3a603c64f.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "df650e04ff17e1db.png"
+}
+},
+"q096": {
+"request": "train-a703d139",
+"thing": "fairy",
+"level": 3,
+"again": false,
+"ask": "Paint a fairy sitting on a rainbow, facing left, with soft ink outlines.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "fc0c26d6c3960dee.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "5bc25435f2b0815c.png"
+}
+},
+"q097": {
+"request": "train-74127720",
+"thing": "wasp",
+"level": 1,
+"again": false,
+"ask": "Paint a wasp seen from slightly above, its yellow and black striped body sharp, with its narrow waist visible between thorax and abdomen.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "15083c26447f2b16.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "a053da8258b22751.png"
+}
+},
+"q098": {
+"request": "train-72b678cf",
+"thing": "water buffalo",
+"level": 4,
+"again": false,
+"ask": "Paint three water buffalo wading through a shallow river, mud on their grey hides, the largest in front with long curved horns, the smaller two half-submerged behind it.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "0cf9692937b4289d.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "418caa39b1a4844d.png"
+}
+},
+"q099": {
+"request": "train-7927c9cd",
+"thing": "stegosaurus",
+"level": 3,
+"again": false,
+"ask": "Paint a stegosaurus leaning against a tall cactus, rendered with layered glazes of green and orange.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "12a8d675cc9adca8.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "9c3114b7a3de4632.png"
+}
+},
+"q100": {
+"request": "train-a34296cc",
+"thing": "raccoon",
+"level": 4,
+"again": false,
+"ask": "Paint two raccoons sitting together on the ground, one leaning toward the other, their grey fur and black masks facing each other, tails curled behind them.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "4db888787e348f9f.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "d07f0995d2cba8d0.png"
+}
+},
+"q101": {
+"request": "train-1f50e0c7",
+"thing": "toadstool",
+"level": 3,
+"again": false,
+"ask": "Paint a red toadstool with a small witch sitting beside it under the cap.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "31f80b334800d1fb.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "74374b6cbb854861.png"
+}
+},
+"q102": {
+"request": "train-7c7bc92d",
+"thing": "bonsai tree",
+"level": 2,
+"again": false,
+"ask": "Paint a bonsai tree on a wooden table with loose brushwork.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "efbaf1c38287253d.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "b2bc20cec7cd6bbb.png"
+}
+},
+"q103": {
+"request": "train-75820639",
+"thing": "table",
+"level": 2,
+"again": false,
+"ask": "Paint a wooden table standing in a park covered with fallen autumn leaves.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "4a3a58138add7bd2.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "9a7f28dcf8c13123.png"
+}
+},
+"q104": {
+"request": "train-21d7f2f3",
+"thing": "gardener",
+"level": 1,
+"again": false,
+"ask": "Paint a gardener in green overalls seen from the side, her hands soil-stained and holding a trowel.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "000b684b48d03d66.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "579a8a88cc179cea.png"
+}
+},
+"q105": {
+"request": "train-b298b555",
+"thing": "goose",
+"level": 3,
+"again": false,
+"ask": "Paint a white goose standing beside a tall sunflower in a grassy field.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "50e7ec9563eab8e4.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "4b1cdf246747511e.png"
+}
+},
+"q106": {
+"request": "train-b2e3df26",
+"thing": "trophy",
+"level": 1,
+"again": false,
+"ask": "Paint a golden trophy seen from the front with a tall curved handle.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "69a3884628affe92.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "04b7dac84b1295d8.png"
+}
+},
+"q107": {
+"request": "train-226738c3",
+"thing": "slingshot",
+"level": 1,
+"again": false,
+"ask": "Paint a slingshot off-centre, carved from red-brown wood, its worn leather pouch hanging loose.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "376d7493d8fbba0e.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "952a2a2e19d4b710.png"
+}
+},
+"q108": {
+"request": "train-a5beecf1",
+"thing": "pepper mill",
+"level": 4,
+"again": false,
+"ask": "Paint a sleepy pepper mill in soft grey tones, tilted slightly, with loose brushwork.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "fb68dab72ca34596.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "482695252bc5c49c.png"
+}
+},
+"q109": {
+"request": "train-356d0b5b",
+"thing": "ginkgo leaf",
+"level": 1,
+"again": false,
+"ask": "Paint a golden yellow ginkgo leaf from the front, fan shape and wavy edge, in deep saturated colour.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "d95ea0cc5310878d.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "dc3115554141221a.png"
+}
+},
+"q110": {
+"request": "train-bb6e31e0",
+"thing": "meatball",
+"level": 1,
+"again": false,
+"ask": "Paint a brown meatball at a three-quarter angle, with a crumbly, rough surface.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "8791036ef0b00ae7.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "a8ee288f2e857b23.png"
+}
+},
+"q111": {
+"request": "train-9dbe0972",
+"thing": "gas pump",
+"level": 4,
+"again": false,
+"ask": "Paint three gas pumps in a row, deep red bodies casting shadows on the ground.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "e3ce2700f1c93867.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "b6ae856801e87337.png"
+}
+},
+"q112": {
+"request": "train-d7e9810d",
+"thing": "shrimp",
+"level": 3,
+"again": false,
+"ask": "Paint a shrimp beside a ginkgo leaf.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "531d3ae908c6efe7.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "9a5e3ebb614f3d70.png"
+}
+},
+"q113": {
+"request": "train-b229b5b2",
+"thing": "badger",
+"level": 2,
+"again": false,
+"ask": "Paint a badger in a quiet garden using layered glazes.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "61fe38640da198d4.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "b0586dd5395a2d77.png"
+}
+},
+"q114": {
+"request": "train-43709004",
+"thing": "frying pan",
+"level": 1,
+"again": false,
+"ask": "Paint a black frying pan seen from slightly above, with its long handle and the curved rim of the pan showing clearly.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "aec16041266504d9.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "18344b898aaec6e2.png"
+}
+},
+"q115": {
+"request": "train-6d1330d3",
+"thing": "paint palette",
+"level": 2,
+"again": false,
+"ask": "Paint a paint palette resting on a grassy hill under soft morning light.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "df58a9cb2d2d4a65.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "477cd0970d1d8007.png"
+}
+},
+"q116": {
+"request": "train-a8f3036f",
+"thing": "bison",
+"level": 1,
+"again": false,
+"ask": "Paint a brown bison off-centre, its shaggy hump prominent, built up in layered glazes.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "a1b714c00b0446d4.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "2121f8c5bb046a6f.png"
+}
+},
+"q117": {
+"request": "train-a37fea2e",
+"thing": "slice of watermelon",
+"level": 1,
+"again": false,
+"ask": "Paint a slice of watermelon seen from the front, its flesh bright red with glossy black seeds, the rind a pale green with a white inner edge.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "ebc4ac9c73d5320d.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "3cb7dc1a7d271fca.png"
+}
+},
+"q118": {
+"request": "train-f759b19c",
+"thing": "daffodil",
+"level": 2,
+"again": false,
+"ask": "Paint a daffodil in a glass jar on a cobbled street, loose brushwork.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "812f68a3bfbaa7c3.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "6a76f12d666745df.png"
+}
+},
+"q119": {
+"request": "train-d4ca7341",
+"thing": "unicycle",
+"level": 2,
+"again": false,
+"ask": "Paint a blue unicycle standing on a grassy river bank, its wheel resting near the water's edge.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "e7b6ff0fd4350b59.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "97f71643c0675eda.png"
+}
+},
+"q120": {
+"request": "train-bcae3db3",
+"thing": "straw hat",
+"level": 4,
+"again": false,
+"ask": "Paint three straw hats in a row.",
+"L": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 0,
+"png": "d79ef9d37c9b2ad2.png"
+},
+"R": {
+"model": "inkling-2-small",
+"system": "corner",
+"k": 1,
+"png": "0f620896d865d9ae.png"
+}
+}
+}

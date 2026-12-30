@@ -57,6 +57,8 @@ def total():
 
 def chat(model, messages, timeout=120, waits=(2, 6, 15, 40), **more):
     """One call. Returns the answer's JSON, or raises after the waits. 429 and 5xx are asked again; a refusal (4xx) is not."""
+    if model not in LISTED:
+        raise Stop(f"{model} is not on Nexus' list of included models. Not called.")
     if total() >= LIMIT:
         raise Stop(f"Nexus: ${total():.2f} this month, the limit of ${LIMIT} is reached. Stopped.")
     body = json.dumps({"model": "accounts/fireworks/models/" + model, "messages": messages, **more}).encode()
@@ -92,6 +94,10 @@ def picture(path_or_bytes):
     data = path_or_bytes if isinstance(path_or_bytes, bytes) else Path(path_or_bytes).read_bytes()
     return {"type": "image_url", "image_url": {"url": f"data:image/{'png' if data[:4] == b'\x89PNG' else 'jpeg'};base64," + base64.b64encode(data).decode()}}
 
+
+# The open models Fireworks lists for Nexus (docs, 30 December 2026). Inkling 2 Small and Qwen4-Max answer to the key too, but
+# are not on the list, so nothing says that the plan includes them: they are refused here.
+LISTED = {"deepseek-v4p1-flash-1214", "deepseek-v4p1-flash-1017", "deepseek-v4p1-flash", "ember-1", "glm-5p3", "glm-5p3-flash", "kimi-k3p1-pro", "kimi-k3", "minimax-m4", "minimax-m3p1-flash", "minimax-m3", "muse-spark-open"}
 
 LETTERS = {chr(65 + i): 1 - i / 19 for i in range(20)}
 

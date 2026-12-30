@@ -1,13 +1,18 @@
 {
  "2026-12": {
+  "deepseek-v4p1-flash-1214": {
+   "calls": 351,
+   "dollars": 0.0162563,
+   "guessed_dollars": 0.0
+  },
   "earlier session (its own estimate)": {
    "calls": 0,
    "dollars": 1.0,
    "guessed_dollars": 0.0
   },
   "glm-5p3-flash": {
-   "calls": 1790,
-   "dollars": 0.11276242,
+   "calls": 2141,
+   "dollars": 0.14094824,
    "guessed_dollars": 0.0
   },
   "inkling-2-small": {

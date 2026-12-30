@@ -4,6 +4,8 @@
     python v2/free.py --close NAME    close a session you opened
 
 A run is always created with training_tier="free" and only sampled through its own snapshots while open: neither is billed.
+A reply that outlives its session IS billed (measured, 30 December 2026: one reply, $0.0027). So a session is deleted only when
+every open request has come back; if some never do, it is left to expire by itself.
 If the free tier refuses, we stop. Nothing here retries as paid, deploys, or calls chat with this key.
 """
 import argparse
@@ -24,7 +26,7 @@ SERVERLESS = API + "/training/v1/serverless"
 MODEL = "accounts/fireworks/models/inkling-2-small"
 TOKENIZER = "thinkingmachines/Inkling-2-Small"
 HEAD = ("<|message_model|>", "<|content_text|>")  # opens the reply, so that the model cannot start with a long plan
-EARLIER_CHAT = 0.0001  # two tiny chat calls of an earlier session stand in the books: $0.00008
+KNOWN = 0.0028  # already in the books: two chat calls of an earlier session ($0.00008) and one reply that outlived its session ($0.0027)
 
 
 def _get(path, **query):
@@ -66,7 +68,7 @@ def bill(days=30):
 def check(when):
     b = bill()
     print(f"books {when}: {b}", flush=True)
-    if b["dollars"] > EARLIER_CHAT or b["deployments"] or b["deployed_models"]:
+    if b["dollars"] > KNOWN or b["deployments"] or b["deployed_models"]:
         raise SystemExit("STOP: the books show a cost or a deployment. Tell the owner before anything else runs.")
     return b
 
@@ -76,6 +78,7 @@ class FreeRun:
 
     def __init__(self, load_state=None, load_adapter=None, rank=32, alpha=32, effort=0.0):
         self.words = threading.Lock()  # the tokenizer is not thread-safe
+        self.gate, self.flying, self.closing = threading.Condition(), 0, False
         self.start, self.rank, self.alpha, self.effort = (load_state, load_adapter), rank, alpha, effort
 
     def __enter__(self):
@@ -132,6 +135,10 @@ class FreeRun:
         params = types.SamplingParams(max_tokens=max_tokens, temperature=temperature, top_p=1.0, stop=self.stops)
         begun, wait = time.time(), 10.0
         while True:
+            with self.gate:
+                if self.closing:
+                    raise RuntimeError("the run is closing: no new requests")
+                self.flying += 1
             try:
                 got = self.sampler.sample(prompt=types.ModelInput.from_ints(ids), num_samples=k, sampling_params=params).result()
                 return [(list(s.tokens or []), list(s.logprobs or []), str(s.stop_reason)) for s in got.sequences]
@@ -140,8 +147,14 @@ class FreeRun:
                 passing = status == 429 or status >= 500 or type(error).__name__ in ("ProxyError", "ConnectError", "ReadError", "ReadTimeout", "ConnectTimeout", "RemoteProtocolError")
                 if not passing or time.time() - begun > deadline:
                     raise
-                time.sleep(wait * random.uniform(0.7, 1.3))
-                wait = min(wait * 1.7, 120)
+                print(f"  {status or type(error).__name__}: asking again in about {wait:.0f} s", flush=True)
+            finally:
+                with self.gate:
+                    self.flying -= 1
+                    self.gate.notify_all()
+            with self.gate:  # a pause that ends at once when the run closes
+                self.gate.wait_for(lambda: self.closing, wait * random.uniform(0.7, 1.3))
+            wait = min(wait * 1.7, 120)
 
     def text(self, tokens):
         """The answer itself: thinking and the closing marks cut away."""
@@ -151,7 +164,21 @@ class FreeRun:
             raw = raw.rsplit(HEAD[1], 1)[1]
         return raw.split("<|end_message|>")[0].split("<|content_model_end_sampling|>")[0]
 
+    def drain(self, patience=1500):
+        """Refuses new requests and waits for the open ones. True if none is left."""
+        with self.gate:
+            self.closing = True
+            self.gate.notify_all()
+            if self.flying:
+                print(f"waiting for {self.flying} open requests before the session closes", flush=True)
+            return self.gate.wait_for(lambda: not self.flying, patience)
+
     def _leave(self):
+        signal.signal(signal.SIGTERM, signal.SIG_IGN)
+        signal.signal(signal.SIGINT, signal.SIG_IGN)
+        if not self.drain():
+            print("STILL OPEN: some requests never came back. The session is left alone, because closing it could bill them:", self.service.training_session_name, flush=True)
+            return
         for step in (self.service.delete_training_session, self.service.close):
             try:
                 step()

@@ -1,0 +1,79 @@
+{
+ "corner": {
+  "tries": 320,
+  "painted": 301,
+  "infra": 0,
+  "median_tokens": 3447,
+  "why": {
+   "brush.translate is not a function": 6,
+   "Cannot read properties of undefined (reading ": 5,
+   "brush.ellipse is not a function": 4,
+   "never paints with the brush": 2,
+   "drawingContext.createLinearGradient is not a ": 1,
+   "brush.pushMatrix is not a function": 1
+  }
+ },
+ "rich": {
+  "tries": 320,
+  "painted": 298,
+  "infra": 0,
+  "median_tokens": 4436,
+  "why": {
+   "brush.ellipse is not a function": 7,
+   "brush.translate is not a function": 6,
+   "Cannot read properties of undefined (reading ": 4,
+   "brush.spray is not a function": 1,
+   "Uncaught SyntaxError: Failed to execute 'writ": 1,
+   "strokeSeed is not defined": 1
+  }
+ },
+ "glm_subject": [
+  0.719,
+  0.67,
+  -0.05,
+  -0.078,
+  -0.02
+ ],
+ "glm_paint": [
+  0.712,
+  0.704,
+  -0.008,
+  -0.029,
+  0.014
+ ],
+ "glm_appeal": [
+  0.715,
+  0.706,
+  -0.009,
+  -0.027,
+  0.01
+ ],
+ "ds_subject": [
+  0.44,
+  0.424,
+  -0.016,
+  -0.026,
+  -0.008
+ ],
+ "ds_paint": [
+  0.384,
+  0.375,
+  -0.009,
+  -0.02,
+  0.002
+ ],
+ "ds_appeal": [
+  0.414,
+  0.405,
+  -0.009,
+  -0.017,
+  -0.002
+ ],
+ "clip": [
+  4.606,
+  3.785,
+  -0.821,
+  -1.342,
+  -0.357
+ ]
+}

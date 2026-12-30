@@ -62,4 +62,4 @@ RL run 1 did not work ([why](RL_RUN_1.md)). Details of the rounds: [ROUNDS.md](R
 
 Check it yourself: `python replicate/s7_verify.py` computes everything again from `runs/final-*.jsonl`.
 
-The model itself is a training checkpoint on Fireworks (`choice2` in [state.json](state.json)). Such checkpoints last about 30 days, so to about 27 January 2027. Loading it into a new free run is free; a deployment or serverless use is billed.
+The model itself is a training checkpoint on Fireworks (`choice2` in [state.json](state.json)). Such checkpoints last about 30 days, so to about 27 January 2027. Loading it into a new free run is free; a deployment or serverless use is billed. The adapter weights are also on [Hugging Face](https://huggingface.co/ig12/inkling2-small-watercolor), where they do not expire.

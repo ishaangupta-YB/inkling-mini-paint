@@ -16,10 +16,6 @@ tags:
 
 A LoRA adapter (rank 32, alpha 32) that teaches Inkling 2 Small to paint. The model writes a short paint program, one brush step a line, and a renderer turns the program into a watercolor. It learned only from its own tries, never from an example painting.
 
-<!-- WEIGHTS-NOTICE-START -->
-> **The weights are not here yet.** They are being released from the training service and will be added to the root of this repository. Everything else is complete.
-<!-- WEIGHTS-NOTICE-END -->
-
 ![Sixty new things, first try](results/pictures/stress-new-things.jpg)
 
 *Sixty things that appear in no list of this project, asked for as "Paint a …". The first of eight tries at each, not picked. Green: an image model that took no part in training named it. Red: it did not.*
@@ -61,9 +57,11 @@ dry 3
 wash olive 70 12 30 296 150 282 260 282 240 308 120 310 30 318
 ```
 
-## Loading: not tested outside the training service
+## Loading: needs converting first
 
-The adapter was trained and tested only on Fireworks. Its target modules carry Fireworks' names (`w1`, `w2`, `w3`, `wk_dv`, `wo_ud`, `wq_du`, `wv_dv`). Whether it loads on the public base weights with common libraries is **unconfirmed**, so no loading code is given here.
+The adapter was trained and tested only on Fireworks. Its target modules carry Fireworks' names (`w1`, `w2`, `w3`, `wk_dv`, `wo_ud`, `wq_du`, `wv_dv`).
+
+**The adapter does not load with standard PEFT as it is:** the expert layers are named differently from the public base weights, which also merge `w1` and `w3`, and the weights are split into four files. It would need converting first, and no converter has been written or tested.
 
 ## How it was trained
 
@@ -81,8 +79,11 @@ The adapter was trained and tested only on Fireworks. Its target modules carry F
 
 ## What is in this repository
 
-| Folder | Content |
+| Path | Content |
 |---|---|
+| `adapter_model-0000*-of-00004.safetensors` | The adapter weights: 8.3 GB in four files, as the training service exported them |
+| `adapter_model.safetensors.index.json` | Which tensor is in which file |
+| `adapter_config.json` | The LoRA settings |
 | `results/` | Reports, scores and pictures |
 | `runs/` | Every test reply with its score, and the training logs |
 | `replicate/` | The training and test code |
@@ -93,7 +94,15 @@ Account and run names in the logs are replaced by placeholders.
 
 ## Check it or repeat it
 
-Python 3.11 or newer. After downloading this repository:
+Python 3.11 or newer. The check does not need the weights, so this leaves them out (`hf` comes with `pip install -U huggingface_hub`):
+
+```bash
+hf download ig12/inkling2-small-watercolor --exclude "*.safetensors" --local-dir inkling2-small-watercolor
+```
+
+```bash
+cd inkling2-small-watercolor
+```
 
 ```bash
 bash replicate/setup.sh && source .venv/bin/activate

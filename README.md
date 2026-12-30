@@ -4,6 +4,8 @@ How a language model learned to paint watercolors, explained from zero, and a te
 
 About the blog [Training Inkling 2 small to generate multimedia poem cards](https://huggingface.co/spaces/xikron/inkling-2-small-multimedia).
 
+**The trained model is on Hugging Face: [ig12/inkling2-small-watercolor](https://huggingface.co/ig12/inkling2-small-watercolor).** It has the LoRA weights (8.3 GB), the model card and the test results. The weights are not kept in this git repository. They need converting before standard PEFT can load them.
+
 ![Eight tries at a backpack](figures/one_group.png)
 
 **Result (28 December 2026): a tie with the blog, for $0.** Our model's paintings of the blog's 34 held-out things are recognised 63.5% of the time (95%: 52.7 to 73.5); the blog reports 63.7%, the untrained model reaches 23.5%. On 93 further things: 50.0%, from 18.0%. It was trained only on its own tries, never on example paintings, on Fireworks' free tier. [Read the report](results/REPORT.md).
@@ -64,6 +66,8 @@ python replicate/pipeline.py finish
 | `learn/` | A one-file GRPO you can read in one sitting |
 | `replicate/` | The Fireworks kit, its data and its tests |
 | `results/` | What has been run, and the numbers |
+| `runs/` | The model's replies with their scores, and the training logs |
+| `publish/` | The Hugging Face model card, and the scripts that build and upload that repository |
 | `figures/` | Charts, and the scripts and numbers behind them |
 | `research_notes/` | Raw research with sources |
 

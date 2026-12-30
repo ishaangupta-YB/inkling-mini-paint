@@ -36,6 +36,18 @@ p{margin:0;color:var(--soft);max-width:70ch}#help{text-align:center;align-self:c
 {
 const $=i=>document.getElementById(i),KEY='votes-v2';
 let pairs=[],votes={},at=0,db=null,shown=0,busy=false,queue=[],sending=false,synced=false;
+const PACK=30,packs={};
+// The pictures come in packs of 30 pairs; the next pack is fetched ahead of time. A pack that fails is asked for again.
+const pack=n=>packs[n]??=fetch('packs/'+n+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{delete packs[n];throw e});
+async function draw(p,i){
+  for(const s of['L','R']){$('i'+s).removeAttribute('src')}busy=true;
+  for(let wait=1;pairs[at]===p;wait=Math.min(20,wait*2)){
+    try{const k=await pack(Math.floor(i/PACK));if(pairs[at]!==p)return;
+      for(const s of['L','R'])$('i'+s).src='data:image/jpeg;base64,'+k[p[s]];await Promise.all(['iL','iR'].map(x=>$(x).decode().catch(()=>{})));
+      if(pairs[at]!==p)return;if($('say').textContent===LOADING)say('');busy=false;shown=Date.now();const m=Math.floor((i+10)/PACK);if(m*PACK<pairs.length)pack(m).catch(()=>{});return}
+    catch{say(LOADING);await new Promise(r=>setTimeout(r,wait*1000))}}
+}
+const LOADING='The pictures are slow to load. Trying again…';
 const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify({votes,queue}))}catch{}};
 const say=(t,bad)=>{$('say').textContent=t||'';$('say').className=bad?'bad':''};
 function next(){at=pairs.findIndex(p=>!votes[p.id]);if(at<0)at=pairs.length;show()}
@@ -45,9 +57,8 @@ function show(){
   const m=Math.ceil((pairs.length-n)*8/60);$('left').textContent=n<pairs.length?'about '+m+' min left':'';
   $('vote').hidden=$('more').hidden=$('help').hidden=end;$('done').hidden=!end;if(end)return;
   const p=pairs[at];$('ask').textContent=p.ask;
-  for(const s of['L','R']){$('i'+s).src='img/'+p[s]+'.jpg';$(s).classList.toggle('pick',votes[p.id]?.v===s)}
-  $('undo').disabled=at===0;shown=Date.now();
-  for(const q of pairs.slice(at+1,at+4))for(const s of['L','R'])new Image().src='img/'+q[s]+'.jpg';
+  for(const s of['L','R']){$(s).classList.toggle('pick',votes[p.id]?.v===s)}
+  $('undo').disabled=at===0;draw(p,at);
 }
 function pick(v){
   if(busy||at>=pairs.length)return;busy=true;const p=pairs[at];

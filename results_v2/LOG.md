@@ -6,3 +6,11 @@
 - Speed of the free tier: about 700 tokens a second, 4,000 tokens a painting. An update of 64 tries: about 6 minutes.
 - **A cost of $0.0027 on the Fireworks account.** The first free run crashed on a bug of ours and closed its session while a request was open; Fireworks billed that one reply (982 tokens read, 2,406 written). `v2/free.py` now waits for every open request before it closes a session; `v2/test_free.py` checks both ways a run can end.
 - Nexus lists its included models. Inkling 2 Small and Qwen4-Max are not on the list, so `v2/nexus.py` refuses them. Five Inkling calls ($0.03 by the "cost" field) were made before that was known; they do not show in the Fireworks account's books, because Nexus is a separate account.
+
+**30 December 2026, phase 0 and 1, continued in a second session**
+- Free-tier runs went on after the owner said to continue. First live run with the closing fix: session closed cleanly, books unchanged at $0.002784.
+- Richer prompt (`v2/system_rich.txt`), 16 requests x 4: 62 of 64 painted. By eye deeper and larger. **The judges see no gain**: every difference from the corner prompt has an interval that includes zero (GLM appeal -0.046, 95% -0.112 to +0.025). It writes longer programs: median 4,639 tokens against 3,652. So the owner's votes choose the prompt.
+- Both prompts now write `brush.` before beginShape, vertex and endShape, and ask for exact brush names. Before, 4 of 192 programs drew bare p5 outlines and 6 misspelled a name.
+- Vote paintings, untrained model: 100 training requests x 2 prompts x 2 tries, 367 of 400 painted, $0.
+- Vote paintings, open models through Nexus: Kimi K3.1 Pro 45 replies ($2.48), MiniMax M4 45 replies ($4.69 by our own cautious guess, it reports no cost). 71 of 90 painted; 16 MiniMax replies hit the 16,000-token limit and were not repeated, so the vote says less about MiniMax, and only about its shorter programs.
+- Voting page: 300 pairs: 107 same prompt, 103 prompt against prompt, 70 against an open model (44 Kimi, 26 MiniMax), 20 shown again swapped. The key is `results_v2/votes_key.json`.

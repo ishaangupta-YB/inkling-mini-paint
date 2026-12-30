@@ -6,6 +6,7 @@ The page holds only opaque names; which model painted what stands in the key alo
 The untrained model painted with two system prompts. Half the requests pair prompt against prompt (the votes choose the prompt), the
 other half pair two tries of one prompt (what the judges must tell apart in RL). An open model always meets the same prompt it had.
 """
+import base64
 import hashlib
 import json
 import random
@@ -74,6 +75,10 @@ def main(ours, theirs, own=190, open_=90, again=20, seed=7):
         sealed[p] = {"request": x["id"], "thing": x["thing"], "level": x["level"], "again": j >= n0, "ask": x["ask"], **{s: {"model": z["model"], "system": z["system"], "k": z["k"], "png": Path(z["png"]).name} for s, z in (("L", x), ("R", y))}}
         assert same(x, y) and x["id"] == y["id"]
     (out / "pairs.json").write_text("[\n" + ",\n".join(json.dumps(p, ensure_ascii=False) for p in page) + "\n]")
+    (out / "packs").mkdir()
+    for n in range(0, len(page), 30):  # the page loads these, not the single files
+        want = {q[s] for q in page[n : n + 30] for s in "LR"}
+        (out / f"packs/{n // 30}.json").write_text(json.dumps({w: base64.b64encode((out / f"img/{w}.jpg").read_bytes()).decode() for w in sorted(want)}, indent=0))
     shutil.copy(HERE / "vote/index.html", out / "index.html")
     (HERE.parent / "results_v2/votes_key.json").write_text(json.dumps(sealed, indent=0, ensure_ascii=False))
     import collections

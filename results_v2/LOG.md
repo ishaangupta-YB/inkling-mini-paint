@@ -32,3 +32,4 @@
 - 120 new pairs: the untrained model against itself, corner prompt, 120 requests and subjects that were not in the first vote, one pair each.
 - Judge tested: DeepSeek side by side, both orders, plain, exactly as chosen before.
 - **It passes if both hold:** (1) at least 65% agreement on the 120 new pairs; (2) better than CLIP-L with a 95% interval above zero on all pairs that did not help to choose it: the 139 of the checking half and the new 120 together. The new 120 alone are reported as well. If it passes, the rehearsal starts (free tier). If not, it does not, and the owner is told.
+- **Result of the clean test: NOT PASSED.** 120 votes, 2 ties. New pairs: judge 65.3% (55.9 to 73.7), CLIP-L 61.0%. (1) at least 65%: met, barely. (2) checking half + new pairs, 257: judge 67.3%, CLIP-L 62.6%, gain +4.7 points (-2.1 to +11.4): not met. RL does not start.

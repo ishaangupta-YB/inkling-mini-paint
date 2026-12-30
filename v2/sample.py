@@ -24,6 +24,7 @@ def main():
     p.add_argument("--system", nargs="+", default=["corner"])
     p.add_argument("--effort", nargs="+", type=float, default=[0.0])
     p.add_argument("--only", type=int, help="this many requests, drawn with a fixed seed")
+    p.add_argument("--ids", help="a .json list of request ids")
     p.add_argument("--max-tokens", type=int, default=8192)
     p.add_argument("--state")
     p.add_argument("--adapter")
@@ -33,6 +34,9 @@ def main():
     rows = asks.load(a.split)
     if a.only:
         rows = random.Random(5).sample(rows, a.only)
+    if a.ids:
+        want = set(json.load(open(a.ids)))
+        rows = [r for r in rows if r["id"] in want]
     out = Path(a.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     have = {(r["id"], r["system"], r["effort"], r["k"]) for r in map(json.loads, open(out))} if out.exists() else set()

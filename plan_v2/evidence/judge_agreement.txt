@@ -1,0 +1,9 @@
+CLIP-B                     0.603 [0.558,0.646]  vs CLIP-L on same pairs -0.010 [-0.058,+0.033]  pairs 1559
+CLIP-L                     0.622 [0.573,0.671]  vs CLIP-L on same pairs +0.000 [+0.000,+0.000]  pairs 1788
+GLM                        0.653 [0.616,0.689]  vs CLIP-L on same pairs +0.031 [-0.021,+0.080]  pairs 1788
+DS                         0.651 [0.613,0.689]  vs CLIP-L on same pairs +0.029 [-0.022,+0.082]  pairs 1788
+CLIP-B+CLIP-L              0.618 [0.570,0.665]  vs CLIP-L on same pairs +0.005 [-0.023,+0.032]  pairs 1559
+GLM+DS                     0.669 [0.630,0.705]  vs CLIP-L on same pairs +0.047 [-0.006,+0.100]  pairs 1788
+GLM+DS+CLIP-L              0.679 [0.640,0.717]  vs CLIP-L on same pairs +0.057 [+0.020,+0.093]  pairs 1788
+GLM+DS+CLIP-B+CLIP-L       0.678 [0.637,0.718]  vs CLIP-L on same pairs +0.065 [+0.028,+0.103]  pairs 1559
+GLM round-robin pairwise 0.692 | GLM one absolute call, same groups 0.667 pairs 321

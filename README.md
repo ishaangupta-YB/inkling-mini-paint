@@ -10,6 +10,8 @@ About the blog [Training Inkling 2 small to generate multimedia poem cards](http
 
 ![First try at each of the 34 test things](results/pictures/final-test-first-try.png)
 
+**Next: version 2.** A new run with a better paint engine and judges that follow human taste: [the plan](plan_v2/PLAN.md) and the [message that starts it](plan_v2/HANDOFF.md).
+
 ## Read in this order
 
 | | What | Time |

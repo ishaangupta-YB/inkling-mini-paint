@@ -16,3 +16,9 @@
 - Voting page: 300 pairs: 107 same prompt, 103 prompt against prompt, 70 against an open model (44 Kimi, 26 MiniMax), 20 shown again swapped. The key is `results_v2/votes_key.json`.
 - **Baseline of the untrained model** (40 dev requests x 8 tries, thinking off, both prompts; `results_v2/baseline_dev.json`): corner 301 of 320 painted (94%), rich 298 (93%). Most failures are invented calls: brush.ellipse, brush.translate.
 - The rich prompt is **worse on the subject** by all three judges (intervals over the 40 requests): GLM -0.050 (95% -0.078 to -0.020), DeepSeek -0.016 (-0.026 to -0.008), CLIP -0.82 (-1.34 to -0.36). On paint and appeal no gain; DeepSeek's appeal is slightly lower (-0.009, -0.017 to -0.002). It also writes 29% more tokens. The owner's votes still decide, but without a clear preference for rich the corner prompt is the choice.
+
+**30 December 2026, phase 1: the owner's votes**
+- 300 votes, median 3.9 s each, 4 ties. Left was picked 170 times, right 126: a small habit, evened out because sides were drawn at random. Of 20 repeats, 15 the same, 3 opposite, 2 with one tie.
+- Prompt: rich beat corner in 50.5% of 103 pairs (95% 41 to 60). No preference, so **the corner prompt is used**, as said beforehand.
+- The untrained model won 23% of 44 pairs against Kimi K3.1 Pro (11 to 36) and 8% of 26 against MiniMax M4 (0 to 19; finished programs only).
+- **The judge gate is NOT passed.** 37 judge teams were fixed before any result (`v2/agree.py`). The best on the choosing half (DeepSeek alone, subject 0.6, paint 0.2, appeal 0.2: 69.8% of 139) agrees on 63.3% (55 to 72) of the 139 checking pairs; CLIP-L alone 64.0%. Needed: 65% and better than CLIP-L. On pairs of our own model 59.4%, against open models 75.8%. The checking half is now spent. RL does not start.

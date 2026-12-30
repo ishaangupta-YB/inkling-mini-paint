@@ -28,26 +28,30 @@ def show(ask, a, b, answer=None):
 
 
 def prob_a(model, content):
-    """Probability of A against B, or None if unread."""
+    """Probability of A against B, or None if unread. Some models think aloud first, so only the final answer's letter counts."""
     try:
-        choice = nexus.chat(model, [{"role": "user", "content": content}], timeout=90, max_tokens=5, temperature=0, logprobs=True, top_logprobs=5, reasoning_effort="none")["choices"][0]
+        choice = nexus.chat(model, [{"role": "user", "content": content}], timeout=120, max_tokens=600, temperature=0, logprobs=True, top_logprobs=5, reasoning_effort="none")["choices"][0]
     except (RuntimeError, OSError):
         return None
-    for token in (choice.get("logprobs") or {}).get("content") or []:
-        if token["token"].strip().upper() in ("A", "B"):
+    letter = (choice["message"].get("content") or "").strip(" .*\n").upper()
+    if letter not in ("A", "B"):
+        return None
+    for token in reversed((choice.get("logprobs") or {}).get("content") or []):
+        if token["token"].strip().upper() == letter:
             p = {"A": 1e-6, "B": 1e-6}
             for x in token.get("top_logprobs") or [token]:
                 if x["token"].strip().upper() in p:
                     p[x["token"].strip().upper()] += math.exp(x["logprob"])
             return p["A"] / (p["A"] + p["B"])
-    return None
+    return 1.0 if letter == "A" else 0.0
 
 
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--half", default="choose")
+    p.add_argument("--only", help="one judge and way, for instance ds/plain")
     a = p.parse_args()
-    pairs, _ = agree.load()
+    pairs, z = agree.load()
     ask = {k: v["ask"] for k, v in json.load(open(HERE.parent / "results_v2/votes_key.json")).items()}
     bank = [q for q in pairs if q["half"] == "choose"]
     done = json.loads(OUT.read_text()) if OUT.exists() else {}
@@ -61,7 +65,7 @@ def main():
                 out += show(ask[e["p"]], *((e["win"], e["lose"]) if left else (e["lose"], e["win"])), "A" if left else "B")
         return out
 
-    jobs = [(q, m, way, turn) for q in pairs if q["half"] == a.half for m in MODELS for way in ("plain", "taste") for turn in (0, 1) if f"{q['p']}|{m}|{way}|{turn}" not in done]
+    jobs = [(q, m, way, turn) for q in pairs if q["half"] == a.half for m in MODELS for way in ("plain", "taste") for turn in (0, 1) if a.only in (None, f"{m}/{way}") and f"{q['p']}|{m}|{way}|{turn}" not in done]
 
     def one(job):
         q, m, way, turn = job
@@ -86,8 +90,14 @@ def main():
             x = [done.get(f"{q['p']}|{m}|{w}|{t}") for m, w in parts for t in (0, 1)]
             if None not in x:
                 s = sum(x) / len(x)
-                rows.append((q["request"], 1.0 if s > 0.5 else 0.5 if s == 0.5 else 0.0))
-        print(f"{name:12} {len(rows)} pairs", agree.interval(rows))
+                rows.append((q["request"], 1.0 if s > 0.5 else 0.5 if s == 0.5 else 0.0, q))
+        if not rows:
+            continue
+        print(f"{name:12} {len(rows)} pairs", agree.interval([r[:2] for r in rows]))
+        for kind in ("own", "open"):
+            print(f"   {kind:5}", sum(r[2]["kind"] == kind for r in rows), agree.interval([r[:2] for r in rows if r[2]["kind"] == kind]))
+        clip = agree.hits([r[2] for r in rows], z, {"clip": 1.0})
+        print("   CLIP-L alone", agree.interval(clip), "gain", agree.interval([(r[0], r[1] - c[1]) for r, c in zip(rows, clip)]))
     print(f"Nexus this month ${nexus.total():.2f}")
 
 

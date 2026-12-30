@@ -51,3 +51,11 @@
 - The scoring shared this machine with the start of the second run, whose first update took 20 minutes instead of about 8. No try was lost.
 - Picture, try 0 of every dev request, nothing picked: `pictures/rehearsal-lr5e-5.jpg`.
 - Rule for the owner's blind vote after both runs, fixed before any vote (`v2/build_votes3.py`): up to 2 pairs for each dev request and run, trained against untrained; a run counts as better only if the owner's interval lies wholly above 50%.
+
+## 30 December 2026: second rehearsal run (learning rate 1e-4, 20 updates) finished
+
+- 19:34 to 22:56 UTC, one start, no crash, Fireworks books unchanged at $0.002784. Nexus this month $11.79 after all scoring.
+- **Miss: programs grew too long.** Mean tokens 3,342 at update 1, 5,353 at 14, 6,618 at 20. Programs cut off at the 8,192-token limit: 0 to 1 of 64 in the updates before 12, 12, 5, 6 and 10 in updates 17 to 20. Dev: 143 of 160 painted (89%) against 94% untrained and 99% in the first run; all 17 failures were cut off. The reward itself hardly pays for length: within a request, length and reward correlate 0.08 among tries that painted (0.09 in the first run, which did not grow).
+- Dev against the untrained model (`rehearsal/lr1e-4/versus.txt`), 136 pairs where both painted, trained preferred by: DeepSeek 75.0% (67.7 to 82.3), GLM 73.5% (65.4 to 81.0), Kimi 82.0% (76.3 to 87.7). Counting failures as losses, 160 pairs: 69.1%, 67.8%, 75.0%.
+- First run for comparison, failures counted: 72.2%, 68.1%, 69.4%. The two runs are close; no judge has compared them with each other directly.
+- Owner's blind vote: 158 pairs (80 first run, 78 second), sides drawn at random, page made and tried end to end. Only paintings that painted are in it, so it says nothing about the failures.

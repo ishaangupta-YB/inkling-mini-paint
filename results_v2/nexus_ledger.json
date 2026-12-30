@@ -1,8 +1,8 @@
 {
  "2026-12": {
   "deepseek-v4p1-flash-1214": {
-   "calls": 20004,
-   "dollars": 1.24104144,
+   "calls": 22491,
+   "dollars": 1.39109476,
    "guessed_dollars": 0.0
   },
   "earlier session (its own estimate)": {
@@ -11,8 +11,8 @@
    "guessed_dollars": 0.0
   },
   "glm-5p3-flash": {
-   "calls": 7407,
-   "dollars": 1.15822039,
+   "calls": 8108,
+   "dollars": 1.22649206,
    "guessed_dollars": 0.0
   },
   "inkling-2-small": {
@@ -21,8 +21,8 @@
    "guessed_dollars": 0.0
   },
   "kimi-k3p1-pro": {
-   "calls": 342,
-   "dollars": 2.990048,
+   "calls": 614,
+   "dollars": 3.456888,
    "guessed_dollars": 0.0
   },
   "minimax-m4": {

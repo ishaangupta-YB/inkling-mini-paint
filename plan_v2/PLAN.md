@@ -53,7 +53,7 @@ The repository has **no licence**: use the ideas, write our own code and our own
 | Judging during RL | Nexus Pro, included usage ($40 a month, then it pauses) | Nothing extra. **Measured:** about $0.00006 a call; the whole run about $7 of the $40 |
 | Judging on the free tier instead | | Not possible: **measured** 0.1 to 0.2 image calls a second, against 9 on Nexus |
 
-**Open question, settle before RL:** Fireworks' terms (2.2c) forbid using "content available on or via the Service" for machine learning. That may mean the website, not model output, and Fireworks' own RL examples use a hosted judge, but Nexus is sold for coding tools. Ask support@fireworks.ai in one sentence whether Nexus may score images as an RL reward. If no: judge with local models only, and say what that costs in quality. Never switch to billed calls without asking.
+**Settled, 30 December 2026:** the project owner states that they have Fireworks' permission to use Nexus in any way for this project. That covers scoring images as the RL reward and making teacher examples. No email to Fireworks is needed. The spending limits stay: included usage only, stop at $25 a month, never switch to billed calls without asking.
 
 ## The phases
 
@@ -106,14 +106,21 @@ The repository has **no licence**: use the ideas, write our own code and our own
 
 ## Data: what may be used
 
+**Changed 30 December 2026:** the project owner states that they have permission to use all the models named below as teachers for this project. Teaching is allowed, not required.
+
 | Source | Use |
 |---|---|
 | The model's own tries, picked by your judges | Anything |
 | HF watercolour pool, 178 paintings with code, CC-BY-4.0 | With credit; hibiscus only, so sparingly. Leave out the 11 refined on CC-BY-SA photos |
-| DeepSeek V4.1 Flash, GLM 5.3 Flash (both MIT) | Allowed as teachers by their licences; not stronger than our model |
-| MiniMax M4, Kimi K3.1 Pro, Qwen4-Max | Opponents and examiners. Not teachers until their terms are read |
-| **Claude, GPT, Gemini paintings** | **Opponents only, never training data** |
-| xikron dataset, Paint-RL code | No licence: do not copy into this project's training data or code |
+| DeepSeek V4.1 Flash, GLM 5.3 Flash (both MIT) | Teachers, opponents and judges. Not stronger than our model |
+| MiniMax M4, Kimi K3.1 Pro, Qwen4-Max | Teachers, opponents and examiners (owner's permission) |
+| Claude, GPT, Gemini paintings | Teachers and opponents (owner's permission) |
+| xikron dataset, Paint-RL code | No licence: do not copy into this project's training data or code. The permission above does not cover these |
+
+If a teacher is used:
+- Its examples are for **training subjects only**, never dev or test subjects.
+- The outside examiner must be a model that did not teach.
+- The report names every teacher, and says so where a teacher is also an opponent.
 
 ## Risks
 

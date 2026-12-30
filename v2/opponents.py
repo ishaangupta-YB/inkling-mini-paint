@@ -1,4 +1,4 @@
-"""Paintings by strong open models, same system prompt, through Nexus. For the votes and as opponents only, never training data.
+"""Paintings by strong open models, same system prompt, through Nexus. For the votes, as opponents, and allowed as teachers (plan_v2/PLAN.md, "Data").
 
     python v2/opponents.py OUT.jsonl IDS.json [--system corner]     IDS.json: {model: [request id, ...]}
 """

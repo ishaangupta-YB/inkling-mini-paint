@@ -20,10 +20,10 @@ DECISIONS ALREADY MADE
 HARD RULES
 1. No extra cost, ever. Fireworks training: training_tier="free" only, sampling only from our own open run. If the free tier refuses, stop and tell me; never retry as paid. No deployments, no SMI, no chat calls with FIREWORKS_API_KEY.
 2. Nexus (NEXUS_API_KEY) only within my Pro plan's included usage. Keep a running total from the "cost" field, and count calls as well, because some models report no cost. Stop at $25 in a month and tell me.
-3. Before RL uses Nexus as the reward, I need to know that Fireworks allows it (PLAN.md, "What it costs"). Give me the one-sentence email to send, and carry on with everything else meanwhile.
+3. I have Fireworks' permission to use Nexus in any way for this project, including as the RL reward and for teacher examples. No email is needed. Rule 2's limits still hold.
 4. One free run per model at a time. Run python replicate/bill.py before and after each launch. Close only sessions you opened.
 5. Never print, commit or write down a key. The repository is public.
-6. Claude, GPT and Gemini paintings are test opponents only, never training data.
+6. I have permission to use DeepSeek V4.1 Flash, GLM 5.3 Flash, MiniMax M4, Kimi K3.1 Pro, Qwen4-Max, Claude, GPT and Gemini as teachers for this project, so their paintings may be training data (PLAN.md, "Data: what may be used"). They may still be opponents.
 7. Do not touch version 1's files in results/, runs/ and replicate/data/. New work goes in v2/ and results_v2/. Commit and push at every milestone to your own branch.
 8. Do not overwrite or delete the saved version 1 model: accounts/<my account>/models/inkling2-small-watercolor-u100.
 

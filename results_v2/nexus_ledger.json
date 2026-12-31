@@ -1,8 +1,8 @@
 {
  "2026-12": {
   "deepseek-v4p1-flash-1214": {
-   "calls": 51382,
-   "dollars": 3.18702929,
+   "calls": 52486,
+   "dollars": 3.25692035,
    "guessed_dollars": 0.0
   },
   "earlier session (its own estimate)": {
@@ -21,8 +21,8 @@
    "guessed_dollars": 0.0
   },
   "kimi-k3p1-pro": {
-   "calls": 1508,
-   "dollars": 4.991308,
+   "calls": 1818,
+   "dollars": 5.523296,
    "guessed_dollars": 0.0
   },
   "minimax-m4": {

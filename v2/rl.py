@@ -74,10 +74,11 @@ def trouble(lines):
         return f"only {mean('painted'):.0%} of the programs painted over ten updates"
     if mean("unlike") < 0.08:
         return f"the tries of a request look alike: {mean('unlike'):.3f}, it was 0.13 at the start"
-    if mean("cut_off") > 6:
-        return f"{mean('cut_off'):.0f} of 64 programs are cut off, over ten updates"
-    if mean("left_out") > 16:
-        return f"{mean('left_out'):.0f} of 64 tries had to be left out, over ten updates"
+    share = lambda k: st.mean(x[k] / x.get("of", 64) for x in last)  # noqa: E731  (older lines: always 64 tries)
+    if share("cut_off") > 6 / 64:
+        return f"{share('cut_off'):.0%} of the programs are cut off, over ten updates"
+    if share("left_out") > 16 / 64:
+        return f"{share('left_out'):.0%} of the tries had to be left out, over ten updates"
     return None
 
 
@@ -245,7 +246,7 @@ def main():
                 every = [t for _, tries, _ in done for t in tries]
                 fair = [t for t in every if not t["infra"]]
                 mean = lambda key: round(st.mean([t[key] for t in every if t.get(key) is not None] or [0]), 4)  # noqa: E731
-                line = {"update": u + 1, "painted": round(sum(t["ok"] for t in fair) / max(1, len(fair)), 3), "left_out": len(every) - trained, "unlike": mean("far"), "clip_fit": mean("fit"), "tokens": round(st.mean(len(t["tokens"]) for t in every)),
+                line = {"update": u + 1, "of": len(every), "painted": round(sum(t["ok"] for t in fair) / max(1, len(fair)), 3), "left_out": len(every) - trained, "unlike": mean("far"), "clip_fit": mean("fit"), "tokens": round(st.mean(len(t["tokens"]) for t in every)),
                         "cut_off": sum(t["stop"] == "length" for t in every), "sure": round(st.mean([abs(p - 0.5) * 2 for _, _, w in done for p in w.values()] or [0]), 3), "secs": round(time.time() - begun), "secs_tries": round(sampled),
                         "nexus": round(nexus.total(), 2), "step": {k: v for k, v in (getattr(step, "metrics", None) or {}).items() if isinstance(v, (int, float))}, "loss": {k: v for k, v in (getattr(results[0], "metrics", None) or {}).items() if isinstance(v, (int, float))}}  # fmt: skip
                 metrics.write(json.dumps(line) + "\n")

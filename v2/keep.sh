@@ -4,6 +4,7 @@
 cd "$(dirname "$0")/.."
 D=runs_v2/long; R=results_v2/long; B=$(git rev-parse --abbrev-ref HEAD); mkdir -p $R
 push() {
+  [ -f runs_v2/nexus_ledger.json ] && cp runs_v2/nexus_ledger.json results_v2/nexus_ledger.json
   git add $R results_v2/nexus_ledger.json
   git diff --cached --quiet -- $R results_v2/nexus_ledger.json && return
   git commit -q -m "$1" -m "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>

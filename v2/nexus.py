@@ -17,7 +17,9 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-LEDGER = Path(__file__).resolve().parent.parent / "results_v2/nexus_ledger.json"
+ROOT = Path(__file__).resolve().parent.parent
+LEDGER = ROOT / "runs_v2/nexus_ledger.json"  # the live book, written every few seconds
+SAVED = ROOT / "results_v2/nexus_ledger.json"  # its copy in the repository (v2/keep.sh); a new machine goes on from it
 LIMIT = 25.0
 GUESS = (2e-6, 8e-6)  # dollars a token read / written, for models that report no cost
 URL = "https://api.fireworks.ai/inference/v1/chat/completions"
@@ -29,6 +31,13 @@ class Stop(SystemExit):
     pass
 
 
+def _book():
+    for file in (LEDGER, SAVED):
+        if file.exists():
+            return json.loads(file.read_text())
+    return {}
+
+
 def _flush(force=False):
     """Adds what this process has spent to the file; other processes do the same under a file lock."""
     with _lock:
@@ -38,7 +47,7 @@ def _flush(force=False):
         LEDGER.parent.mkdir(exist_ok=True)
         with open(LEDGER.with_suffix(".lock"), "w") as guard:
             fcntl.flock(guard, fcntl.LOCK_EX)
-            book = json.loads(LEDGER.read_text()) if LEDGER.exists() else {}
+            book = _book()
             month = book.setdefault(time.strftime("%Y-%m", time.gmtime()), {})
             for (model, what), n in _pending.items():
                 row = month.setdefault(model, {"calls": 0, "dollars": 0.0, "guessed_dollars": 0.0})
@@ -50,7 +59,7 @@ def _flush(force=False):
 
 
 def total():
-    book = json.loads(LEDGER.read_text()) if LEDGER.exists() else {}
+    book = _book()
     month = book.get(time.strftime("%Y-%m", time.gmtime()), {})
     with _lock:
         waiting = sum(n for (_, what), n in _pending.items() if what != "calls")
@@ -130,5 +139,5 @@ import atexit  # noqa: E402
 atexit.register(lambda: _flush(True))
 
 if __name__ == "__main__":
-    print(LEDGER.read_text() if LEDGER.exists() else "nothing yet")
+    print(json.dumps(_book(), indent=1))
     print(f"this month: ${total():.3f} of the ${LIMIT:.0f} we allow ourselves")

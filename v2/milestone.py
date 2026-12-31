@@ -1,4 +1,4 @@
-"""Scores one milestone of the long run: its 160 dev tries against the untrained model's and against the milestone 50 updates earlier.
+"""Scores one milestone of the long run: its 160 dev tries against the untrained model's and against the best milestone so far (results_v2/long/best.json).
 
     python v2/milestone.py runs_v2/long 50      writes results_v2/long/milestone-50.{json,jpg}; resumes
     python v2/milestone.py runs_v2/long 50 --promote     only makes the weights of update 50 a lasting model on the account ($0)
@@ -58,15 +58,18 @@ def main():
     if a.promote:
         return promote(folder, a.n)
     OUT.mkdir(parents=True, exist_ok=True)
-    earlier = max([m for m in (20, 50, 100, 150, 200, 250, 75, 125, 175, 225, 275) if m <= a.n - 50 and (folder / f"dev-u{m}.jsonl").exists()] or [20])
+    kept = json.loads((OUT / f"milestone-{a.n}.json").read_text()) if (OUT / f"milestone-{a.n}.json").exists() else {}
+    earlier = kept.get("against") or json.loads((OUT / "best.json").read_text())["update"]  # a resumed scoring keeps its opponent
+    assert earlier < a.n and (folder / f"dev-u{earlier}.jsonl").exists(), earlier
+    # every 50 updates we decide whether to go on: there the outside examiner sees all four tries against the best
+    tries_of = lambda j, o: 4 if j == "kimi" and o == f"u{earlier}" and a.n % 50 == 0 else JUDGES[j][1]  # noqa: E731
     sets = {"untrained": load(HERE.parent / "runs_v2/base-dev"), f"u{earlier}": load(folder / f"dev-u{earlier}"), "now": load(folder / f"dev-u{a.n}")}
     now, file = sets["now"], OUT / f"milestone-{a.n}.json"
-    kept = json.loads(file.read_text()) if file.exists() else {}
     done, ask = kept.get("answers", {}), {r["id"]: r["ask"] for r in asks.load("dev")}
     ids = sorted({r for r, _ in now})
     show = lambda r, x, y: pair_judge.show(ask[r], Path(x["png"]).name, Path(y["png"]).name)  # noqa: E731
-    jobs = [(o, r, k, j, t) for o in sets if o != "now" for r in ids for k in range(4) for j, (_, tries) in JUDGES.items() for t in (0, 1)
-            if k < tries and now[r, k]["ok"] and sets[o][r, k]["ok"] and f"{o}|{r}|{k}|{j}|{t}" not in done]  # fmt: skip
+    jobs = [(o, r, k, j, t) for o in sets if o != "now" for r in ids for k in range(4) for j in JUDGES for t in (0, 1)
+            if k < tries_of(j, o) and now[r, k]["ok"] and sets[o][r, k]["ok"] and f"{o}|{r}|{k}|{j}|{t}" not in done]  # fmt: skip
 
     def one(job):
         o, r, k, j, t = job
@@ -79,14 +82,14 @@ def main():
             if got is not None:
                 done[f"{o}|{r}|{k}|{j}|{t}"] = round(got, 4)
             if n % 60 == 0:
-                file.write_text(json.dumps({"answers": done}))
+                file.write_text(json.dumps({"against": earlier, "answers": done}))
     tokens = [x["tokens"] for x in map(json.loads, open(folder / f"dev-u{a.n}.jsonl"))]
-    out = {"update": a.n, "painted": sum(v["ok"] for v in now.values()), "of": len(now), "tokens": round(sum(tokens) / len(tokens))}
+    out = {"update": a.n, "painted": sum(v["ok"] for v in now.values()), "of": len(now), "tokens": round(sum(tokens) / len(tokens)), "against": earlier}
     for o in sets:
-        for j, (_, tries) in JUDGES.items():
+        for j in JUDGES:
             rows = []
             for r in ids:
-                for k in range(tries if o != "now" else 0):
+                for k in range(tries_of(j, o) if o != "now" else 0):
                     n_, o_ = now[r, k]["ok"], sets[o][r, k]["ok"]
                     x = [done.get(f"{o}|{r}|{k}|{j}|{t}") for t in (0, 1)]
                     if n_ and o_ and None in x:

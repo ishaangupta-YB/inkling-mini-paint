@@ -120,3 +120,15 @@ What the numbers of the run show, updates 26-35 against 86-95: the judge's certa
 tries of a request became more alike (0.128 to 0.110). So each update now learns from closer calls. Likely, not proven: 64 tries an
 update is too few for that, and the steps wander (update 75 fell back, length swings between 3,400 and 5,400 tokens).
 Proposed: go on from update 100 with 16 requests an update instead of 8, everything else the same. Waits for the owner.
+
+### Long run, second half (31 Dec): 16 requests an update
+The owner chose to go on from update 100 with twice as many paintings per update: 16 requests x 8 tries = 128. Same learning rate (5e-5),
+judge, reward, prompt and end (update 300). Changed around it, tests extended:
+- the stop limits for cut-off and left-out programs are shares now (they counted out of 64);
+- milestones meet the best one so far (results_v2/long/best.json, now 100), and at 150, 200, 250, 300 Kimi sees all 160 pairs of that match;
+- the live Nexus ledger is runs_v2/nexus_ledger.json; keep.sh copies it to results_v2/, and a new machine goes on from the copy. $25 stop unchanged.
+The lost updates 101 and 102 are set aside in runs_v2/long/first-half/ and are done again.
+
+Rule for updates 150, 200, 250, fixed now: go on only if the new milestone beats the best one so far with both judges at 50% or more and
+at least one range clear of 50%; then it becomes the best. If not: stop. Updates 125, 175, 225, 275 are only looked at, unless both judges
+put them clearly below the best (whole range under 50%): then stop too.

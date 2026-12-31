@@ -136,3 +136,10 @@ put them clearly below the best (whole range under 50%): then stop too.
 31 Dec 21:15-21:20 UTC: the container restarted during update 103; 101 and 102 were lost again (saves came every 5 updates). They took 32 and
 28 minutes, of which 20-22 waiting for the 16 training calls. Prepared: a save after every update, and one training call with all tries, as in
 Fireworks' recipe. The one call is used only if v2/test_batch.py shows the same gradient both ways.
+
+One call or sixteen (free session, 64 tries from the save at update 100, learning rate 1e-12, results_v2/rehearsal/one-call-test.log):
+the gradient's length before clipping was 4268.8 and 4256.3 apart, 4256.2 and 4254.4 together: the same within the noise of repeating
+one way (0.3%). Time: 433 and 319 s apart, 233 and 309 s together, and the optimiser step waited 4-251 s by itself. So one call is right
+and a little quicker at most; the slowness is mostly the free queue's load tonight. One call is used from here on.
+Saves stay at every 5 updates: a save took 100 s (median, up to 151) in the calm part of the run, so saving every update would cost 6 hours or more
+to protect against about one lost hour per restart.

@@ -132,3 +132,7 @@ The lost updates 101 and 102 are set aside in runs_v2/long/first-half/ and are d
 Rule for updates 150, 200, 250, fixed now: go on only if the new milestone beats the best one so far with both judges at 50% or more and
 at least one range clear of 50%; then it becomes the best. If not: stop. Updates 125, 175, 225, 275 are only looked at, unless both judges
 put them clearly below the best (whole range under 50%): then stop too.
+
+31 Dec 21:15-21:20 UTC: the container restarted during update 103; 101 and 102 were lost again (saves came every 5 updates). They took 32 and
+28 minutes, of which 20-22 waiting for the 16 training calls. Prepared: a save after every update, and one training call with all tries, as in
+Fireworks' recipe. The one call is used only if v2/test_batch.py shows the same gradient both ways.

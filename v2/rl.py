@@ -230,14 +230,15 @@ def main():
                 with ThreadPoolExecutor(a.prompts) as groups:
                     done = list(groups.map(lambda row: one_group(run, painter, eyes, pools, system, row, a.group, a.max_tokens), plan[u]))
                 sampled = time.time() - begun
-                steps, trained = [], 0
+                steps, trained, batch = [], 0, []
                 for row, (ids, tries, wins) in zip(plan[u], done):
                     data = [datum(ids, t["tokens"], t["logprobs"], t["advantage"]) for t in tries if t["advantage"] is not None]
-                    if data:
-                        steps.append(run.client.forward_backward(data, "ppo", loss_fn_config={"clip_low_threshold": 1 - CLIP_LOW, "clip_high_threshold": 1 + CLIP_HIGH}))
-                        trained += len(data)
+                    batch += data
+                    trained += len(data)
                     for k, t in enumerate(tries):
                         log.write(json.dumps({"update": u, "id": row["id"], "ask": row["ask"], "k": k, "n": len(t["tokens"]), **{x: t.get(x) for x in ("ok", "infra", "why", "stop", "png", "reward", "advantage", "far", "fit", "reply")}}) + "\n")
+                if batch:  # one call, as in Fireworks' recipe: every call waits in the free tier's queue by itself (v2/test_batch.py)
+                    steps.append(run.client.forward_backward(batch, "ppo", loss_fn_config={"clip_low_threshold": 1 - CLIP_LOW, "clip_high_threshold": 1 + CLIP_HIGH}))
                 if not steps:
                     raise SystemExit("STOP: no group could be used. Nothing was changed.")
                 results = [s.result() for s in steps]

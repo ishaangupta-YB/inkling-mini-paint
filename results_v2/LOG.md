@@ -74,3 +74,11 @@
   - CLIP uses two processor cores: with four, it and the painting browsers slowed each other down badly.
 - `v2/keep.sh` pushes the save and the numbers after each round, and makes every 50th update a lasting model `inkling2-watercolor-v2-uNNN`.
 - **To go on after a lost machine:** set up as in `replicate/setup.sh` (cookbook only), copy `results_v2/long/{state.json,metrics.jsonl,snapshots.jsonl,dev-u*.jsonl}` to `runs_v2/long/`, `results_v2/rehearsal/lr5e-5/dev.jsonl` to `runs_v2/long/dev-u20.jsonl`, the corner rows of `results_v2/base-dev.jsonl` to `runs_v2/base-dev.jsonl`, touch `dev-uN.done` for the milestones already scored, then `setsid bash v2/long.sh`.
+
+### Long run, milestone 25 (31 Dec 02:30 UTC): keep this start
+154 of 160 dev tries painted. Share of pairs won (95% range), DeepSeek 160 pairs, Kimi 80 pairs:
+- over untrained: DeepSeek 70.6% (62.2-78.7), Kimi 78.7% (68.8-87.5)
+- over the gentle rehearsal at update 20: DeepSeek 51.2% (41.2-61.3), Kimi 66.9% (55.6-77.5)
+
+The rule was "at least equal to the gentle save, else go back": DeepSeek calls it a tie, Kimi prefers this run, so it goes on.
+By eye: deeper colour and fuller backgrounds; some subjects lose clarity (koala, fig, starfish small in the dark).

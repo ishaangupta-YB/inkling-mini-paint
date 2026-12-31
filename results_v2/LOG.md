@@ -95,3 +95,16 @@ update 25, so update 26 is done again.
 First promotion worked at $0: inkling2-watercolor-v2-u050. Books unchanged at $0.002784.
 By eye: koala, starfish and kingfisher are clear again; richer scenes. Weak: hot spring hard to read, tortoise and fig very dark.
 Watch for a drift to dark scenes, and for length (5,100-5,400 again).
+
+### Long run, milestone 75 (31 Dec 11:10 UTC): no better than update 50
+158 of 160 painted, median 3,711 tokens (update 50: 5,360). Share of pairs won (95% range), DeepSeek 160 pairs, Kimi 80 pairs:
+- over untrained: DeepSeek 86.3% (80.0-91.9), Kimi 88.7% (81.2-95.0)
+- over the gentle rehearsal at update 20: DeepSeek 66.9% (59.4-74.4), Kimi 71.9% (61.3-81.9)
+- straight against update 50 (v2/head_to_head.py, added because both win too often against the old models to be told apart):
+  DeepSeek 42.2% (34.4-50.0), Kimi 38.8% (27.5-50.0). Update 50 is still the best; 75 is probably slightly worse.
+
+By eye 75 looks tidier and more accurate (hot spring, starfish, koala), so the judges and my look disagree.
+Length: within a request the judge alone does not favour short programs (correlation -0.10 to +0.22); only the cost above 5,500 pushes
+down. Length dipped at updates 30-45 too and came back. Nothing changed in the run.
+Decision at update 100, fixed now: if it does not beat update 50 in a direct match with both judges at 50% or more and at least one
+range clear of 50%, stop there, keep update 50 as the best and work out what to change before spending more updates.

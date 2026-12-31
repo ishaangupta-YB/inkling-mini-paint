@@ -82,3 +82,7 @@
 
 The rule was "at least equal to the gentle save, else go back": DeepSeek calls it a tie, Kimi prefers this run, so it goes on.
 By eye: deeper colour and fuller backgrounds; some subjects lose clarity (koala, fig, starfish small in the dark).
+
+31 Dec 02:41 UTC: the trainer crashed in update 27. It read the Nexus ledger at the instant another process was rewriting it (nexus.py).
+The ledger is now swapped in whole; v2/test_nexus.py fails on the old code and passes on the new. The runner went on from the save at
+update 25, so update 26 is done again.

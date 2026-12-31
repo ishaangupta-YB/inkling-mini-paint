@@ -43,7 +43,9 @@ def _flush(force=False):
             for (model, what), n in _pending.items():
                 row = month.setdefault(model, {"calls": 0, "dollars": 0.0, "guessed_dollars": 0.0})
                 row[what] = round(row[what] + n, 8)
-            LEDGER.write_text(json.dumps(book, indent=1, sort_keys=True))
+            fresh = LEDGER.with_suffix(".new")  # swapped in whole: total() reads without the lock and must never see half a file
+            fresh.write_text(json.dumps(book, indent=1, sort_keys=True))
+            os.replace(fresh, LEDGER)
         _pending.clear()
 
 

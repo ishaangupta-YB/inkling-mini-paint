@@ -86,3 +86,12 @@ By eye: deeper colour and fuller backgrounds; some subjects lose clarity (koala,
 31 Dec 02:41 UTC: the trainer crashed in update 27. It read the Nexus ledger at the instant another process was rewriting it (nexus.py).
 The ledger is now swapped in whole; v2/test_nexus.py fails on the old code and passes on the new. The runner went on from the save at
 update 25, so update 26 is done again.
+
+### Long run, milestone 50 (31 Dec 07:30 UTC): clearly better
+159 of 160 dev tries painted, median 5,415 tokens. Share of pairs won (95% range), DeepSeek 160 pairs, Kimi 80 pairs:
+- over untrained: DeepSeek 83.8% (77.2-89.4), Kimi 91.2% (85.0-96.3); at update 25 it was 70.6% and 78.7%
+- over the gentle rehearsal at update 20: DeepSeek 65.6% (56.9-74.4), Kimi 83.8% (75.0-92.5)
+
+First promotion worked at $0: inkling2-watercolor-v2-u050. Books unchanged at $0.002784.
+By eye: koala, starfish and kingfisher are clear again; richer scenes. Weak: hot spring hard to read, tortoise and fig very dark.
+Watch for a drift to dark scenes, and for length (5,100-5,400 again).

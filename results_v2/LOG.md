@@ -108,3 +108,15 @@ Length: within a request the judge alone does not favour short programs (correla
 down. Length dipped at updates 30-45 too and came back. Nothing changed in the run.
 Decision at update 100, fixed now: if it does not beat update 50 in a direct match with both judges at 50% or more and at least one
 range clear of 50%, stop there, keep update 50 as the best and work out what to change before spending more updates.
+
+### Long run, milestone 100 (31 Dec 15:17 UTC): stopped by the rule
+158 of 160 painted, mean 4,021 tokens. Share of pairs won (95% range), DeepSeek 160 pairs, Kimi 80 pairs:
+- over untrained: DeepSeek 88.7% (83.1-93.8), Kimi 95.0% (90.0-98.8) - the highest of the four milestones
+- over update 50: DeepSeek 58.1% (48.1-67.5), Kimi 55.0% (42.5-66.2): both above 50%, neither range clear of it, so the rule says stop
+
+Stopped with SIGTERM during update 103; the session drained and closed, books unchanged at $0.002784. The last save is update 100
+(state.json, with optimiser state); updates 101 and 102 are lost. inkling2-watercolor-v2-u050 and -u100 are lasting models.
+What the numbers of the run show, updates 26-35 against 86-95: the judge's certainty within a request fell from 0.67 to 0.55, and the
+tries of a request became more alike (0.128 to 0.110). So each update now learns from closer calls. Likely, not proven: 64 tries an
+update is too few for that, and the steps wander (update 75 fell back, length swings between 3,400 and 5,400 tokens).
+Proposed: go on from update 100 with 16 requests an update instead of 8, everything else the same. Waits for the owner.

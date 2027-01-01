@@ -10,3 +10,5 @@ Written on 1 January 2027. No model, trained or not, has painted the 100 test su
 6. **Also reported:** the share that painted, program length, and how often SigLIP2-base names the subject among the 808 things of our lists (a rough check; not comparable with version 1's 63.5%, which used other labels, wording and things).
 7. **Not in the test, and why:** version 1 (its renderer may not be fetched here), Qwen4-Max (not among the models that Nexus includes), Claude (no included access). So nothing may be said about them.
 8. **Everything is reported, whatever it is.** Money: free tier only for our model; Nexus stays under $25 a month.
+
+**1 January 2027, 20:15 UTC: opened.** Checked first on 16 dev requests x 2 that the saved model is update 50: 31 of 32 painted, mean 5,585 tokens (5,384 in training, 3,542 untrained).

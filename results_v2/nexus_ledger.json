@@ -33,13 +33,13 @@
  },
  "2027-01": {
   "deepseek-v4p1-flash-1214": {
-   "calls": 41641,
-   "dollars": 2.47309534,
+   "calls": 43668,
+   "dollars": 2.59563578,
    "guessed_dollars": 0.0
   },
   "kimi-k3p1-pro": {
-   "calls": 312,
-   "dollars": 0.535416,
+   "calls": 774,
+   "dollars": 1.328132,
    "guessed_dollars": 0.0
   }
  }

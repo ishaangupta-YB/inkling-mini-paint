@@ -59,3 +59,11 @@
 - Dev against the untrained model (`rehearsal/lr1e-4/versus.txt`), 136 pairs where both painted, trained preferred by: DeepSeek 75.0% (67.7 to 82.3), GLM 73.5% (65.4 to 81.0), Kimi 82.0% (76.3 to 87.7). Counting failures as losses, 160 pairs: 69.1%, 67.8%, 75.0%.
 - First run for comparison, failures counted: 72.2%, 68.1%, 69.4%. The two runs are close; no judge has compared them with each other directly.
 - Owner's blind vote: 158 pairs (80 first run, 78 second), sides drawn at random, page made and tried end to end. Only paintings that painted are in it, so it says nothing about the failures.
+
+## 1 January 2027: the owner's blind vote on the long run (round four)
+
+- The long run was stopped at update 150 by its rule (its log is on `claude/intelligent-pascal-gwqi8t`).
+- 240 pairs: updates 50, 75, 100 and 150, every pairing once for each of the 40 dev requests, 480 different paintings, nothing picked. Key: `votes4_key.json`.
+- Rule, fixed before any vote: an update's score is its share of wins (tie = half) over its 120 pairs; one is better than another only if the interval of the difference of scores lies clear of zero, otherwise they count as tied.
+- Test of the taste model (`v2/taste.py`, learned from the 523 decided votes of rounds 1 to 3): its guesses are sealed in `votes4_guess.json`. It passes at 65% or more of the decided pairs with a range clear of 50%.
+- Page tried end to end, 240 of 240; the reader tried on made-up votes. No Fireworks run and no Nexus call.

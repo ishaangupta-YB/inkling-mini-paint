@@ -1,0 +1,3362 @@
+{
+"q001": {
+"request": "dev-dbaec37b",
+"ask": "Paint a round haystack in a field with a weather vane on a post standing near it. Keep the sunlight on the haystack as visible white paper.",
+"L": {
+"update": 150,
+"k": 2,
+"png": "4e7ee0ba091051ed.png"
+},
+"R": {
+"update": 50,
+"k": 0,
+"png": "fd5c97fc82cf7936.png"
+}
+},
+"q002": {
+"request": "dev-b6a63b2b",
+"ask": "Paint a giant standing in a snowy field, footprints in the snow behind him.",
+"L": {
+"update": 150,
+"k": 1,
+"png": "1504d0f5d6fcf286.png"
+},
+"R": {
+"update": 50,
+"k": 2,
+"png": "37ccd2b6cac16cd3.png"
+}
+},
+"q003": {
+"request": "dev-86acb129",
+"ask": "Paint a hippopotamus standing in the lower corner of the picture, with a big sky filling the space above.",
+"L": {
+"update": 75,
+"k": 1,
+"png": "06e69867fe06551b.png"
+},
+"R": {
+"update": 50,
+"k": 1,
+"png": "f105514379c47898.png"
+}
+},
+"q004": {
+"request": "dev-e82c891f",
+"ask": "Paint a large basketball in the foreground and a small basketball in the distance.",
+"L": {
+"update": 50,
+"k": 1,
+"png": "6e4e56054b5f5a27.png"
+},
+"R": {
+"update": 150,
+"k": 0,
+"png": "75047e55fe7d71e7.png"
+}
+},
+"q005": {
+"request": "dev-66851c2e",
+"ask": "Paint a small spider resting on an envelope with a wax seal, in deep, saturated colour.",
+"L": {
+"update": 150,
+"k": 2,
+"png": "180792f7e16836c1.png"
+},
+"R": {
+"update": 50,
+"k": 2,
+"png": "56ac8f049f4eadb1.png"
+}
+},
+"q006": {
+"request": "dev-eabd74fb",
+"ask": "Paint a pale blue hot spring seen from the front, with steam rising from its steaming rim.",
+"L": {
+"update": 75,
+"k": 2,
+"png": "b07e24a81dfde8fc.png"
+},
+"R": {
+"update": 100,
+"k": 2,
+"png": "740ee61e078b2d42.png"
+}
+},
+"q007": {
+"request": "dev-08d3d843",
+"ask": "Paint a large pink sundae filling most of the sheet, with a red cherry on top.",
+"L": {
+"update": 150,
+"k": 1,
+"png": "67a936f5b699f364.png"
+},
+"R": {
+"update": 100,
+"k": 3,
+"png": "4b8833c8ce556ae7.png"
+}
+},
+"q008": {
+"request": "dev-5b67b62c",
+"ask": "Paint a wooden music box with an open lid and a small brass cylinder inside, standing on a table in fading dusk light coming through a window.",
+"L": {
+"update": 75,
+"k": 2,
+"png": "0db273f0da9b1aa0.png"
+},
+"R": {
+"update": 100,
+"k": 0,
+"png": "3fd7e86a5d2a29b1.png"
+}
+},
+"q009": {
+"request": "dev-ee1a786a",
+"ask": "Paint a camera on top of a park bench in deep saturated colour.",
+"L": {
+"update": 75,
+"k": 1,
+"png": "449f0d94dedcf352.png"
+},
+"R": {
+"update": 150,
+"k": 2,
+"png": "c69547838b62ea1a.png"
+}
+},
+"q010": {
+"request": "dev-9ec88cc8",
+"ask": "Paint a white kitchen sink, off-centre, with a slow drip of water hanging from the faucet.",
+"L": {
+"update": 50,
+"k": 1,
+"png": "01ca5f46284ec693.png"
+},
+"R": {
+"update": 75,
+"k": 2,
+"png": "db74bdc2c1e9ae37.png"
+}
+},
+"q011": {
+"request": "dev-44b1a80b",
+"ask": "Paint a wheat stalk standing in a sunny courtyard, its golden head leaning gently toward the warm light.",
+"L": {
+"update": 150,
+"k": 3,
+"png": "272f5976463f2de9.png"
+},
+"R": {
+"update": 100,
+"k": 2,
+"png": "638eb65770f233be.png"
+}
+},
+"q012": {
+"request": "dev-441b30fe",
+"ask": "Paint a ballerina with a pale scarf drifting around her, in delicate washes.",
+"L": {
+"update": 150,
+"k": 0,
+"png": "7ac3cbaebace6228.png"
+},
+"R": {
+"update": 100,
+"k": 3,
+"png": "a7d130c683806657.png"
+}
+},
+"q013": {
+"request": "dev-fb86e3a7",
+"ask": "Paint a window with curtains and a small spider hanging on a thread in front of the glass.",
+"L": {
+"update": 75,
+"k": 1,
+"png": "36489ef2a0419cb5.png"
+},
+"R": {
+"update": 150,
+"k": 3,
+"png": "73600dc0712cbf48.png"
+}
+},
+"q014": {
+"request": "dev-eb25651f",
+"ask": "Paint a ballerina wearing a long red scarf, facing left.",
+"L": {
+"update": 50,
+"k": 1,
+"png": "d881f8f2b0118e70.png"
+},
+"R": {
+"update": 75,
+"k": 2,
+"png": "c6f04a917a74790a.png"
+}
+},
+"q015": {
+"request": "dev-b83af0c8",
+"ask": "Paint an olive branch off-centre on plain paper, its leaves a soft silvery green, with a few small green olives hanging from a thin, slightly curved stem.",
+"L": {
+"update": 100,
+"k": 3,
+"png": "47b4f0dae7897dbb.png"
+},
+"R": {
+"update": 75,
+"k": 0,
+"png": "2ba4c151f6c4df57.png"
+}
+},
+"q016": {
+"request": "dev-75fedd6d",
+"ask": "Paint an envelope with a wax seal next to a ballerina, with dry-brush texture in the background.",
+"L": {
+"update": 75,
+"k": 1,
+"png": "ecb6adf79ac6312e.png"
+},
+"R": {
+"update": 150,
+"k": 0,
+"png": "65202f27b85b0811.png"
+}
+},
+"q017": {
+"request": "dev-441b30fe",
+"ask": "Paint a ballerina with a pale scarf drifting around her, in delicate washes.",
+"L": {
+"update": 50,
+"k": 2,
+"png": "5a1d2474297d4810.png"
+},
+"R": {
+"update": 75,
+"k": 3,
+"png": "e46318e4fbce15ea.png"
+}
+},
+"q018": {
+"request": "dev-75fedd6d",
+"ask": "Paint an envelope with a wax seal next to a ballerina, with dry-brush texture in the background.",
+"L": {
+"update": 75,
+"k": 0,
+"png": "56a29c6eea4dfd4e.png"
+},
+"R": {
+"update": 100,
+"k": 2,
+"png": "416635b360c4fdd5.png"
+}
+},
+"q019": {
+"request": "dev-bfd948d9",
+"ask": "Paint a skateboard lying on the grass under a big tree, with sunlight coming through the leaves and shadows falling on the ground.",
+"L": {
+"update": 75,
+"k": 0,
+"png": "07f80137f62451a3.png"
+},
+"R": {
+"update": 50,
+"k": 3,
+"png": "4cecff7269cee55e.png"
+}
+},
+"q020": {
+"request": "dev-b6a63b2b",
+"ask": "Paint a giant standing in a snowy field, footprints in the snow behind him.",
+"L": {
+"update": 100,
+"k": 3,
+"png": "10820bc50f6254a1.png"
+},
+"R": {
+"update": 50,
+"k": 3,
+"png": "e5b2bbfdb413fd81.png"
+}
+},
+"q021": {
+"request": "dev-67768419",
+"ask": "Paint a brown anteater, whole, long snout, soft ink outlines, lots of white paper around it.",
+"L": {
+"update": 75,
+"k": 2,
+"png": "70dfdf58d80cbcc4.png"
+},
+"R": {
+"update": 100,
+"k": 0,
+"png": "0fe965215222b2e6.png"
+}
+},
+"q022": {
+"request": "dev-67768419",
+"ask": "Paint a brown anteater, whole, long snout, soft ink outlines, lots of white paper around it.",
+"L": {
+"update": 150,
+"k": 2,
+"png": "087dcb92b5808da6.png"
+},
+"R": {
+"update": 100,
+"k": 1,
+"png": "ac1b35ff9f5f19f5.png"
+}
+},
+"q023": {
+"request": "dev-fb86e3a7",
+"ask": "Paint a window with curtains and a small spider hanging on a thread in front of the glass.",
+"L": {
+"update": 100,
+"k": 1,
+"png": "e29d6289a92542cb.png"
+},
+"R": {
+"update": 75,
+"k": 0,
+"png": "5abcad34e9150527.png"
+}
+},
+"q024": {
+"request": "dev-e82c891f",
+"ask": "Paint a large basketball in the foreground and a small basketball in the distance.",
+"L": {
+"update": 75,
+"k": 0,
+"png": "2554b50e5f23b921.png"
+},
+"R": {
+"update": 150,
+"k": 2,
+"png": "1c9e0701ef71b241.png"
+}
+},
+"q025": {
+"request": "dev-b6a63b2b",
+"ask": "Paint a giant standing in a snowy field, footprints in the snow behind him.",
+"L": {
+"update": 75,
+"k": 3,
+"png": "5e3bb08f3993c0fb.png"
+},
+"R": {
+"update": 100,
+"k": 0,
+"png": "2ccfdc94eca113d7.png"
+}
+},
+"q026": {
+"request": "dev-18077e17",
+"ask": "Paint an avocado half with the pit still inside, resting on a wooden kitchen counter.",
+"L": {
+"update": 75,
+"k": 2,
+"png": "f4ee71fefa8e5788.png"
+},
+"R": {
+"update": 100,
+"k": 2,
+"png": "59b32295ebbdd4a4.png"
+}
+},
+"q027": {
+"request": "dev-66851c2e",
+"ask": "Paint a small spider resting on an envelope with a wax seal, in deep, saturated colour.",
+"L": {
+"update": 100,
+"k": 2,
+"png": "e082970475dc62ac.png"
+},
+"R": {
+"update": 150,
+"k": 0,
+"png": "a62e17f5c13eb3a1.png"
+}
+},
+"q028": {
+"request": "dev-593ce40e",
+"ask": "Paint a thermometer standing in a sunny courtyard, using pale, delicate washes to show soft sunlight and gentle shadows on the warm stone walls.",
+"L": {
+"update": 150,
+"k": 3,
+"png": "606fd2ed4ef57a09.png"
+},
+"R": {
+"update": 75,
+"k": 3,
+"png": "71ffd185f287c244.png"
+}
+},
+"q029": {
+"request": "dev-31c02b88",
+"ask": "Paint a weather vane alone on the paper, whole, with lots of white space around it. Make it dark grey iron, with a tall rooster silhouette on top and arrows beneath.",
+"L": {
+"update": 150,
+"k": 0,
+"png": "e06066b48204f4da.png"
+},
+"R": {
+"update": 100,
+"k": 3,
+"png": "d4ad8f842344769f.png"
+}
+},
+"q030": {
+"request": "dev-8274545d",
+"ask": "Paint a hummingbird hovering beside a pond, using only blue and green.",
+"L": {
+"update": 100,
+"k": 1,
+"png": "78f84b1459524698.png"
+},
+"R": {
+"update": 50,
+"k": 1,
+"png": "aec7a8f8f3e2115e.png"
+}
+},
+"q031": {
+"request": "dev-ee1a786a",
+"ask": "Paint a camera on top of a park bench in deep saturated colour.",
+"L": {
+"update": 50,
+"k": 3,
+"png": "63e881a6bfa643bb.png"
+},
+"R": {
+"update": 150,
+"k": 0,
+"png": "d9aac6b632babc53.png"
+}
+},
+"q032": {
+"request": "dev-5b67b62c",
+"ask": "Paint a wooden music box with an open lid and a small brass cylinder inside, standing on a table in fading dusk light coming through a window.",
+"L": {
+"update": 100,
+"k": 2,
+"png": "ec15994fa1c5adbc.png"
+},
+"R": {
+"update": 50,
+"k": 3,
+"png": "1d830f32f5e0abe4.png"
+}
+},
+"q033": {
+"request": "dev-fb86e3a7",
+"ask": "Paint a window with curtains and a small spider hanging on a thread in front of the glass.",
+"L": {
+"update": 50,
+"k": 2,
+"png": "6981f9a53e4d4a58.png"
+},
+"R": {
+"update": 100,
+"k": 3,
+"png": "e4a9c364d299748c.png"
+}
+},
+"q034": {
+"request": "dev-3cd8af2f",
+"ask": "Paint an ear of corn on the cob resting in autumn leaves, with crisp edges and warm colors.",
+"L": {
+"update": 50,
+"k": 3,
+"png": "00f4e71a53ae5e27.png"
+},
+"R": {
+"update": 75,
+"k": 3,
+"png": "ad4eb56426570f5a.png"
+}
+},
+"q035": {
+"request": "dev-bcef59c9",
+"ask": "Paint a kingfisher alone, whole, with lots of white paper around it, its turquoise-blue feathers and long sharp beak as the telling part, using a limited palette of blue and orange.",
+"L": {
+"update": 150,
+"k": 0,
+"png": "b8aae881cc4b95c0.png"
+},
+"R": {
+"update": 75,
+"k": 1,
+"png": "f55ae3faa611102f.png"
+}
+},
+"q036": {
+"request": "dev-eb25651f",
+"ask": "Paint a ballerina wearing a long red scarf, facing left.",
+"L": {
+"update": 100,
+"k": 3,
+"png": "6527914deb45da3d.png"
+},
+"R": {
+"update": 75,
+"k": 3,
+"png": "7b7b1267652c5829.png"
+}
+},
+"q037": {
+"request": "dev-66851c2e",
+"ask": "Paint a small spider resting on an envelope with a wax seal, in deep, saturated colour.",
+"L": {
+"update": 75,
+"k": 0,
+"png": "9fb595df926c25e2.png"
+},
+"R": {
+"update": 150,
+"k": 3,
+"png": "9c0d8d0cf81c6b72.png"
+}
+},
+"q038": {
+"request": "dev-b369fe4d",
+"ask": "Paint a tortoise walking slowly on bare ground under a dark stormy sky with heavy gray clouds.",
+"L": {
+"update": 50,
+"k": 1,
+"png": "e9ea296da7457016.png"
+},
+"R": {
+"update": 150,
+"k": 0,
+"png": "75101347a1ccef08.png"
+}
+},
+"q039": {
+"request": "dev-b369fe4d",
+"ask": "Paint a tortoise walking slowly on bare ground under a dark stormy sky with heavy gray clouds.",
+"L": {
+"update": 75,
+"k": 1,
+"png": "3d2308c2f28b55fe.png"
+},
+"R": {
+"update": 100,
+"k": 0,
+"png": "059a513eda10956b.png"
+}
+},
+"q040": {
+"request": "dev-18077e17",
+"ask": "Paint an avocado half with the pit still inside, resting on a wooden kitchen counter.",
+"L": {
+"update": 150,
+"k": 1,
+"png": "d86fa4ae3798505d.png"
+},
+"R": {
+"update": 50,
+"k": 3,
+"png": "075b1889c1dbafd4.png"
+}
+},
+"q041": {
+"request": "dev-a4807808",
+"ask": "Paint a sea turtle drifting alone under grey, rain-streaked water, its head bowed low.",
+"L": {
+"update": 50,
+"k": 2,
+"png": "244cb61905134718.png"
+},
+"R": {
+"update": 100,
+"k": 1,
+"png": "2a5e147adfb3a655.png"
+}
+},
+"q042": {
+"request": "dev-66851c2e",
+"ask": "Paint a small spider resting on an envelope with a wax seal, in deep, saturated colour.",
+"L": {
+"update": 75,
+"k": 1,
+"png": "95772c48a68e4172.png"
+},
+"R": {
+"update": 50,
+"k": 3,
+"png": "dc74496fa934f901.png"
+}
+},
+"q043": {
+"request": "dev-593ce40e",
+"ask": "Paint a thermometer standing in a sunny courtyard, using pale, delicate washes to show soft sunlight and gentle shadows on the warm stone walls.",
+"L": {
+"update": 150,
+"k": 1,
+"png": "7620216f2811fa87.png"
+},
+"R": {
+"update": 100,
+"k": 2,
+"png": "4e2c8c8f10b10d22.png"
+}
+},
+"q044": {
+"request": "dev-67768419",
+"ask": "Paint a brown anteater, whole, long snout, soft ink outlines, lots of white paper around it.",
+"L": {
+"update": 50,
+"k": 2,
+"png": "da591bf76a46f3f9.png"
+},
+"R": {
+"update": 150,
+"k": 1,
+"png": "7c0ad5dce16af2f2.png"
+}
+},
+"q045": {
+"request": "dev-645693b2",
+"ask": "Paint a caterpillar crawling on a leaf in bright midday light, using pale, delicate washes for its soft green body and the sunlit background.",
+"L": {
+"update": 100,
+"k": 2,
+"png": "ae4e21cf85ad2ddc.png"
+},
+"R": {
+"update": 75,
+"k": 3,
+"png": "6e9fbd858a36bd74.png"
+}
+},
+"q046": {
+"request": "dev-18077e17",
+"ask": "Paint an avocado half with the pit still inside, resting on a wooden kitchen counter.",
+"L": {
+"update": 50,
+"k": 2,
+"png": "76c9bcb6c08cde21.png"
+},
+"R": {
+"update": 75,
+"k": 0,
+"png": "ddafaf11877f4c6a.png"
+}
+},
+"q047": {
+"request": "dev-645693b2",
+"ask": "Paint a caterpillar crawling on a leaf in bright midday light, using pale, delicate washes for its soft green body and the sunlit background.",
+"L": {
+"update": 75,
+"k": 0,
+"png": "0dd55ce10e670926.png"
+},
+"R": {
+"update": 150,
+"k": 0,
+"png": "c916a50b11a5ae5f.png"
+}
+},
+"q048": {
+"request": "dev-67768419",
+"ask": "Paint a brown anteater, whole, long snout, soft ink outlines, lots of white paper around it.",
+"L": {
+"update": 50,
+"k": 3,
+"png": "fc60bba150337564.png"
+},
+"R": {
+"update": 100,
+"k": 3,
+"png": "90632698aaac4b81.png"
+}
+},
+"q049": {
+"request": "dev-31c02b88",
+"ask": "Paint a weather vane alone on the paper, whole, with lots of white space around it. Make it dark grey iron, with a tall rooster silhouette on top and arrows beneath.",
+"L": {
+"update": 50,
+"k": 2,
+"png": "93534a28a4c2c7e8.png"
+},
+"R": {
+"update": 150,
+"k": 1,
+"png": "a8a45dbce6207dc8.png"
+}
+},
+"q050": {
+"request": "dev-3cd8af2f",
+"ask": "Paint an ear of corn on the cob resting in autumn leaves, with crisp edges and warm colors.",
+"L": {
+"update": 100,
+"k": 3,
+"png": "70672cfa7e8322a3.png"
+},
+"R": {
+"update": 50,
+"k": 2,
+"png": "a60edffc79adcf65.png"
+}
+},
+"q051": {
+"request": "dev-b83af0c8",
+"ask": "Paint an olive branch off-centre on plain paper, its leaves a soft silvery green, with a few small green olives hanging from a thin, slightly curved stem.",
+"L": {
+"update": 150,
+"k": 0,
+"png": "f8759a6e459ef748.png"
+},
+"R": {
+"update": 100,
+"k": 0,
+"png": "84d160e1f02a4f26.png"
+}
+},
+"q052": {
+"request": "dev-66851c2e",
+"ask": "Paint a small spider resting on an envelope with a wax seal, in deep, saturated colour.",
+"L": {
+"update": 50,
+"k": 0,
+"png": "6999f9bb072601ca.png"
+},
+"R": {
+"update": 100,
+"k": 1,
+"png": "bb0b356c82f55e31.png"
+}
+},
+"q053": {
+"request": "dev-31c02b88",
+"ask": "Paint a weather vane alone on the paper, whole, with lots of white space around it. Make it dark grey iron, with a tall rooster silhouette on top and arrows beneath.",
+"L": {
+"update": 150,
+"k": 3,
+"png": "e782a533a6d24e7f.png"
+},
+"R": {
+"update": 75,
+"k": 3,
+"png": "4a24da04d6620f7b.png"
+}
+},
+"q054": {
+"request": "dev-d81f8101",
+"ask": "Paint a small koala leaning over the edge of a tide pool, its paw nearly touching the water, with the pool sitting among rocks below it.",
+"L": {
+"update": 50,
+"k": 0,
+"png": "718433dfd26b471d.png"
+},
+"R": {
+"update": 100,
+"k": 0,
+"png": "49b378bb0b53f3f4.png"
+}
+},
+"q055": {
+"request": "dev-9a90060c",
+"ask": "Paint a single green four-leaf clover seen from the front, with four heart-shaped leaflets on a thin stem.",
+"L": {
+"update": 150,
+"k": 0,
+"png": "de5c54be092a6847.png"
+},
+"R": {
+"update": 100,
+"k": 0,
+"png": "e677cf807a0f1db3.png"
+}
+},
+"q056": {
+"request": "dev-08d3d843",
+"ask": "Paint a large pink sundae filling most of the sheet, with a red cherry on top.",
+"L": {
+"update": 50,
+"k": 0,
+"png": "61286894d12bf5b7.png"
+},
+"R": {
+"update": 100,
+"k": 0,
+"png": "62a9dd6a8d6e001e.png"
+}
+},
+"q057": {
+"request": "dev-8274545d",
+"ask": "Paint a hummingbird hovering beside a pond, using only blue and green.",
+"L": {
+"update": 50,
+"k": 0,
+"png": "0cb1b56d2cfe6a8c.png"
+},
+"R": {
+"update": 150,
+"k": 1,
+"png": "f9ca910abc495568.png"
+}
+},
+"q058": {
+"request": "dev-86acb129",
+"ask": "Paint a hippopotamus standing in the lower corner of the picture, with a big sky filling the space above.",
+"L": {
+"update": 150,
+"k": 2,
+"png": "6aa91bb88f374dff.png"
+},
+"R": {
+"update": 75,
+"k": 3,
+"png": "87360ea33d8bf8d4.png"
+}
+},
+"q059": {
+"request": "dev-b917aaff",
+"ask": "Paint a park bench on a rocky shore.",
+"L": {
+"update": 100,
+"k": 0,
+"png": "7e152cc1ebd050e9.png"
+},
+"R": {
+"update": 150,
+"k": 3,
+"png": "6dfb1080073d1351.png"
+}
+},
+"q060": {
+"request": "dev-31c02b88",
+"ask": "Paint a weather vane alone on the paper, whole, with lots of white space around it. Make it dark grey iron, with a tall rooster silhouette on top and arrows beneath.",
+"L": {
+"update": 100,
+"k": 2,
+"png": "ba73793e03d27ecc.png"
+},
+"R": {
+"update": 75,
+"k": 0,
+"png": "226ecd62529bda72.png"
+}
+},
+"q061": {
+"request": "dev-8274545d",
+"ask": "Paint a hummingbird hovering beside a pond, using only blue and green.",
+"L": {
+"update": 75,
+"k": 3,
+"png": "cdc84b4b909a0d02.png"
+},
+"R": {
+"update": 100,
+"k": 2,
+"png": "143698ac74cac571.png"
+}
+},
+"q062": {
+"request": "dev-b83af0c8",
+"ask": "Paint an olive branch off-centre on plain paper, its leaves a soft silvery green, with a few small green olives hanging from a thin, slightly curved stem.",
+"L": {
+"update": 100,
+"k": 2,
+"png": "77774a824d4458af.png"
+},
+"R": {
+"update": 50,
+"k": 0,
+"png": "36d7732487ccd5c7.png"
+}
+},
+"q063": {
+"request": "dev-a4b007b4",
+"ask": "Paint an orange bird of paradise flower seen from slightly above, showing its pointed blue petals and green stem.",
+"L": {
+"update": 75,
+"k": 3,
+"png": "bd5c5fc958c696ed.png"
+},
+"R": {
+"update": 50,
+"k": 2,
+"png": "c979bb324bff9475.png"
+}
+},
+"q064": {
+"request": "dev-211ac9ca",
+"ask": "Paint a meerkat standing near a caterpillar on the sand, using pale, delicate washes.",
+"L": {
+"update": 100,
+"k": 2,
+"png": "ee11a8f010b57046.png"
+},
+"R": {
+"update": 75,
+"k": 3,
+"png": "b7904daf3c7df9b1.png"
+}
+},
+"q065": {
+"request": "dev-593ce40e",
+"ask": "Paint a thermometer standing in a sunny courtyard, using pale, delicate washes to show soft sunlight and gentle shadows on the warm stone walls.",
+"L": {
+"update": 50,
+"k": 0,
+"png": "65e2bbbdb4c4e474.png"
+},
+"R": {
+"update": 150,
+"k": 2,
+"png": "87f44398a66c0a94.png"
+}
+},
+"q066": {
+"request": "dev-211ac9ca",
+"ask": "Paint a meerkat standing near a caterpillar on the sand, using pale, delicate washes.",
+"L": {
+"update": 50,
+"k": 0,
+"png": "696343f8f48800d7.png"
+},
+"R": {
+"update": 100,
+"k": 3,
+"png": "98919a571bb70345.png"
+}
+},
+"q067": {
+"request": "dev-5b67b62c",
+"ask": "Paint a wooden music box with an open lid and a small brass cylinder inside, standing on a table in fading dusk light coming through a window.",
+"L": {
+"update": 50,
+"k": 2,
+"png": "bf02f3a06f8f73ba.png"
+},
+"R": {
+"update": 150,
+"k": 1,
+"png": "858479afadb1fe14.png"
+}
+},
+"q068": {
+"request": "dev-51972eff",
+"ask": "Paint a koala resting on a tree branch in a green meadow with tall grass.",
+"L": {
+"update": 150,
+"k": 0,
+"png": "91d0ce9c4b0a3a37.png"
+},
+"R": {
+"update": 75,
+"k": 0,
+"png": "cb7872cde8489342.png"
+}
+},
+"q069": {
+"request": "dev-08d3d843",
+"ask": "Paint a large pink sundae filling most of the sheet, with a red cherry on top.",
+"L": {
+"update": 150,
+"k": 0,
+"png": "ce650b5fee8a94ef.png"
+},
+"R": {
+"update": 50,
+"k": 1,
+"png": "69e7173e787acaac.png"
+}
+},
+"q070": {
+"request": "dev-67768419",
+"ask": "Paint a brown anteater, whole, long snout, soft ink outlines, lots of white paper around it.",
+"L": {
+"update": 75,
+"k": 3,
+"png": "beb22ff50818f84c.png"
+},
+"R": {
+"update": 150,
+"k": 3,
+"png": "a842cccf713ba708.png"
+}
+},
+"q071": {
+"request": "dev-b917aaff",
+"ask": "Paint a park bench on a rocky shore.",
+"L": {
+"update": 75,
+"k": 2,
+"png": "679a19a0d457d032.png"
+},
+"R": {
+"update": 50,
+"k": 0,
+"png": "d2350f66f6ed7111.png"
+}
+},
+"q072": {
+"request": "dev-b83af0c8",
+"ask": "Paint an olive branch off-centre on plain paper, its leaves a soft silvery green, with a few small green olives hanging from a thin, slightly curved stem.",
+"L": {
+"update": 50,
+"k": 1,
+"png": "e5b3a57268204785.png"
+},
+"R": {
+"update": 75,
+"k": 3,
+"png": "c4acbef534f6ac08.png"
+}
+},
+"q073": {
+"request": "dev-d81f8101",
+"ask": "Paint a small koala leaning over the edge of a tide pool, its paw nearly touching the water, with the pool sitting among rocks below it.",
+"L": {
+"update": 150,
+"k": 1,
+"png": "5cd6ba56ba9bf2ba.png"
+},
+"R": {
+"update": 75,
+"k": 1,
+"png": "24e7108d105daf8f.png"
+}
+},
+"q074": {
+"request": "dev-98d68bc1",
+"ask": "Paint a wombat in the lower corner under a big sky.",
+"L": {
+"update": 50,
+"k": 2,
+"png": "cf024feb5ae6f2a8.png"
+},
+"R": {
+"update": 75,
+"k": 3,
+"png": "8edcad809f26d747.png"
+}
+},
+"q075": {
+"request": "dev-bcef59c9",
+"ask": "Paint a kingfisher alone, whole, with lots of white paper around it, its turquoise-blue feathers and long sharp beak as the telling part, using a limited palette of blue and orange.",
+"L": {
+"update": 100,
+"k": 2,
+"png": "2abd0a348f4cbcbc.png"
+},
+"R": {
+"update": 150,
+"k": 1,
+"png": "1048f5f50a74fc07.png"
+}
+},
+"q076": {
+"request": "dev-c5d470fe",
+"ask": "Paint a starfish resting on wet sand, glowing softly in warm candlelight at night.",
+"L": {
+"update": 100,
+"k": 0,
+"png": "196006144a88aa49.png"
+},
+"R": {
+"update": 75,
+"k": 0,
+"png": "039fba4626187103.png"
+}
+},
+"q077": {
+"request": "dev-166e496f",
+"ask": "Paint a cheese wedge alone, filling most of the sheet, pale yellow with small round holes, its rind a darker edge. Use a limited palette of yellow and orange only.",
+"L": {
+"update": 50,
+"k": 2,
+"png": "b72feec0c6a73e45.png"
+},
+"R": {
+"update": 150,
+"k": 2,
+"png": "b80c380630c12407.png"
+}
+},
+"q078": {
+"request": "dev-93339ab6",
+"ask": "Paint an ice cream cone beside a ballerina.",
+"L": {
+"update": 75,
+"k": 3,
+"png": "d021b47af1154340.png"
+},
+"R": {
+"update": 50,
+"k": 3,
+"png": "f0e50fab4ccaee94.png"
+}
+},
+"q079": {
+"request": "dev-c5d470fe",
+"ask": "Paint a starfish resting on wet sand, glowing softly in warm candlelight at night.",
+"L": {
+"update": 150,
+"k": 1,
+"png": "3c212626aad6f2cf.png"
+},
+"R": {
+"update": 75,
+"k": 3,
+"png": "79d6d263da601dcc.png"
+}
+},
+"q080": {
+"request": "dev-08d3d843",
+"ask": "Paint a large pink sundae filling most of the sheet, with a red cherry on top.",
+"L": {
+"update": 50,
+"k": 2,
+"png": "bed2ab215fbeb186.png"
+},
+"R": {
+"update": 75,
+"k": 2,
+"png": "fe1809498c1431de.png"
+}
+},
+"q081": {
+"request": "dev-a4807808",
+"ask": "Paint a sea turtle drifting alone under grey, rain-streaked water, its head bowed low.",
+"L": {
+"update": 150,
+"k": 3,
+"png": "0ae8a007cbfa380c.png"
+},
+"R": {
+"update": 100,
+"k": 2,
+"png": "eb16384d5c5f6c96.png"
+}
+},
+"q082": {
+"request": "dev-166e496f",
+"ask": "Paint a cheese wedge alone, filling most of the sheet, pale yellow with small round holes, its rind a darker edge. Use a limited palette of yellow and orange only.",
+"L": {
+"update": 75,
+"k": 2,
+"png": "983b35fc31fe0f54.png"
+},
+"R": {
+"update": 100,
+"k": 3,
+"png": "1138582054c669b9.png"
+}
+},
+"q083": {
+"request": "dev-66851c2e",
+"ask": "Paint a small spider resting on an envelope with a wax seal, in deep, saturated colour.",
+"L": {
+"update": 100,
+"k": 0,
+"png": "7cf49a1e1ad86c84.png"
+},
+"R": {
+"update": 75,
+"k": 2,
+"png": "f9e8d660115d9c68.png"
+}
+},
+"q084": {
+"request": "dev-bcef59c9",
+"ask": "Paint a kingfisher alone, whole, with lots of white paper around it, its turquoise-blue feathers and long sharp beak as the telling part, using a limited palette of blue and orange.",
+"L": {
+"update": 100,
+"k": 0,
+"png": "74d32f65a6817cc5.png"
+},
+"R": {
+"update": 75,
+"k": 0,
+"png": "341c54c863411b25.png"
+}
+},
+"q085": {
+"request": "dev-8274545d",
+"ask": "Paint a hummingbird hovering beside a pond, using only blue and green.",
+"L": {
+"update": 50,
+"k": 2,
+"png": "6b609e7c31e5b3b6.png"
+},
+"R": {
+"update": 75,
+"k": 1,
+"png": "222ea2059e8a27b7.png"
+}
+},
+"q086": {
+"request": "dev-d416619e",
+"ask": "Paint a single ripe fig, cut open to show its pink seeds, resting on a dark stone ledge under pale moonlight.",
+"L": {
+"update": 150,
+"k": 3,
+"png": "60f742988752cb57.png"
+},
+"R": {
+"update": 50,
+"k": 1,
+"png": "e03ecf411e355646.png"
+}
+},
+"q087": {
+"request": "dev-dbaec37b",
+"ask": "Paint a round haystack in a field with a weather vane on a post standing near it. Keep the sunlight on the haystack as visible white paper.",
+"L": {
+"update": 75,
+"k": 2,
+"png": "454f05c43ec9a80c.png"
+},
+"R": {
+"update": 100,
+"k": 2,
+"png": "2b7290a0a46daa24.png"
+}
+},
+"q088": {
+"request": "dev-b369fe4d",
+"ask": "Paint a tortoise walking slowly on bare ground under a dark stormy sky with heavy gray clouds.",
+"L": {
+"update": 50,
+"k": 2,
+"png": "adfeb6f1e5b29490.png"
+},
+"R": {
+"update": 100,
+"k": 1,
+"png": "55b11b94d9143d1d.png"
+}
+},
+"q089": {
+"request": "dev-3cd8af2f",
+"ask": "Paint an ear of corn on the cob resting in autumn leaves, with crisp edges and warm colors.",
+"L": {
+"update": 150,
+"k": 3,
+"png": "f1e656665b2b4de4.png"
+},
+"R": {
+"update": 75,
+"k": 2,
+"png": "4dd082a46c68b88d.png"
+}
+},
+"q090": {
+"request": "dev-51972eff",
+"ask": "Paint a koala resting on a tree branch in a green meadow with tall grass.",
+"L": {
+"update": 50,
+"k": 0,
+"png": "8a944a1d0af66e72.png"
+},
+"R": {
+"update": 100,
+"k": 3,
+"png": "98d603ff9d954371.png"
+}
+},
+"q091": {
+"request": "dev-51972eff",
+"ask": "Paint a koala resting on a tree branch in a green meadow with tall grass.",
+"L": {
+"update": 100,
+"k": 1,
+"png": "0d77a4151b0acdc0.png"
+},
+"R": {
+"update": 150,
+"k": 3,
+"png": "5ce81b8dd815f4c9.png"
+}
+},
+"q092": {
+"request": "dev-a110c725",
+"ask": "Paint a kimono in warm red and soft pink, cosy winter mood.",
+"L": {
+"update": 150,
+"k": 2,
+"png": "777faadd99ba4476.png"
+},
+"R": {
+"update": 75,
+"k": 3,
+"png": "35787d818090897e.png"
+}
+},
+"q093": {
+"request": "dev-a110c725",
+"ask": "Paint a kimono in warm red and soft pink, cosy winter mood.",
+"L": {
+"update": 50,
+"k": 1,
+"png": "fc66dea255526615.png"
+},
+"R": {
+"update": 75,
+"k": 2,
+"png": "c7185d30b11c90f5.png"
+}
+},
+"q094": {
+"request": "dev-93339ab6",
+"ask": "Paint an ice cream cone beside a ballerina.",
+"L": {
+"update": 50,
+"k": 1,
+"png": "7e467fee9288e316.png"
+},
+"R": {
+"update": 100,
+"k": 2,
+"png": "86750da1f599721b.png"
+}
+},
+"q095": {
+"request": "dev-86acb129",
+"ask": "Paint a hippopotamus standing in the lower corner of the picture, with a big sky filling the space above.",
+"L": {
+"update": 100,
+"k": 0,
+"png": "85ac53eec03a3aef.png"
+},
+"R": {
+"update": 150,
+"k": 1,
+"png": "54768f04c9cc773a.png"
+}
+},
+"q096": {
+"request": "dev-9ec88cc8",
+"ask": "Paint a white kitchen sink, off-centre, with a slow drip of water hanging from the faucet.",
+"L": {
+"update": 150,
+"k": 2,
+"png": "2228233bc0963362.png"
+},
+"R": {
+"update": 100,
+"k": 2,
+"png": "30e91e9220fe144a.png"
+}
+},
+"q097": {
+"request": "dev-cea7d20f",
+"ask": "Paint a wooden bucket standing in a sunny courtyard, with warm light falling on its side and patches of visible white paper left for the bright highlights.",
+"L": {
+"update": 75,
+"k": 3,
+"png": "1d1c6b7b680ec894.png"
+},
+"R": {
+"update": 150,
+"k": 3,
+"png": "a2fc09bbdb92d051.png"
+}
+},
+"q098": {
+"request": "dev-bcef59c9",
+"ask": "Paint a kingfisher alone, whole, with lots of white paper around it, its turquoise-blue feathers and long sharp beak as the telling part, using a limited palette of blue and orange.",
+"L": {
+"update": 75,
+"k": 2,
+"png": "dfb199305d8b9978.png"
+},
+"R": {
+"update": 50,
+"k": 0,
+"png": "189dff42f03f0f64.png"
+}
+},
+"q099": {
+"request": "dev-645693b2",
+"ask": "Paint a caterpillar crawling on a leaf in bright midday light, using pale, delicate washes for its soft green body and the sunlit background.",
+"L": {
+"update": 50,
+"k": 0,
+"png": "c4938224520a238a.png"
+},
+"R": {
+"update": 150,
+"k": 3,
+"png": "cf977ff1048e3c30.png"
+}
+},
+"q100": {
+"request": "dev-211ac9ca",
+"ask": "Paint a meerkat standing near a caterpillar on the sand, using pale, delicate washes.",
+"L": {
+"update": 150,
+"k": 1,
+"png": "d47d33d7ccaeaa3d.png"
+},
+"R": {
+"update": 75,
+"k": 0,
+"png": "ba7774582c72bdaa.png"
+}
+},
+"q101": {
+"request": "dev-b369fe4d",
+"ask": "Paint a tortoise walking slowly on bare ground under a dark stormy sky with heavy gray clouds.",
+"L": {
+"update": 150,
+"k": 2,
+"png": "d31652644e7ea956.png"
+},
+"R": {
+"update": 75,
+"k": 0,
+"png": "a052c82f6db43e70.png"
+}
+},
+"q102": {
+"request": "dev-a4b007b4",
+"ask": "Paint an orange bird of paradise flower seen from slightly above, showing its pointed blue petals and green stem.",
+"L": {
+"update": 50,
+"k": 0,
+"png": "0e54a2fd35fafd0e.png"
+},
+"R": {
+"update": 150,
+"k": 0,
+"png": "ddd18a98f3cbd388.png"
+}
+},
+"q103": {
+"request": "dev-dbaec37b",
+"ask": "Paint a round haystack in a field with a weather vane on a post standing near it. Keep the sunlight on the haystack as visible white paper.",
+"L": {
+"update": 150,
+"k": 0,
+"png": "6b1a331d1c14f392.png"
+},
+"R": {
+"update": 100,
+"k": 0,
+"png": "f322ac653016979f.png"
+}
+},
+"q104": {
+"request": "dev-51972eff",
+"ask": "Paint a koala resting on a tree branch in a green meadow with tall grass.",
+"L": {
+"update": 150,
+"k": 1,
+"png": "22354b8d3c700645.png"
+},
+"R": {
+"update": 50,
+"k": 2,
+"png": "180701ab2a839e91.png"
+}
+},
+"q105": {
+"request": "dev-d416619e",
+"ask": "Paint a single ripe fig, cut open to show its pink seeds, resting on a dark stone ledge under pale moonlight.",
+"L": {
+"update": 50,
+"k": 3,
+"png": "afa16b21ce2d3bd1.png"
+},
+"R": {
+"update": 75,
+"k": 0,
+"png": "32b20df9850324a5.png"
+}
+},
+"q106": {
+"request": "dev-bfd948d9",
+"ask": "Paint a skateboard lying on the grass under a big tree, with sunlight coming through the leaves and shadows falling on the ground.",
+"L": {
+"update": 75,
+"k": 1,
+"png": "6241a148d663d57f.png"
+},
+"R": {
+"update": 150,
+"k": 3,
+"png": "d868baed6bcbeb58.png"
+}
+},
+"q107": {
+"request": "dev-645693b2",
+"ask": "Paint a caterpillar crawling on a leaf in bright midday light, using pale, delicate washes for its soft green body and the sunlit background.",
+"L": {
+"update": 100,
+"k": 3,
+"png": "e6c8e1337ca21a17.png"
+},
+"R": {
+"update": 150,
+"k": 2,
+"png": "e62d8a43d30cad3c.png"
+}
+},
+"q108": {
+"request": "dev-5b67b62c",
+"ask": "Paint a wooden music box with an open lid and a small brass cylinder inside, standing on a table in fading dusk light coming through a window.",
+"L": {
+"update": 100,
+"k": 3,
+"png": "9d5eca787f689679.png"
+},
+"R": {
+"update": 150,
+"k": 3,
+"png": "15f650119657605d.png"
+}
+},
+"q109": {
+"request": "dev-eb25651f",
+"ask": "Paint a ballerina wearing a long red scarf, facing left.",
+"L": {
+"update": 150,
+"k": 0,
+"png": "c0513fefed8c6b03.png"
+},
+"R": {
+"update": 50,
+"k": 3,
+"png": "19a460b9abb48c85.png"
+}
+},
+"q110": {
+"request": "dev-fb86e3a7",
+"ask": "Paint a window with curtains and a small spider hanging on a thread in front of the glass.",
+"L": {
+"update": 150,
+"k": 2,
+"png": "7d2d2c2b22ccbf3f.png"
+},
+"R": {
+"update": 50,
+"k": 3,
+"png": "55dc9f7b5f4cec50.png"
+}
+},
+"q111": {
+"request": "dev-c5d470fe",
+"ask": "Paint a starfish resting on wet sand, glowing softly in warm candlelight at night.",
+"L": {
+"update": 150,
+"k": 0,
+"png": "30de5a890eedc5f7.png"
+},
+"R": {
+"update": 50,
+"k": 3,
+"png": "c2d038dac9692753.png"
+}
+},
+"q112": {
+"request": "dev-e82c891f",
+"ask": "Paint a large basketball in the foreground and a small basketball in the distance.",
+"L": {
+"update": 100,
+"k": 0,
+"png": "667b5b005483e1b7.png"
+},
+"R": {
+"update": 75,
+"k": 1,
+"png": "13deb6c4b09132bd.png"
+}
+},
+"q113": {
+"request": "dev-a110c725",
+"ask": "Paint a kimono in warm red and soft pink, cosy winter mood.",
+"L": {
+"update": 100,
+"k": 1,
+"png": "57a68c2685fb803d.png"
+},
+"R": {
+"update": 150,
+"k": 0,
+"png": "b300a9d89929cfa8.png"
+}
+},
+"q114": {
+"request": "dev-9a90060c",
+"ask": "Paint a single green four-leaf clover seen from the front, with four heart-shaped leaflets on a thin stem.",
+"L": {
+"update": 50,
+"k": 2,
+"png": "ec3ee436fd69edea.png"
+},
+"R": {
+"update": 75,
+"k": 1,
+"png": "a38940924a0f3fc3.png"
+}
+},
+"q115": {
+"request": "dev-441b30fe",
+"ask": "Paint a ballerina with a pale scarf drifting around her, in delicate washes.",
+"L": {
+"update": 150,
+"k": 1,
+"png": "09bdc9fb0f29a646.png"
+},
+"R": {
+"update": 75,
+"k": 1,
+"png": "026d815e2226be40.png"
+}
+},
+"q116": {
+"request": "dev-bcef59c9",
+"ask": "Paint a kingfisher alone, whole, with lots of white paper around it, its turquoise-blue feathers and long sharp beak as the telling part, using a limited palette of blue and orange.",
+"L": {
+"update": 100,
+"k": 1,
+"png": "af4ebe7ac47ba075.png"
+},
+"R": {
+"update": 50,
+"k": 1,
+"png": "187d052c9d2be356.png"
+}
+},
+"q117": {
+"request": "dev-166e496f",
+"ask": "Paint a cheese wedge alone, filling most of the sheet, pale yellow with small round holes, its rind a darker edge. Use a limited palette of yellow and orange only.",
+"L": {
+"update": 100,
+"k": 0,
+"png": "028b4f5ce7a6aed6.png"
+},
+"R": {
+"update": 150,
+"k": 3,
+"png": "bd40f5302b7dd49a.png"
+}
+},
+"q118": {
+"request": "dev-b917aaff",
+"ask": "Paint a park bench on a rocky shore.",
+"L": {
+"update": 150,
+"k": 0,
+"png": "4cac2da7dcba5bb9.png"
+},
+"R": {
+"update": 50,
+"k": 1,
+"png": "dea1648149626f98.png"
+}
+},
+"q119": {
+"request": "dev-a4b007b4",
+"ask": "Paint an orange bird of paradise flower seen from slightly above, showing its pointed blue petals and green stem.",
+"L": {
+"update": 150,
+"k": 1,
+"png": "7e029013294d22b4.png"
+},
+"R": {
+"update": 100,
+"k": 0,
+"png": "31c952d2174f93f3.png"
+}
+},
+"q120": {
+"request": "dev-9a90060c",
+"ask": "Paint a single green four-leaf clover seen from the front, with four heart-shaped leaflets on a thin stem.",
+"L": {
+"update": 75,
+"k": 0,
+"png": "9e800f866ca901ec.png"
+},
+"R": {
+"update": 150,
+"k": 3,
+"png": "1cb11c6617e45a1f.png"
+}
+},
+"q121": {
+"request": "dev-eabd74fb",
+"ask": "Paint a pale blue hot spring seen from the front, with steam rising from its steaming rim.",
+"L": {
+"update": 150,
+"k": 0,
+"png": "042cf94380eb978d.png"
+},
+"R": {
+"update": 75,
+"k": 1,
+"png": "b87578a071cccc0b.png"
+}
+},
+"q122": {
+"request": "dev-93339ab6",
+"ask": "Paint an ice cream cone beside a ballerina.",
+"L": {
+"update": 150,
+"k": 3,
+"png": "0d5dc53261a91696.png"
+},
+"R": {
+"update": 50,
+"k": 0,
+"png": "654aed1560758d5d.png"
+}
+},
+"q123": {
+"request": "dev-fb86e3a7",
+"ask": "Paint a window with curtains and a small spider hanging on a thread in front of the glass.",
+"L": {
+"update": 150,
+"k": 0,
+"png": "1968602f7a639e55.png"
+},
+"R": {
+"update": 100,
+"k": 2,
+"png": "d5dad7694245e21d.png"
+}
+},
+"q124": {
+"request": "dev-441b30fe",
+"ask": "Paint a ballerina with a pale scarf drifting around her, in delicate washes.",
+"L": {
+"update": 75,
+"k": 0,
+"png": "df2c1b801fdee63c.png"
+},
+"R": {
+"update": 100,
+"k": 1,
+"png": "ca69602fb0d302e2.png"
+}
+},
+"q125": {
+"request": "dev-a4807808",
+"ask": "Paint a sea turtle drifting alone under grey, rain-streaked water, its head bowed low.",
+"L": {
+"update": 50,
+"k": 1,
+"png": "436c259707024f46.png"
+},
+"R": {
+"update": 150,
+"k": 2,
+"png": "2ef63a204e4a2524.png"
+}
+},
+"q126": {
+"request": "dev-d81f8101",
+"ask": "Paint a small koala leaning over the edge of a tide pool, its paw nearly touching the water, with the pool sitting among rocks below it.",
+"L": {
+"update": 50,
+"k": 1,
+"png": "e55ed305834cc1b1.png"
+},
+"R": {
+"update": 75,
+"k": 3,
+"png": "7e3545aa55e85529.png"
+}
+},
+"q127": {
+"request": "dev-18077e17",
+"ask": "Paint an avocado half with the pit still inside, resting on a wooden kitchen counter.",
+"L": {
+"update": 150,
+"k": 3,
+"png": "2c650c1d134253eb.png"
+},
+"R": {
+"update": 75,
+"k": 3,
+"png": "127b0d9dd23185c9.png"
+}
+},
+"q128": {
+"request": "dev-593ce40e",
+"ask": "Paint a thermometer standing in a sunny courtyard, using pale, delicate washes to show soft sunlight and gentle shadows on the warm stone walls.",
+"L": {
+"update": 50,
+"k": 2,
+"png": "696ca4f5ab33cef8.png"
+},
+"R": {
+"update": 75,
+"k": 0,
+"png": "65fa626ece6e0cb9.png"
+}
+},
+"q129": {
+"request": "dev-cea7d20f",
+"ask": "Paint a wooden bucket standing in a sunny courtyard, with warm light falling on its side and patches of visible white paper left for the bright highlights.",
+"L": {
+"update": 75,
+"k": 0,
+"png": "2df1a662c17b810b.png"
+},
+"R": {
+"update": 50,
+"k": 0,
+"png": "aa31d5b28bac8ade.png"
+}
+},
+"q130": {
+"request": "dev-75fedd6d",
+"ask": "Paint an envelope with a wax seal next to a ballerina, with dry-brush texture in the background.",
+"L": {
+"update": 50,
+"k": 0,
+"png": "16e48578b9786936.png"
+},
+"R": {
+"update": 75,
+"k": 2,
+"png": "6f087522d19133e5.png"
+}
+},
+"q131": {
+"request": "dev-75fedd6d",
+"ask": "Paint an envelope with a wax seal next to a ballerina, with dry-brush texture in the background.",
+"L": {
+"update": 150,
+"k": 1,
+"png": "e9cf88de482ce455.png"
+},
+"R": {
+"update": 100,
+"k": 3,
+"png": "9ab87bc0d0066a17.png"
+}
+},
+"q132": {
+"request": "dev-ee1a786a",
+"ask": "Paint a camera on top of a park bench in deep saturated colour.",
+"L": {
+"update": 50,
+"k": 1,
+"png": "340320298228e0ff.png"
+},
+"R": {
+"update": 75,
+"k": 2,
+"png": "5815202647ef18f1.png"
+}
+},
+"q133": {
+"request": "dev-a110c725",
+"ask": "Paint a kimono in warm red and soft pink, cosy winter mood.",
+"L": {
+"update": 50,
+"k": 0,
+"png": "ccbebf5f9abd0a0e.png"
+},
+"R": {
+"update": 150,
+"k": 3,
+"png": "9db36439970320a3.png"
+}
+},
+"q134": {
+"request": "dev-cea7d20f",
+"ask": "Paint a wooden bucket standing in a sunny courtyard, with warm light falling on its side and patches of visible white paper left for the bright highlights.",
+"L": {
+"update": 75,
+"k": 1,
+"png": "85be32c6e1813ace.png"
+},
+"R": {
+"update": 100,
+"k": 1,
+"png": "1fe9a230d4cc2d42.png"
+}
+},
+"q135": {
+"request": "dev-98d68bc1",
+"ask": "Paint a wombat in the lower corner under a big sky.",
+"L": {
+"update": 75,
+"k": 1,
+"png": "3e145598b3344327.png"
+},
+"R": {
+"update": 150,
+"k": 2,
+"png": "f469a75480574e23.png"
+}
+},
+"q136": {
+"request": "dev-dbaec37b",
+"ask": "Paint a round haystack in a field with a weather vane on a post standing near it. Keep the sunlight on the haystack as visible white paper.",
+"L": {
+"update": 150,
+"k": 1,
+"png": "dbfa863c55451e84.png"
+},
+"R": {
+"update": 75,
+"k": 3,
+"png": "f0e076bad0140e9a.png"
+}
+},
+"q137": {
+"request": "dev-bfd948d9",
+"ask": "Paint a skateboard lying on the grass under a big tree, with sunlight coming through the leaves and shadows falling on the ground.",
+"L": {
+"update": 75,
+"k": 2,
+"png": "695b4d27bbe1cd55.png"
+},
+"R": {
+"update": 100,
+"k": 1,
+"png": "4204ce14a8c77bc5.png"
+}
+},
+"q138": {
+"request": "dev-8274545d",
+"ask": "Paint a hummingbird hovering beside a pond, using only blue and green.",
+"L": {
+"update": 150,
+"k": 0,
+"png": "f7af7f3e56ed2c8a.png"
+},
+"R": {
+"update": 100,
+"k": 0,
+"png": "81cd8bdf160ffcf0.png"
+}
+},
+"q139": {
+"request": "dev-a110c725",
+"ask": "Paint a kimono in warm red and soft pink, cosy winter mood.",
+"L": {
+"update": 100,
+"k": 3,
+"png": "97ae2b04b65674aa.png"
+},
+"R": {
+"update": 50,
+"k": 3,
+"png": "32c7309217a3835a.png"
+}
+},
+"q140": {
+"request": "dev-86acb129",
+"ask": "Paint a hippopotamus standing in the lower corner of the picture, with a big sky filling the space above.",
+"L": {
+"update": 150,
+"k": 3,
+"png": "585e14955ce4875b.png"
+},
+"R": {
+"update": 50,
+"k": 2,
+"png": "e96eff3283531cb4.png"
+}
+},
+"q141": {
+"request": "dev-9ec88cc8",
+"ask": "Paint a white kitchen sink, off-centre, with a slow drip of water hanging from the faucet.",
+"L": {
+"update": 75,
+"k": 3,
+"png": "9b6a95095d1eadd3.png"
+},
+"R": {
+"update": 100,
+"k": 3,
+"png": "27183319890f13c0.png"
+}
+},
+"q142": {
+"request": "dev-51972eff",
+"ask": "Paint a koala resting on a tree branch in a green meadow with tall grass.",
+"L": {
+"update": 75,
+"k": 2,
+"png": "5bef63dc8c5273ee.png"
+},
+"R": {
+"update": 100,
+"k": 2,
+"png": "b1588516ea6c6e0f.png"
+}
+},
+"q143": {
+"request": "dev-3cd8af2f",
+"ask": "Paint an ear of corn on the cob resting in autumn leaves, with crisp edges and warm colors.",
+"L": {
+"update": 100,
+"k": 0,
+"png": "0067791c28086782.png"
+},
+"R": {
+"update": 75,
+"k": 1,
+"png": "0671b88c78182e4f.png"
+}
+},
+"q144": {
+"request": "dev-93339ab6",
+"ask": "Paint an ice cream cone beside a ballerina.",
+"L": {
+"update": 100,
+"k": 3,
+"png": "76618af2acb529ff.png"
+},
+"R": {
+"update": 150,
+"k": 2,
+"png": "d9329580423889aa.png"
+}
+},
+"q145": {
+"request": "dev-ee1a786a",
+"ask": "Paint a camera on top of a park bench in deep saturated colour.",
+"L": {
+"update": 100,
+"k": 3,
+"png": "367a1d101f3e9258.png"
+},
+"R": {
+"update": 50,
+"k": 2,
+"png": "eb1f37d70a3c3e3f.png"
+}
+},
+"q146": {
+"request": "dev-e82c891f",
+"ask": "Paint a large basketball in the foreground and a small basketball in the distance.",
+"L": {
+"update": 150,
+"k": 1,
+"png": "75c4fafc621fc430.png"
+},
+"R": {
+"update": 100,
+"k": 3,
+"png": "f412b0447b8bf8c4.png"
+}
+},
+"q147": {
+"request": "dev-ee1a786a",
+"ask": "Paint a camera on top of a park bench in deep saturated colour.",
+"L": {
+"update": 75,
+"k": 0,
+"png": "e2295a2f3c5d51c4.png"
+},
+"R": {
+"update": 100,
+"k": 0,
+"png": "1946db8fa4eb94dc.png"
+}
+},
+"q148": {
+"request": "dev-86acb129",
+"ask": "Paint a hippopotamus standing in the lower corner of the picture, with a big sky filling the space above.",
+"L": {
+"update": 100,
+"k": 1,
+"png": "cc8daf00322f7391.png"
+},
+"R": {
+"update": 50,
+"k": 3,
+"png": "7abc62f5248aecaf.png"
+}
+},
+"q149": {
+"request": "dev-b917aaff",
+"ask": "Paint a park bench on a rocky shore.",
+"L": {
+"update": 100,
+"k": 3,
+"png": "5e28e8f8878d383b.png"
+},
+"R": {
+"update": 75,
+"k": 1,
+"png": "8ecab68e74777b43.png"
+}
+},
+"q150": {
+"request": "dev-44b1a80b",
+"ask": "Paint a wheat stalk standing in a sunny courtyard, its golden head leaning gently toward the warm light.",
+"L": {
+"update": 75,
+"k": 0,
+"png": "4c43786994c4fefb.png"
+},
+"R": {
+"update": 50,
+"k": 2,
+"png": "ddf69bb9f6900459.png"
+}
+},
+"q151": {
+"request": "dev-a4b007b4",
+"ask": "Paint an orange bird of paradise flower seen from slightly above, showing its pointed blue petals and green stem.",
+"L": {
+"update": 150,
+"k": 2,
+"png": "7220aacc7aae094b.png"
+},
+"R": {
+"update": 75,
+"k": 0,
+"png": "88616168060007de.png"
+}
+},
+"q152": {
+"request": "dev-dbaec37b",
+"ask": "Paint a round haystack in a field with a weather vane on a post standing near it. Keep the sunlight on the haystack as visible white paper.",
+"L": {
+"update": 50,
+"k": 1,
+"png": "74518c4ce339d555.png"
+},
+"R": {
+"update": 75,
+"k": 0,
+"png": "f66d19805edfe571.png"
+}
+},
+"q153": {
+"request": "dev-31c02b88",
+"ask": "Paint a weather vane alone on the paper, whole, with lots of white space around it. Make it dark grey iron, with a tall rooster silhouette on top and arrows beneath.",
+"L": {
+"update": 50,
+"k": 3,
+"png": "b26740b3b1e1bd38.png"
+},
+"R": {
+"update": 75,
+"k": 1,
+"png": "ff4752d8a95cdb80.png"
+}
+},
+"q154": {
+"request": "dev-ee1a786a",
+"ask": "Paint a camera on top of a park bench in deep saturated colour.",
+"L": {
+"update": 100,
+"k": 2,
+"png": "73700090919f8af0.png"
+},
+"R": {
+"update": 150,
+"k": 3,
+"png": "286c6d701db83745.png"
+}
+},
+"q155": {
+"request": "dev-9ec88cc8",
+"ask": "Paint a white kitchen sink, off-centre, with a slow drip of water hanging from the faucet.",
+"L": {
+"update": 100,
+"k": 0,
+"png": "60bd972b915fc0df.png"
+},
+"R": {
+"update": 50,
+"k": 3,
+"png": "b3a64273ae4ec0fa.png"
+}
+},
+"q156": {
+"request": "dev-b6a63b2b",
+"ask": "Paint a giant standing in a snowy field, footprints in the snow behind him.",
+"L": {
+"update": 50,
+"k": 1,
+"png": "8f52658d67111a33.png"
+},
+"R": {
+"update": 75,
+"k": 1,
+"png": "97698e43e4f5451f.png"
+}
+},
+"q157": {
+"request": "dev-b917aaff",
+"ask": "Paint a park bench on a rocky shore.",
+"L": {
+"update": 75,
+"k": 3,
+"png": "0b0957f3b1fc1a79.png"
+},
+"R": {
+"update": 150,
+"k": 1,
+"png": "9bc471cebff6c359.png"
+}
+},
+"q158": {
+"request": "dev-b6a63b2b",
+"ask": "Paint a giant standing in a snowy field, footprints in the snow behind him.",
+"L": {
+"update": 100,
+"k": 2,
+"png": "8ce32bebca6661b5.png"
+},
+"R": {
+"update": 150,
+"k": 0,
+"png": "e6b717efe3ba5c20.png"
+}
+},
+"q159": {
+"request": "dev-44b1a80b",
+"ask": "Paint a wheat stalk standing in a sunny courtyard, its golden head leaning gently toward the warm light.",
+"L": {
+"update": 150,
+"k": 0,
+"png": "7fcd22db2bcd75c3.png"
+},
+"R": {
+"update": 50,
+"k": 3,
+"png": "13abadbd22b7080d.png"
+}
+},
+"q160": {
+"request": "dev-c5d470fe",
+"ask": "Paint a starfish resting on wet sand, glowing softly in warm candlelight at night.",
+"L": {
+"update": 75,
+"k": 1,
+"png": "584bb65d3faf671a.png"
+},
+"R": {
+"update": 50,
+"k": 0,
+"png": "5f49b03a8ad0cee7.png"
+}
+},
+"q161": {
+"request": "dev-e82c891f",
+"ask": "Paint a large basketball in the foreground and a small basketball in the distance.",
+"L": {
+"update": 75,
+"k": 2,
+"png": "d6ed2a3946729767.png"
+},
+"R": {
+"update": 50,
+"k": 0,
+"png": "ef65d1b22f8a1ad2.png"
+}
+},
+"q162": {
+"request": "dev-eabd74fb",
+"ask": "Paint a pale blue hot spring seen from the front, with steam rising from its steaming rim.",
+"L": {
+"update": 150,
+"k": 1,
+"png": "1d42d90148c7fe1c.png"
+},
+"R": {
+"update": 50,
+"k": 0,
+"png": "ed7f87a2a6b2d4a7.png"
+}
+},
+"q163": {
+"request": "dev-211ac9ca",
+"ask": "Paint a meerkat standing near a caterpillar on the sand, using pale, delicate washes.",
+"L": {
+"update": 150,
+"k": 3,
+"png": "ed7f89ee0fd6a9b4.png"
+},
+"R": {
+"update": 50,
+"k": 2,
+"png": "18597f87d3fa0492.png"
+}
+},
+"q164": {
+"request": "dev-b83af0c8",
+"ask": "Paint an olive branch off-centre on plain paper, its leaves a soft silvery green, with a few small green olives hanging from a thin, slightly curved stem.",
+"L": {
+"update": 150,
+"k": 2,
+"png": "02403eded2c00c86.png"
+},
+"R": {
+"update": 75,
+"k": 2,
+"png": "7d10f0353f6dd74b.png"
+}
+},
+"q165": {
+"request": "dev-441b30fe",
+"ask": "Paint a ballerina with a pale scarf drifting around her, in delicate washes.",
+"L": {
+"update": 50,
+"k": 1,
+"png": "96b92ca39248f148.png"
+},
+"R": {
+"update": 150,
+"k": 2,
+"png": "ee615b9e27866d1c.png"
+}
+},
+"q166": {
+"request": "dev-08d3d843",
+"ask": "Paint a large pink sundae filling most of the sheet, with a red cherry on top.",
+"L": {
+"update": 150,
+"k": 3,
+"png": "b07ca1ec4156f1ab.png"
+},
+"R": {
+"update": 75,
+"k": 3,
+"png": "c762ca755da0de70.png"
+}
+},
+"q167": {
+"request": "dev-e82c891f",
+"ask": "Paint a large basketball in the foreground and a small basketball in the distance.",
+"L": {
+"update": 50,
+"k": 2,
+"png": "7ffd6f4f63b39b5b.png"
+},
+"R": {
+"update": 100,
+"k": 1,
+"png": "72ff462e7b012f40.png"
+}
+},
+"q168": {
+"request": "dev-5b67b62c",
+"ask": "Paint a wooden music box with an open lid and a small brass cylinder inside, standing on a table in fading dusk light coming through a window.",
+"L": {
+"update": 75,
+"k": 0,
+"png": "d63daa71248be189.png"
+},
+"R": {
+"update": 150,
+"k": 2,
+"png": "9aa1ae38edca0c82.png"
+}
+},
+"q169": {
+"request": "dev-8274545d",
+"ask": "Paint a hummingbird hovering beside a pond, using only blue and green.",
+"L": {
+"update": 75,
+"k": 2,
+"png": "3469212820007ab9.png"
+},
+"R": {
+"update": 150,
+"k": 2,
+"png": "3446ec9e479d5d90.png"
+}
+},
+"q170": {
+"request": "dev-166e496f",
+"ask": "Paint a cheese wedge alone, filling most of the sheet, pale yellow with small round holes, its rind a darker edge. Use a limited palette of yellow and orange only.",
+"L": {
+"update": 50,
+"k": 1,
+"png": "2b5e1b975c879289.png"
+},
+"R": {
+"update": 100,
+"k": 1,
+"png": "3e9962d9f0599dd9.png"
+}
+},
+"q171": {
+"request": "dev-3cd8af2f",
+"ask": "Paint an ear of corn on the cob resting in autumn leaves, with crisp edges and warm colors.",
+"L": {
+"update": 150,
+"k": 2,
+"png": "6951a28d043bfd89.png"
+},
+"R": {
+"update": 50,
+"k": 1,
+"png": "a712eee9f7c74dd0.png"
+}
+},
+"q172": {
+"request": "dev-3cd8af2f",
+"ask": "Paint an ear of corn on the cob resting in autumn leaves, with crisp edges and warm colors.",
+"L": {
+"update": 150,
+"k": 0,
+"png": "1d65ea4229bbffdc.png"
+},
+"R": {
+"update": 100,
+"k": 1,
+"png": "72133a0b090bf141.png"
+}
+},
+"q173": {
+"request": "dev-441b30fe",
+"ask": "Paint a ballerina with a pale scarf drifting around her, in delicate washes.",
+"L": {
+"update": 100,
+"k": 2,
+"png": "21ca6a272b21c43c.png"
+},
+"R": {
+"update": 50,
+"k": 3,
+"png": "54dbe3c47aa1f6fc.png"
+}
+},
+"q174": {
+"request": "dev-a4b007b4",
+"ask": "Paint an orange bird of paradise flower seen from slightly above, showing its pointed blue petals and green stem.",
+"L": {
+"update": 100,
+"k": 2,
+"png": "20d5e4aa809e86d4.png"
+},
+"R": {
+"update": 50,
+"k": 1,
+"png": "29912741dc7b5693.png"
+}
+},
+"q175": {
+"request": "dev-645693b2",
+"ask": "Paint a caterpillar crawling on a leaf in bright midday light, using pale, delicate washes for its soft green body and the sunlit background.",
+"L": {
+"update": 75,
+"k": 2,
+"png": "2950f1ed0dd56fc0.png"
+},
+"R": {
+"update": 50,
+"k": 1,
+"png": "f92fa01c4e762484.png"
+}
+},
+"q176": {
+"request": "dev-d416619e",
+"ask": "Paint a single ripe fig, cut open to show its pink seeds, resting on a dark stone ledge under pale moonlight.",
+"L": {
+"update": 100,
+"k": 3,
+"png": "5d6a397c781246a7.png"
+},
+"R": {
+"update": 75,
+"k": 2,
+"png": "7481301acd7fab5e.png"
+}
+},
+"q177": {
+"request": "dev-9a90060c",
+"ask": "Paint a single green four-leaf clover seen from the front, with four heart-shaped leaflets on a thin stem.",
+"L": {
+"update": 50,
+"k": 1,
+"png": "aff2002fb106fe81.png"
+},
+"R": {
+"update": 150,
+"k": 1,
+"png": "fe98017f4ff97e4e.png"
+}
+},
+"q178": {
+"request": "dev-5b67b62c",
+"ask": "Paint a wooden music box with an open lid and a small brass cylinder inside, standing on a table in fading dusk light coming through a window.",
+"L": {
+"update": 50,
+"k": 0,
+"png": "aed7f6edb799774b.png"
+},
+"R": {
+"update": 75,
+"k": 3,
+"png": "e80b818ca1f1a9c6.png"
+}
+},
+"q179": {
+"request": "dev-98d68bc1",
+"ask": "Paint a wombat in the lower corner under a big sky.",
+"L": {
+"update": 150,
+"k": 1,
+"png": "b3a9306bf48f743e.png"
+},
+"R": {
+"update": 50,
+"k": 1,
+"png": "f01081f59a9c9fd4.png"
+}
+},
+"q180": {
+"request": "dev-d81f8101",
+"ask": "Paint a small koala leaning over the edge of a tide pool, its paw nearly touching the water, with the pool sitting among rocks below it.",
+"L": {
+"update": 100,
+"k": 3,
+"png": "cd8d47a8a48cf916.png"
+},
+"R": {
+"update": 150,
+"k": 0,
+"png": "bacfdeee88a55aae.png"
+}
+},
+"q181": {
+"request": "dev-86acb129",
+"ask": "Paint a hippopotamus standing in the lower corner of the picture, with a big sky filling the space above.",
+"L": {
+"update": 75,
+"k": 0,
+"png": "f80e4ae76a560ea3.png"
+},
+"R": {
+"update": 100,
+"k": 3,
+"png": "6683a73eae6134d8.png"
+}
+},
+"q182": {
+"request": "dev-98d68bc1",
+"ask": "Paint a wombat in the lower corner under a big sky.",
+"L": {
+"update": 100,
+"k": 2,
+"png": "e92b64e1a0025cbf.png"
+},
+"R": {
+"update": 150,
+"k": 3,
+"png": "da5d1d8474e1f084.png"
+}
+},
+"q183": {
+"request": "dev-c5d470fe",
+"ask": "Paint a starfish resting on wet sand, glowing softly in warm candlelight at night.",
+"L": {
+"update": 100,
+"k": 3,
+"png": "b8c15c21530569e2.png"
+},
+"R": {
+"update": 50,
+"k": 2,
+"png": "661b8ecea5651314.png"
+}
+},
+"q184": {
+"request": "dev-9a90060c",
+"ask": "Paint a single green four-leaf clover seen from the front, with four heart-shaped leaflets on a thin stem.",
+"L": {
+"update": 100,
+"k": 2,
+"png": "51ef29be8ea59164.png"
+},
+"R": {
+"update": 50,
+"k": 0,
+"png": "ab6c5cd7e53fef92.png"
+}
+},
+"q185": {
+"request": "dev-eabd74fb",
+"ask": "Paint a pale blue hot spring seen from the front, with steam rising from its steaming rim.",
+"L": {
+"update": 75,
+"k": 3,
+"png": "2e1e45e1f858025b.png"
+},
+"R": {
+"update": 50,
+"k": 1,
+"png": "66ed0ad88993a944.png"
+}
+},
+"q186": {
+"request": "dev-9ec88cc8",
+"ask": "Paint a white kitchen sink, off-centre, with a slow drip of water hanging from the faucet.",
+"L": {
+"update": 150,
+"k": 3,
+"png": "e444a876b548a749.png"
+},
+"R": {
+"update": 50,
+"k": 0,
+"png": "2047ee045e625780.png"
+}
+},
+"q187": {
+"request": "dev-d81f8101",
+"ask": "Paint a small koala leaning over the edge of a tide pool, its paw nearly touching the water, with the pool sitting among rocks below it.",
+"L": {
+"update": 100,
+"k": 1,
+"png": "4a7cc72d4fc8cc2a.png"
+},
+"R": {
+"update": 75,
+"k": 0,
+"png": "12dcc45fff7f8e53.png"
+}
+},
+"q188": {
+"request": "dev-44b1a80b",
+"ask": "Paint a wheat stalk standing in a sunny courtyard, its golden head leaning gently toward the warm light.",
+"L": {
+"update": 75,
+"k": 2,
+"png": "8e5f35d01472fb76.png"
+},
+"R": {
+"update": 150,
+"k": 1,
+"png": "45464ab01406e1f9.png"
+}
+},
+"q189": {
+"request": "dev-a4807808",
+"ask": "Paint a sea turtle drifting alone under grey, rain-streaked water, its head bowed low.",
+"L": {
+"update": 150,
+"k": 0,
+"png": "916c3708325bedc2.png"
+},
+"R": {
+"update": 75,
+"k": 2,
+"png": "c60bae00f6f31ee1.png"
+}
+},
+"q190": {
+"request": "dev-18077e17",
+"ask": "Paint an avocado half with the pit still inside, resting on a wooden kitchen counter.",
+"L": {
+"update": 150,
+"k": 0,
+"png": "a1a0176f0a305c23.png"
+},
+"R": {
+"update": 100,
+"k": 3,
+"png": "edb6b321ab7e0088.png"
+}
+},
+"q191": {
+"request": "dev-eb25651f",
+"ask": "Paint a ballerina wearing a long red scarf, facing left.",
+"L": {
+"update": 50,
+"k": 2,
+"png": "6aa66a99b7085109.png"
+},
+"R": {
+"update": 100,
+"k": 1,
+"png": "770b05b119c55408.png"
+}
+},
+"q192": {
+"request": "dev-75fedd6d",
+"ask": "Paint an envelope with a wax seal next to a ballerina, with dry-brush texture in the background.",
+"L": {
+"update": 50,
+"k": 3,
+"png": "e09b3bdbf1c79d61.png"
+},
+"R": {
+"update": 100,
+"k": 0,
+"png": "233813ed8974c14d.png"
+}
+},
+"q193": {
+"request": "dev-eb25651f",
+"ask": "Paint a ballerina wearing a long red scarf, facing left.",
+"L": {
+"update": 100,
+"k": 2,
+"png": "b2e82de34b160ee2.png"
+},
+"R": {
+"update": 150,
+"k": 1,
+"png": "359c0b579709fe30.png"
+}
+},
+"q194": {
+"request": "dev-bcef59c9",
+"ask": "Paint a kingfisher alone, whole, with lots of white paper around it, its turquoise-blue feathers and long sharp beak as the telling part, using a limited palette of blue and orange.",
+"L": {
+"update": 150,
+"k": 3,
+"png": "a27f3008a971af40.png"
+},
+"R": {
+"update": 50,
+"k": 3,
+"png": "460961a76c3bc9cd.png"
+}
+},
+"q195": {
+"request": "dev-b83af0c8",
+"ask": "Paint an olive branch off-centre on plain paper, its leaves a soft silvery green, with a few small green olives hanging from a thin, slightly curved stem.",
+"L": {
+"update": 150,
+"k": 1,
+"png": "783f36c24bcdba8a.png"
+},
+"R": {
+"update": 50,
+"k": 2,
+"png": "6ea352e18760e0e3.png"
+}
+},
+"q196": {
+"request": "dev-9a90060c",
+"ask": "Paint a single green four-leaf clover seen from the front, with four heart-shaped leaflets on a thin stem.",
+"L": {
+"update": 100,
+"k": 1,
+"png": "4b67115edc250682.png"
+},
+"R": {
+"update": 75,
+"k": 2,
+"png": "41ded7d8e246ae8f.png"
+}
+},
+"q197": {
+"request": "dev-bfd948d9",
+"ask": "Paint a skateboard lying on the grass under a big tree, with sunlight coming through the leaves and shadows falling on the ground.",
+"L": {
+"update": 100,
+"k": 3,
+"png": "82a192560669a0a9.png"
+},
+"R": {
+"update": 150,
+"k": 1,
+"png": "86ab0a96178637cc.png"
+}
+},
+"q198": {
+"request": "dev-bfd948d9",
+"ask": "Paint a skateboard lying on the grass under a big tree, with sunlight coming through the leaves and shadows falling on the ground.",
+"L": {
+"update": 100,
+"k": 0,
+"png": "b2cdc79ea7f41ea3.png"
+},
+"R": {
+"update": 50,
+"k": 1,
+"png": "61e79b4eda4197f0.png"
+}
+},
+"q199": {
+"request": "dev-645693b2",
+"ask": "Paint a caterpillar crawling on a leaf in bright midday light, using pale, delicate washes for its soft green body and the sunlit background.",
+"L": {
+"update": 100,
+"k": 1,
+"png": "7945040821fea750.png"
+},
+"R": {
+"update": 50,
+"k": 3,
+"png": "35cd7d347db7465e.png"
+}
+},
+"q200": {
+"request": "dev-cea7d20f",
+"ask": "Paint a wooden bucket standing in a sunny courtyard, with warm light falling on its side and patches of visible white paper left for the bright highlights.",
+"L": {
+"update": 100,
+"k": 0,
+"png": "a51d4077586f8278.png"
+},
+"R": {
+"update": 50,
+"k": 1,
+"png": "7738967a617b741f.png"
+}
+},
+"q201": {
+"request": "dev-b369fe4d",
+"ask": "Paint a tortoise walking slowly on bare ground under a dark stormy sky with heavy gray clouds.",
+"L": {
+"update": 50,
+"k": 0,
+"png": "f715ca8299825890.png"
+},
+"R": {
+"update": 75,
+"k": 3,
+"png": "31c2006ff19d9698.png"
+}
+},
+"q202": {
+"request": "dev-67768419",
+"ask": "Paint a brown anteater, whole, long snout, soft ink outlines, lots of white paper around it.",
+"L": {
+"update": 50,
+"k": 0,
+"png": "15730f5714766710.png"
+},
+"R": {
+"update": 75,
+"k": 0,
+"png": "b438481ce8bca345.png"
+}
+},
+"q203": {
+"request": "dev-eabd74fb",
+"ask": "Paint a pale blue hot spring seen from the front, with steam rising from its steaming rim.",
+"L": {
+"update": 150,
+"k": 2,
+"png": "ba0e444614ae878a.png"
+},
+"R": {
+"update": 100,
+"k": 1,
+"png": "20e413d50078264e.png"
+}
+},
+"q204": {
+"request": "dev-d416619e",
+"ask": "Paint a single ripe fig, cut open to show its pink seeds, resting on a dark stone ledge under pale moonlight.",
+"L": {
+"update": 100,
+"k": 2,
+"png": "a46ee0922db25e34.png"
+},
+"R": {
+"update": 50,
+"k": 2,
+"png": "43226ceb6065685c.png"
+}
+},
+"q205": {
+"request": "dev-18077e17",
+"ask": "Paint an avocado half with the pit still inside, resting on a wooden kitchen counter.",
+"L": {
+"update": 100,
+"k": 1,
+"png": "1ddf3cde24ce0c2b.png"
+},
+"R": {
+"update": 50,
+"k": 1,
+"png": "edab696b8391006b.png"
+}
+},
+"q206": {
+"request": "dev-d416619e",
+"ask": "Paint a single ripe fig, cut open to show its pink seeds, resting on a dark stone ledge under pale moonlight.",
+"L": {
+"update": 150,
+"k": 2,
+"png": "ccbc38c37f5f1456.png"
+},
+"R": {
+"update": 100,
+"k": 0,
+"png": "c1b6ab74bb71e8a5.png"
+}
+},
+"q207": {
+"request": "dev-08d3d843",
+"ask": "Paint a large pink sundae filling most of the sheet, with a red cherry on top.",
+"L": {
+"update": 100,
+"k": 1,
+"png": "da5e9c2a8d745a86.png"
+},
+"R": {
+"update": 75,
+"k": 1,
+"png": "c3cd5de1255fd662.png"
+}
+},
+"q208": {
+"request": "dev-b369fe4d",
+"ask": "Paint a tortoise walking slowly on bare ground under a dark stormy sky with heavy gray clouds.",
+"L": {
+"update": 150,
+"k": 3,
+"png": "2afa744cbfd52178.png"
+},
+"R": {
+"update": 100,
+"k": 2,
+"png": "030823a34d95f0ee.png"
+}
+},
+"q209": {
+"request": "dev-eb25651f",
+"ask": "Paint a ballerina wearing a long red scarf, facing left.",
+"L": {
+"update": 150,
+"k": 3,
+"png": "7ad4661c93d800d7.png"
+},
+"R": {
+"update": 75,
+"k": 0,
+"png": "1a049f757362903a.png"
+}
+},
+"q210": {
+"request": "dev-593ce40e",
+"ask": "Paint a thermometer standing in a sunny courtyard, using pale, delicate washes to show soft sunlight and gentle shadows on the warm stone walls.",
+"L": {
+"update": 100,
+"k": 3,
+"png": "5805ce9503608c48.png"
+},
+"R": {
+"update": 75,
+"k": 1,
+"png": "89ad7658b56e91dc.png"
+}
+},
+"q211": {
+"request": "dev-166e496f",
+"ask": "Paint a cheese wedge alone, filling most of the sheet, pale yellow with small round holes, its rind a darker edge. Use a limited palette of yellow and orange only.",
+"L": {
+"update": 150,
+"k": 0,
+"png": "ffaec943a5800691.png"
+},
+"R": {
+"update": 75,
+"k": 1,
+"png": "cf7bdd6a035e4326.png"
+}
+},
+"q212": {
+"request": "dev-31c02b88",
+"ask": "Paint a weather vane alone on the paper, whole, with lots of white space around it. Make it dark grey iron, with a tall rooster silhouette on top and arrows beneath.",
+"L": {
+"update": 50,
+"k": 1,
+"png": "1fb74ac0acce8023.png"
+},
+"R": {
+"update": 100,
+"k": 0,
+"png": "fa94031e6fd2b7af.png"
+}
+},
+"q213": {
+"request": "dev-211ac9ca",
+"ask": "Paint a meerkat standing near a caterpillar on the sand, using pale, delicate washes.",
+"L": {
+"update": 150,
+"k": 2,
+"png": "9ad52aac97c50930.png"
+},
+"R": {
+"update": 100,
+"k": 1,
+"png": "134a2196cc6ecf42.png"
+}
+},
+"q214": {
+"request": "dev-211ac9ca",
+"ask": "Paint a meerkat standing near a caterpillar on the sand, using pale, delicate washes.",
+"L": {
+"update": 50,
+"k": 3,
+"png": "f52e59b94320b70a.png"
+},
+"R": {
+"update": 75,
+"k": 1,
+"png": "882b874eb27b6849.png"
+}
+},
+"q215": {
+"request": "dev-a4807808",
+"ask": "Paint a sea turtle drifting alone under grey, rain-streaked water, its head bowed low.",
+"L": {
+"update": 75,
+"k": 0,
+"png": "7afc613df7cb1198.png"
+},
+"R": {
+"update": 50,
+"k": 0,
+"png": "5cb93ee543482e82.png"
+}
+},
+"q216": {
+"request": "dev-44b1a80b",
+"ask": "Paint a wheat stalk standing in a sunny courtyard, its golden head leaning gently toward the warm light.",
+"L": {
+"update": 100,
+"k": 1,
+"png": "186c9e888a513169.png"
+},
+"R": {
+"update": 50,
+"k": 0,
+"png": "1730b9b03fb5bc20.png"
+}
+},
+"q217": {
+"request": "dev-9ec88cc8",
+"ask": "Paint a white kitchen sink, off-centre, with a slow drip of water hanging from the faucet.",
+"L": {
+"update": 75,
+"k": 1,
+"png": "bd9f07fb6d7775d2.png"
+},
+"R": {
+"update": 150,
+"k": 1,
+"png": "c4b920970e3b3db5.png"
+}
+},
+"q218": {
+"request": "dev-a4b007b4",
+"ask": "Paint an orange bird of paradise flower seen from slightly above, showing its pointed blue petals and green stem.",
+"L": {
+"update": 100,
+"k": 3,
+"png": "cf0382f0cae493f2.png"
+},
+"R": {
+"update": 75,
+"k": 2,
+"png": "d8446a6430003f84.png"
+}
+},
+"q219": {
+"request": "dev-b917aaff",
+"ask": "Paint a park bench on a rocky shore.",
+"L": {
+"update": 100,
+"k": 2,
+"png": "5c15203d7706eba6.png"
+},
+"R": {
+"update": 50,
+"k": 3,
+"png": "389f63fc4d9fb4ec.png"
+}
+},
+"q220": {
+"request": "dev-93339ab6",
+"ask": "Paint an ice cream cone beside a ballerina.",
+"L": {
+"update": 150,
+"k": 1,
+"png": "b724a1a6bdf05136.png"
+},
+"R": {
+"update": 75,
+"k": 0,
+"png": "ab92a3821d7e0d9d.png"
+}
+},
+"q221": {
+"request": "dev-c5d470fe",
+"ask": "Paint a starfish resting on wet sand, glowing softly in warm candlelight at night.",
+"L": {
+"update": 150,
+"k": 2,
+"png": "455c9e1261436d16.png"
+},
+"R": {
+"update": 100,
+"k": 1,
+"png": "51ed7f743ff5c7d3.png"
+}
+},
+"q222": {
+"request": "dev-93339ab6",
+"ask": "Paint an ice cream cone beside a ballerina.",
+"L": {
+"update": 75,
+"k": 2,
+"png": "08360d50720164e4.png"
+},
+"R": {
+"update": 100,
+"k": 0,
+"png": "e186a2789016ae04.png"
+}
+},
+"q223": {
+"request": "dev-dbaec37b",
+"ask": "Paint a round haystack in a field with a weather vane on a post standing near it. Keep the sunlight on the haystack as visible white paper.",
+"L": {
+"update": 50,
+"k": 3,
+"png": "160b3cdefe4f0c66.png"
+},
+"R": {
+"update": 100,
+"k": 1,
+"png": "664c4fdc9caec7f1.png"
+}
+},
+"q224": {
+"request": "dev-75fedd6d",
+"ask": "Paint an envelope with a wax seal next to a ballerina, with dry-brush texture in the background.",
+"L": {
+"update": 50,
+"k": 2,
+"png": "66a287e42c358aa1.png"
+},
+"R": {
+"update": 150,
+"k": 2,
+"png": "7198ea61e8117474.png"
+}
+},
+"q225": {
+"request": "dev-eabd74fb",
+"ask": "Paint a pale blue hot spring seen from the front, with steam rising from its steaming rim.",
+"L": {
+"update": 100,
+"k": 0,
+"png": "f11c502ef5c3ee5a.png"
+},
+"R": {
+"update": 50,
+"k": 2,
+"png": "43d277a800a8b83e.png"
+}
+},
+"q226": {
+"request": "dev-d81f8101",
+"ask": "Paint a small koala leaning over the edge of a tide pool, its paw nearly touching the water, with the pool sitting among rocks below it.",
+"L": {
+"update": 50,
+"k": 2,
+"png": "240a451706c24d81.png"
+},
+"R": {
+"update": 150,
+"k": 2,
+"png": "c8bf86f1216d8f45.png"
+}
+},
+"q227": {
+"request": "dev-51972eff",
+"ask": "Paint a koala resting on a tree branch in a green meadow with tall grass.",
+"L": {
+"update": 75,
+"k": 1,
+"png": "72d3f42813b84a89.png"
+},
+"R": {
+"update": 50,
+"k": 3,
+"png": "63a9c5bfbc00cae9.png"
+}
+},
+"q228": {
+"request": "dev-a110c725",
+"ask": "Paint a kimono in warm red and soft pink, cosy winter mood.",
+"L": {
+"update": 100,
+"k": 0,
+"png": "6436ed0dc665f49c.png"
+},
+"R": {
+"update": 75,
+"k": 0,
+"png": "2a37f544eb5ffd72.png"
+}
+},
+"q229": {
+"request": "dev-fb86e3a7",
+"ask": "Paint a window with curtains and a small spider hanging on a thread in front of the glass.",
+"L": {
+"update": 50,
+"k": 1,
+"png": "2b30336105ce4b9e.png"
+},
+"R": {
+"update": 75,
+"k": 2,
+"png": "5ebe6703bfaa7efa.png"
+}
+},
+"q230": {
+"request": "dev-166e496f",
+"ask": "Paint a cheese wedge alone, filling most of the sheet, pale yellow with small round holes, its rind a darker edge. Use a limited palette of yellow and orange only.",
+"L": {
+"update": 75,
+"k": 0,
+"png": "b85a164ec246e39e.png"
+},
+"R": {
+"update": 50,
+"k": 0,
+"png": "8cefceb57d008823.png"
+}
+},
+"q231": {
+"request": "dev-cea7d20f",
+"ask": "Paint a wooden bucket standing in a sunny courtyard, with warm light falling on its side and patches of visible white paper left for the bright highlights.",
+"L": {
+"update": 150,
+"k": 0,
+"png": "7029b697a9a6bbc2.png"
+},
+"R": {
+"update": 100,
+"k": 3,
+"png": "453a32a51b67ce84.png"
+}
+},
+"q232": {
+"request": "dev-b6a63b2b",
+"ask": "Paint a giant standing in a snowy field, footprints in the snow behind him.",
+"L": {
+"update": 150,
+"k": 3,
+"png": "d85920e1e1e34017.png"
+},
+"R": {
+"update": 75,
+"k": 0,
+"png": "23cf7112ae553195.png"
+}
+},
+"q233": {
+"request": "dev-a4807808",
+"ask": "Paint a sea turtle drifting alone under grey, rain-streaked water, its head bowed low.",
+"L": {
+"update": 75,
+"k": 1,
+"png": "b5928bfcabf3de82.png"
+},
+"R": {
+"update": 100,
+"k": 3,
+"png": "97bf12b17ad01974.png"
+}
+},
+"q234": {
+"request": "dev-44b1a80b",
+"ask": "Paint a wheat stalk standing in a sunny courtyard, its golden head leaning gently toward the warm light.",
+"L": {
+"update": 100,
+"k": 3,
+"png": "54d366878dc14ec6.png"
+},
+"R": {
+"update": 75,
+"k": 3,
+"png": "716c336a031098d8.png"
+}
+},
+"q235": {
+"request": "dev-98d68bc1",
+"ask": "Paint a wombat in the lower corner under a big sky.",
+"L": {
+"update": 50,
+"k": 0,
+"png": "8e52cffd32d2a01c.png"
+},
+"R": {
+"update": 100,
+"k": 0,
+"png": "6ce2d65b1c09771e.png"
+}
+},
+"q236": {
+"request": "dev-98d68bc1",
+"ask": "Paint a wombat in the lower corner under a big sky.",
+"L": {
+"update": 100,
+"k": 1,
+"png": "71e09906fb972a07.png"
+},
+"R": {
+"update": 75,
+"k": 2,
+"png": "5a37c502019cb3a1.png"
+}
+},
+"q237": {
+"request": "dev-bfd948d9",
+"ask": "Paint a skateboard lying on the grass under a big tree, with sunlight coming through the leaves and shadows falling on the ground.",
+"L": {
+"update": 50,
+"k": 0,
+"png": "b770a64161636165.png"
+},
+"R": {
+"update": 150,
+"k": 2,
+"png": "10d4004762068411.png"
+}
+},
+"q238": {
+"request": "dev-593ce40e",
+"ask": "Paint a thermometer standing in a sunny courtyard, using pale, delicate washes to show soft sunlight and gentle shadows on the warm stone walls.",
+"L": {
+"update": 100,
+"k": 0,
+"png": "26cbb11b47203751.png"
+},
+"R": {
+"update": 50,
+"k": 3,
+"png": "fc04d3afddb646f5.png"
+}
+},
+"q239": {
+"request": "dev-d416619e",
+"ask": "Paint a single ripe fig, cut open to show its pink seeds, resting on a dark stone ledge under pale moonlight.",
+"L": {
+"update": 150,
+"k": 1,
+"png": "6c36bdaddbee0289.png"
+},
+"R": {
+"update": 75,
+"k": 1,
+"png": "025b435668aede7c.png"
+}
+},
+"q240": {
+"request": "dev-cea7d20f",
+"ask": "Paint a wooden bucket standing in a sunny courtyard, with warm light falling on its side and patches of visible white paper left for the bright highlights.",
+"L": {
+"update": 50,
+"k": 3,
+"png": "c6bdc0fdfa55a851.png"
+},
+"R": {
+"update": 150,
+"k": 2,
+"png": "45d80f4274ecbe7e.png"
+}
+}
+}

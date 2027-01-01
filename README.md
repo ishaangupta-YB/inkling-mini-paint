@@ -4,13 +4,15 @@ How a language model learned to paint watercolors, explained from zero, and a te
 
 About the blog [Training Inkling 2 small to generate multimedia poem cards](https://huggingface.co/spaces/xikron/inkling-2-small-multimedia).
 
+**The trained model is on Hugging Face: [ig12/inkling2-small-watercolor](https://huggingface.co/ig12/inkling2-small-watercolor).** It has the LoRA weights (8.3 GB), the model card and the test results. The weights are not kept in this git repository. They need converting before standard PEFT can load them.
+
 ![Eight tries at a backpack](figures/one_group.png)
 
 **Result (28 December 2026): a tie with the blog, for $0.** Our model's paintings of the blog's 34 held-out things are recognised 63.5% of the time (95%: 52.7 to 73.5); the blog reports 63.7%, the untrained model reaches 23.5%. On 93 further things: 50.0%, from 18.0%. It was trained only on its own tries, never on example paintings, on Fireworks' free tier. [Read the report](results/REPORT.md).
 
 ![First try at each of the 34 test things](results/pictures/final-test-first-try.png)
 
-**Next: version 2.** A new run with a better paint engine and judges that follow human taste: [the plan](plan_v2/PLAN.md) and the [message that starts it](plan_v2/HANDOFF.md).
+**Version 2 (1 January 2027): trained, final test still to come.** The same base model now paints by writing JavaScript with [p5.brush](https://github.com/acamposuribe/p5.brush), for objects, scenes and pairs of things. Training has ended. In a blind vote by the project owner (240 pairs), update 50 came first: it won 62.5% of its pairs, and 100 further updates brought no gain. [The log](results_v2/LOG.md), [the plan](plan_v2/PLAN.md). Its weights are not published yet; the Hugging Face repository above holds version 1.
 
 ## Read in this order
 
@@ -66,6 +68,11 @@ python replicate/pipeline.py finish
 | `learn/` | A one-file GRPO you can read in one sitting |
 | `replicate/` | The Fireworks kit, its data and its tests |
 | `results/` | What has been run, and the numbers |
+| `runs/` | The model's replies with their scores, and the training logs |
+| `publish/` | The Hugging Face model card, and the scripts that build and upload that repository |
+| `v2/` | Version 2: painter, prompts, training loop, judges, voting page |
+| `results_v2/` | Version 2: the log, every vote, every score, paintings and replies |
+| `plan_v2/` | Version 2: the plan and the evidence behind it |
 | `figures/` | Charts, and the scripts and numbers behind them |
 | `research_notes/` | Raw research with sources |
 

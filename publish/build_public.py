@@ -1,4 +1,5 @@
-"""Builds the public Hugging Face package in a new folder:   python publish/build_public.py <folder>     uploads nothing"""
+"""Builds the public Hugging Face package, all but the weights, in a new folder:   python publish/build_public.py <folder>     uploads nothing
+The weights are added by fetch_weights.sh."""
 import re
 import shutil
 import subprocess
@@ -43,8 +44,6 @@ for p, t in text.items():
     for m in bad.finditer(t):
         raise SystemExit(f"PRIVATE? {p.relative_to(OUT)}: {t[max(0, m.start() - 40):m.end() + 40]!r}")
 readme = text[OUT / "README.md"]
-for mark in ("<!-- WEIGHTS-NOTICE-START -->", "<!-- WEIGHTS-NOTICE-END -->"):
-    assert readme.count(mark) == 1 and mark in readme.split("\n")
 above, credit = readme.split("## Credits")
 assert not re.search(r"blog|xikron|halo|63\.7", above, re.I), "credit above the last section"
 for p, t in text.items():

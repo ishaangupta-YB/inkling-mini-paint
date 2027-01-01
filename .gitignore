@@ -1,3 +1,15 @@
+# Model weights belong on Hugging Face (https://huggingface.co/ig12/inkling2-small-watercolor), never in git.
+/model/
+adapter/
+*.safetensors
+*.gguf
+*.bin
+*.pt
+*.pth
+*.ckpt
+.env.*
+.DS_Store
+
 third_party/
 .venv*/
 __pycache__/

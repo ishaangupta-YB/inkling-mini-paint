@@ -33,8 +33,8 @@
  },
  "2027-01": {
   "deepseek-v4p1-flash-1214": {
-   "calls": 11000,
-   "dollars": 0.65374122,
+   "calls": 11002,
+   "dollars": 0.65386424,
    "guessed_dollars": 0.0
   }
  }

@@ -143,3 +143,12 @@ one way (0.3%). Time: 433 and 319 s apart, 233 and 309 s together, and the optim
 and a little quicker at most; the slowness is mostly the free queue's load tonight. One call is used from here on.
 Saves stay at every 5 updates: a save took 100 s (median, up to 151) in the calm part of the run, so saving every update would cost 6 hours or more
 to protect against about one lost hour per restart.
+
+### Long run, milestone 125 (1 Jan 09:50 UTC): a tie with update 100
+159 of 160 painted, mean 3,725 tokens. Share of pairs won (95% range), DeepSeek 160 pairs, Kimi 80 pairs:
+- over untrained: DeepSeek 89.7% (84.1-94.7), Kimi 89.4% (81.9-96.3)
+- over update 100: DeepSeek 52.8% (44.7-61.3), Kimi 48.1% (36.2-60.0)
+
+Neither better nor clearly worse, so by the rule the run goes on to update 150, which decides. 25 updates with double the paintings have not
+shown a gain yet; painting rate and length are steadier (96-100%, 3,400-4,500 tokens).
+By eye: avocado and hot spring better; spider nearly lost in red on purple, ballerina pale, subjects somewhat smaller.

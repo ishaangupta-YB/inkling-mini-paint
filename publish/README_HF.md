@@ -2,6 +2,7 @@
 license: apache-2.0
 base_model: thinkingmachines/Inkling-2-Small
 base_model_relation: adapter
+pipeline_tag: text-generation
 language:
 - en
 tags:

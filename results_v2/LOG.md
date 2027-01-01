@@ -152,3 +152,16 @@ to protect against about one lost hour per restart.
 Neither better nor clearly worse, so by the rule the run goes on to update 150, which decides. 25 updates with double the paintings have not
 shown a gain yet; painting rate and length are steadier (96-100%, 3,400-4,500 tokens).
 By eye: avocado and hot spring better; spider nearly lost in red on purple, ballerina pale, subjects somewhat smaller.
+
+### Long run, milestone 150 (1 Jan 15:22 UTC): stopped by the rule; update 100 stays the best
+158 of 160 painted, mean 4,928 tokens. Share of pairs won (95% range), 160 pairs each against update 100:
+- over untrained: DeepSeek 93.1% (88.1-97.5), Kimi 90.0% (83.8-96.3, 80 pairs; update 100 had 95.0%)
+- over update 100: DeepSeek 62.8% (53.4-71.9), Kimi 49.4% (40.0-58.8)
+
+The training judge sees a clear gain, the outside examiner none. Kimi has been flat since update 100, over 50 updates of 128 tries: the
+likely reading is that the model now learns DeepSeek's taste and not better painting. The handoff's rule for a flat examiner (about 60
+updates) points the same way: stop or change the judge.
+By eye: darker and more purple (music box, spider, camera, starfish, turtle), ballerina pale; kingfisher, fig and sink about as good.
+Stopped with SIGTERM during update 152, session closed, books unchanged at $0.002784. Last save: update 150. Lasting models at $0:
+inkling2-watercolor-v2-u050, -u100, -u150.
+Proposed: a blind vote by the owner, update 100 against 150, to pick the version and to see which judge shares the owner's eye.

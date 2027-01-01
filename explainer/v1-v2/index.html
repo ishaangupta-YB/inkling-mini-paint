@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>How the model learned to paint</title>
+<meta name="claude:search" content="An illustrated guide to a small reinforcement learning project: a language model that paints watercolors by writing code. It explains RL and reward functions from zero, lets you build a reward with sliders on eight real paintings, and compares the original blog recipe with version 1 and version 2. Also known as an RL tutorial, GRPO explainer or reward design playground.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=DM+Serif+Display&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1b1e);--ink:light-dark(#14262a,#eaf2f1);--soft:light-dark(#4d6166,#a9bdbf);--line:light-dark(#d5dfe0,#2b4247);--deep:light-dark(#0d4f57,#093a41);--wash:light-dark(#e3f0ef,#12292e);--sun:#ffc83d;--up:light-dark(#0b7a5c,#5fd3ae);--down:light-dark(#c42b2a,#ff8f86)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:60px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Atkinson Hyperlegible',system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:'DM Serif Display',Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(36px,6vw,56px)}h2{font-size:clamp(30px,4.4vw,42px);margin-bottom:14px}h3{font-size:20px;line-height:1.3;margin:28px 0 6px}
+p{margin:0 0 14px;max-width:68ch}a{color:inherit;text-underline-offset:3px}ul,ol{max-width:68ch;padding-inline-start:1.3em;margin:0 0 14px}li{margin:5px 0}
+.in{max-width:1180px;margin:auto;padding-inline:20px}section{padding-block:52px}section.wash{background:var(--wash)}
+.top{background:var(--deep);color:#fff}.top .in{padding-block:44px 34px}.top p{font-size:19px;max-width:60ch;margin-top:16px}
+figure{margin:20px 0 0}figure img{display:block;width:100%;height:auto;border-radius:4px;background:#fff}figcaption{font-size:15px;margin-top:8px;color:var(--soft)}.top figcaption{color:#cfe3e3}
+nav{position:sticky;top:0;z-index:5;background:var(--sun);color:#14262a}nav .in{display:flex;gap:20px;overflow-x:auto;padding-block:0;scrollbar-width:none}nav a{flex:none;font-size:15px;font-weight:700;text-decoration:none;padding:12px 0}
+@media(max-width:900px){nav{position:static}}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px}@media(max-width:800px){.two{grid-template-columns:minmax(0,1fr);gap:8px}}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;padding:0;list-style:none;max-width:none;margin:22px 0}.steps li{background:var(--deep);color:#fff;border-radius:6px;padding:14px;font-size:16px;line-height:1.4;margin:0}.steps b{display:block;color:var(--sun);font-size:19px;margin-bottom:4px}
+@media(max-width:900px){.steps{grid-template-columns:minmax(0,1fr)}}
+pre{background:#0a2a2f;color:#e8f4f2;padding:16px;border-radius:6px;overflow-x:auto;font:14px/1.55 ui-monospace,Menlo,monospace;margin:10px 0 16px}code{font-family:ui-monospace,Menlo,monospace;font-size:.92em;overflow-wrap:anywhere}pre code{font-size:inherit;overflow-wrap:normal}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.45;margin:14px 0}th,td{text-align:start;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}th{font-size:15px}.scroll{overflow-x:auto}.wide{min-width:820px}.wide td:first-child{font-weight:700;width:15%}
+#play{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:30px;margin-top:22px}@media(max-width:900px){#play{grid-template-columns:minmax(0,1fr)}}
+#sets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}button{font:700 15px 'Atkinson Hyperlegible',system-ui,sans-serif;min-height:44px;padding:0 14px;border-radius:6px;border:1.5px solid var(--deep);background:var(--bg);color:var(--ink);cursor:pointer}button[aria-pressed=true]{background:var(--sun);color:#14262a;border-color:var(--sun)}button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+label{display:block;margin:0 0 12px;font-size:16px}label output{float:inline-end;font-weight:700;font-variant-numeric:tabular-nums}label small{display:block;color:var(--soft);font-size:14px;line-height:1.35}input[type=range]{width:100%;height:30px;margin:0;accent-color:light-dark(#0d4f57,#ffc83d)}
+#cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}@media(max-width:620px){#cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card{font-size:15px;line-height:1.35}.card .pic{aspect-ratio:1;border-radius:4px;overflow:hidden;background:light-dark(#cfd8d9,#263a3e);display:grid;place-items:center;text-align:center;color:var(--soft);font-size:14px}.card img{width:100%;height:100%;display:block}.card .bar{height:8px;background:var(--line);border-radius:4px;margin:7px 0 4px;position:relative;overflow:hidden}.card .bar i{position:absolute;top:0;bottom:0}.card b{font-variant-numeric:tabular-nums}.u{color:var(--up)}.d{color:var(--down)}
+#agree{margin-top:22px;padding:16px;background:var(--bg);border-radius:6px}#agree strong{font:400 40px/1 'DM Serif Display',Georgia,serif}#track{height:14px;background:var(--line);border-radius:7px;position:relative;margin:10px 0 24px}#track i{display:block;height:100%;background:var(--deep);border-radius:7px}:root[data-theme=dark] #track i{background:var(--sun)}#track span{position:absolute;inset-inline-start:50%;top:-4px;bottom:-4px;border-inline-start:2px solid var(--down)}#track em{position:absolute;inset-inline-start:50%;top:18px;font-style:normal;font-size:13px;color:var(--soft);transform:translateX(-50%)}#say{margin:0;font-weight:700}
+.num{display:flex;flex-wrap:wrap;gap:12px 44px;margin:18px 0}.num div{max-width:240px;font-size:16px;line-height:1.35}.num b{display:block;font:400 46px/1 'DM Serif Display',Georgia,serif;margin-bottom:6px}
+details{border-bottom:1px solid var(--line);padding:4px 0}summary{cursor:pointer;font-weight:700;padding:10px 0;min-height:44px}details p{padding-bottom:6px}
+footer{background:var(--deep);color:#fff;padding:30px 0}footer p{margin:0;font-size:16px}
+@media(prefers-color-scheme:dark){#track i{background:var(--sun)}}:root[data-theme=light] #track i{background:var(--deep)}
+</style></head><body>
+<header class="top"><div class="in">
+<h1>How the model learned to paint</h1>
+<p>A language model cannot draw. It writes a small program, and the program paints. Nobody showed it a good painting: it painted, was scored, and did more of what scored well. This guide explains how that works, how to write the score, and what changed between the original blog, version 1 and version 2.</p>
+<figure><img src="img/v2.jpg" alt="Six subjects in two rows: untrained model above, version 2 below. Beaver, sloth with strawberry, cutting board, three ants, yellow bulldozer, sea urchin." width="1850" height="610"><figcaption>Version 2. Above: before training. Below: after. The first six test requests that both painted, first try, not picked.</figcaption></figure>
+</div></header>
+<nav aria-label="Sections"><div class="in"><a href="#rl">What RL is</a><a href="#reward">Try a reward</a><a href="#write">Write your own</a><a href="#blog">The blog</a><a href="#v1">Version 1</a><a href="#v2">Version 2</a><a href="#compare">Side by side</a><a href="#lessons">Lessons</a><a href="#check">Check yourself</a></div></nav>
+
+<section id="rl"><div class="in">
+<h2>RL means: do more of what worked</h2>
+<p>With ordinary training you show the right answer and say "copy this". For a painting there is no single right answer. But you can look at eight tries and say which ones are better. Reinforcement learning (RL) needs only that.</p>
+<ol class="steps"><li><b>1. Try</b>The model gets one request and writes 8 different programs. It picks each next word by chance, so no two are alike.</li><li><b>2. Paint</b>A browser runs each program. Some paint, some crash.</li><li><b>3. Score</b>The <strong>reward function</strong> gives each try one number.</li><li><b>4. Compare</b>Each score minus the group's average is the <strong>advantage</strong>: better or worse than its siblings?</li><li><b>5. Nudge</b>The words of good tries become a little more likely, those of bad tries a little less. Then it starts again.</li></ol>
+<div class="two"><div>
+<h3>Why compare with the group?</h3>
+<p>Suppose all eight tries score between 0.7 and 0.9. Without comparing, even the worst one would be encouraged. Comparing with siblings of the <em>same request</em> asks the useful question: what did the better ones do differently? This method is called <strong>GRPO</strong>; the G stands for group.</p>
+<p>If all eight get the same score, every advantage is 0 and the model learns <strong>nothing</strong> from that request.</p>
+</div><div>
+<h3>One sum, by hand</h3>
+<p>Version 2 used: advantage = (reward − group average) ÷ 0.25.</p>
+<pre><code>group average   0.42
+best try        0.89  →  (0.89 − 0.42) ÷ 0.25 = +1.87
+cut-off try     0.00  →  (0.00 − 0.42) ÷ 0.25 = −1.69</code></pre>
+<p>The best try is pulled up hard, and the one that painted nothing is pushed down hard. One update did this for 8 requests at once, 64 tries. Update 50 had learned from 3,200 tries.</p>
+</div></div>
+</div></section>
+
+<section id="reward" class="wash"><div class="in">
+<h2>Be the reward function</h2>
+<p>These are eight real tries from version 2, update 24. The request: <em>"Paint a scarecrow in a field with a robin beside it, deep saturated colours."</em> Choose what counts, and watch who gets encouraged. Below the pictures, your reward is tested on 141 pairs where the project owner really chose a painting.</p>
+<div id="play"><div>
+<div id="sets" role="group" aria-label="Ready-made rewards"></div>
+<div id="knobs"></div>
+<pre><code id="code"></code></pre>
+</div><div><div id="cards"></div>
+<div id="agree"><span><strong id="pct"></strong> of the owner's choices are ranked the same way</span><div id="track"><i></i><span></span><em>a coin: 50%</em></div><p id="say" role="status"></p></div></div></div>
+<h3>What to notice</h3>
+<ul><li><strong>"Longer is better" looks fine on paper.</strong> It agrees with 64% of the choices. But as a reward it would teach the model to write longer and longer programs, until they are cut off and paint nothing. A number that <em>goes along with</em> quality is not quality.</li><li><strong>The best and worst tries are easy.</strong> The ones in the middle swap places with every setting. That is where a weak reward teaches noise.</li><li><strong>Do not tune here for a real run.</strong> With 141 pairs, a difference of 5 points is luck. A new reward needs new votes.</li></ul>
+</div></section>
+
+<section id="write"><div class="in">
+<h2>How to write a reward function</h2>
+<p>It is an ordinary function: one try goes in, one number comes out. The code is short. Deciding what deserves points is the hard part.</p>
+<ol>
+<li><strong>Say what you want in one sentence.</strong> "A painting that shows what was asked, looks like watercolor, and that I would rather have than the others."</li>
+<li><strong>Deal with failures first.</strong> No picture must score lowest. But if <em>your</em> side failed (the renderer crashed, the judge timed out), leave the try out. Scoring it 0 would punish a good program.</li>
+<li><strong>Choose a signal that can tell siblings apart.</strong> See the table below. Yes-or-no signals often give all eight the same score, which teaches nothing.</li>
+<li><strong>Keep it on a small, fixed scale,</strong> such as 0 to 1, so that no part drowns the others by accident.</li>
+<li><strong>Add small fines or bonuses only for a problem you have seen.</strong> Ours: programs grew too long, so above 5,500 tokens they pay up to 0.25.</li>
+<li><strong>Test it before training.</strong> Collect 100 to 300 real choices and count how often the reward agrees. Then look at 20 pairs it got wrong.</li>
+<li><strong>Keep a second judge outside.</strong> A model nearly always learns to please the judge it trains on. Only someone outside the reward can tell you whether the paintings got better.</li>
+</ol>
+<h3>Where the score can come from</h3>
+<table class="stack"><thead><tr><th>Signal</th><th>Good at</th><th>Weak at</th><th>Used by</th></tr></thead><tbody>
+<tr><td>A fixed check (does it run?)</td><td>Fast, free, cannot be argued with</td><td>Says nothing about beauty</td><td>All three</td></tr>
+<tr><td>Likeness to an example</td><td>Learning a new paint language</td><td>Only copies what you have</td><td>The blog, stages 1 and 2</td></tr>
+<tr><td>A recogniser such as CLIP</td><td>"Is this a pig?" Free, runs on a laptop</td><td>Likes plain icons, misses taste</td><td>Version 1</td></tr>
+<tr><td>A vision model as judge</td><td>Reads the whole request, compares two pictures</td><td>Has its own taste; costs money</td><td>The blog, stage 3; version 2</td></tr>
+<tr><td>A person's votes</td><td>The real goal</td><td>Slow: nobody can vote on thousands of tries</td><td>The blog, one round; our tests</td></tr></tbody></table>
+<div class="two"><div><h3>Version 1's reward, simplified</h3>
+<pre><code>def reward(t):
+    if not t.painted:
+        return 0
+    seen = (clip_small(t) + clip_large(t)) / 2
+    q = seen + 0.33 * (beauty(t) - 4.62)
+    q = min(1, max(0, q))
+    return 0.05 + 0.95 * q - slips(t)</code></pre>
+<p>"Can two recognisers name the thing, and is it a little pretty?" <code>slips</code> is a fine of 0.05 to 0.10 for badly written lines.</p></div>
+<div><h3>Version 2's reward, simplified</h3>
+<pre><code>def reward(t, group):
+    if not t.painted:
+        return 0
+    wins = mean(judge_prefers(t, other)
+                for other in group)
+    return (wins + 0.25 * unlike(t, group)
+                 - 0.25 * too_long(t))</code></pre>
+<p>"How many of its siblings does it beat?" Each pair was shown to the judge twice with the sides swapped, because judges favour a side. <code>unlike</code> is a small bonus for not painting the same picture again.</p></div></div>
+<h3>Write one yourself</h3>
+<p>The repository has a small script with the same data. Change the function <code>reward</code>, save, run it, and read the two results: who is pulled up, and how often you agree with the votes. It needs nothing but Python.</p>
+<pre><code>python learn/my_reward.py</code></pre>
+<p>Three exercises: (1) return 1 for every try and read the warning. (2) Use only <code>sees_it(t["fit"])</code>, which is close to version 1's idea. (3) Mix judge and recogniser half and half.</p>
+</div></section>
+
+<section id="blog" class="wash"><div class="in">
+<h2>The blog's recipe</h2>
+<p>The idea comes from <a href="https://huggingface.co/spaces/xikron/inkling-2-small-multimedia">@xikronz and team</a>. Their model wrote programs in a tiny paint language with five commands, and learned in three stages:</p>
+<ol><li><strong>Copy.</strong> It saw 111 example paintings and copied each several times. The closest copies became training examples.</li><li><strong>Paint from words.</strong> Three tries for each description, scored by likeness to the hidden example.</li><li><strong>Taste.</strong> Eight tries for each request. A person voted in the first round. Those votes were turned into written instructions for an AI judge (OpenAI's gpt-6-sol), which scored all later rounds.</li></ol>
+<p>On 34 things it had never painted, a recogniser named the painting correctly 23.4% of the time before and <strong>63.7%</strong> after. Progress stopped at about round 13.</p>
+<p>The formula in their text divides by the group's spread. The code for their main stage does something else: it divides by a fixed 4, never encourages a painting that was disliked, and never discourages one that was liked.</p>
+</div></section>
+
+<section id="v1"><div class="in">
+<h2>Version 1: the same test, for free, without examples</h2>
+<p>We kept the blog's paint language, renderer and test, and asked whether the result can be reached without example paintings and without renting GPUs.</p>
+<div class="two"><div><h3>What we did</h3><ol><li><strong>Learn from your own best, three rounds.</strong> Paint thousands of tries, keep the best 700 to 900, train on those as if they were the right answers. On practice things, recognition went from 35.6% to 53.9%. A fourth round made it worse: it had begun to memorise.</li><li><strong>RL, first attempt: failed.</strong> 14 large updates of 512 tries. Nothing moved, and a higher learning rate made it worse.</li><li><strong>RL, second attempt: worked.</strong> Many small updates of 128 tries. Update 100 was the best, at 62.5%, though updates 66 and 120 were within luck of it.</li></ol></div>
+<div><h3>What came out</h3><div class="num"><div><b>63.5%</b>of paintings of the blog's 34 things recognised. Before: 23.5%. The blog: 63.7%, so a tie.</div><div><b>50.0%</b>on 93 more unseen things. Before: 18.0%.</div></div><p>From update 66 on, the reward kept rising while the outside examiner stood still. That was the first sign of the problem that came back in version 2.</p></div></div>
+<figure><img src="img/v1.jpg" alt="Version 1 on six new things. Above untrained, below trained: abacus, bugle, didgeridoo, gavel, kayak, lemur." width="1496" height="536"><figcaption>Version 1. Above: before. Below: after. Green: the examiner named it correctly. Flat shapes, but often clear.</figcaption></figure>
+</div></section>
+
+<section id="v2" class="wash"><div class="in">
+<h2>Version 2: from "can you recognise it?" to "would you want it?"</h2>
+<p>Version 1's paintings could be named, but they were flat, and nobody had judged their beauty. Its simple paint language was the ceiling. So version 2 started again from the untrained model with a real watercolor library, and with a person's taste as the goal.</p>
+<div class="two"><div><h3>What we did</h3><ol><li><strong>New brush.</strong> The model writes JavaScript with p5.brush: washes that bleed, pigment, pencil lines. Requests became scenes, pairs, light, mood and number.</li><li><strong>Votes first.</strong> 420 blind pairs showed how well AI judges match the owner. The best agreed on 67%. It narrowly missed the limit we had set, and we went on knowingly.</li><li><strong>Rehearsal.</strong> 20 updates at two learning rates. The faster one painted richer pictures, but its programs grew until they were cut off.</li><li><strong>Long run.</strong> It went on from the faster one at the gentler rate, and stopped at update 150 by a rule fixed beforehand.</li><li><strong>A blind vote chose update 50.</strong> It won 62.5% of its pairs; updates 75, 100 and 150 won 42% to 48%.</li></ol></div>
+<div><h3>What came out</h3><div class="num"><div><b>80.6%</b>of blind pairs won against the untrained model, on 100 unseen subjects</div><div><b>63.2%</b>won against Kimi K3.1 Pro, a narrow win</div></div><p>Against MiniMax M4 the vote is undecided (60.9% of only 23 pairs). Everything was judged by one person, so "better" means better in the owner's eyes.</p><p>After update 50 the training judge still saw progress: it preferred update 150 to 100 in 63% of pairs. The owner preferred 150 in only 45%. The model was learning the judge's taste, not the owner's.</p></div></div>
+</div></section>
+
+<section id="compare"><div class="in">
+<h2>Side by side</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="Comparison table"><table class="wide"><thead><tr><th></th><th>The blog</th><th>Version 1</th><th>Version 2</th></tr></thead><tbody>
+<tr><td>Question</td><td>Can it paint recognisable things for poem cards?</td><td>Can we match the blog for free?</td><td>Are the paintings ones a person prefers?</td></tr>
+<tr><td>It writes</td><td>A paint language with 5 commands and 13 colours</td><td>The same</td><td>JavaScript with p5.brush, any colour</td></tr>
+<tr><td>A program is</td><td>About 200 tokens</td><td>About 200 tokens</td><td>About 5,300 tokens</td></tr>
+<tr><td>Requests</td><td>Mostly single things</td><td>Single things</td><td>Things, settings, pairs, light, mood, number</td></tr>
+<tr><td>Example paintings</td><td>111</td><td>None</td><td>None</td></tr>
+<tr><td>Before RL</td><td>Copy examples, then paint from words</td><td>3 rounds of learning from its own best tries</td><td>Nothing: RL from the untrained model</td></tr>
+<tr><td>Reward</td><td>Likeness, then votes, then an AI judge with written rules</td><td>Two recognisers and a little beauty score</td><td>An AI judge compares siblings two by two; small bonus for variety, small fine for length</td></tr>
+<tr><td>Tries an update</td><td>64 (48 requests × 8, in 6 steps)</td><td>128 (16 × 8)</td><td>64 (8 × 8); 128 after update 100</td></tr>
+<tr><td>Advantage</td><td>Minus average, ÷ 4, with a sign rule</td><td>Minus average, ÷ 0.25</td><td>Minus average, ÷ 0.25</td></tr>
+<tr><td>RL updates</td><td>About 120 to the headline result</td><td>120, update 100 used</td><td>150, update 50 used</td></tr>
+<tr><td>Small add-on trained (LoRA)</td><td>Rank 64, attention only</td><td>Rank 32, experts too</td><td>Rank 32, experts too</td></tr>
+<tr><td>Machines</td><td>2 large GPUs for each job</td><td>Fireworks' free tier</td><td>Fireworks' free tier; judge through Nexus</td></tr>
+<tr><td>Final exam</td><td>A recogniser, 34 things, looked at after nearly every round</td><td>The same recogniser and 34 things, opened once, plus 93 more</td><td>A person's blind vote, 100 new subjects, opened once</td></tr>
+<tr><td>Result</td><td>23.4% → 63.7% recognised</td><td>23.5% → 63.5% recognised</td><td>Preferred over untrained in 80.6%</td></tr>
+</tbody></table></div>
+<p><strong>Do not compare 63.5% with 80.6%.</strong> The first is how often a recogniser names the thing. The second is how often a person prefers one picture to another. Version 1 and version 2 have never been compared directly.</p>
+</div></section>
+
+<section id="lessons" class="wash"><div class="in">
+<h2>What all three runs teach</h2>
+<div class="two"><div><ol><li><strong>Gains come early, then stop.</strong> The blog stopped at about round 13, version 1 at update 66, version 2 at update 50. More of the same did not help any of them.</li><li><strong>Pleasing the judge proves little.</strong> In version 1 the reward kept rising after the real gain had ended. In version 2 the training judge kept preferring later updates, and the owner did not.</li><li><strong>The judge is the ceiling.</strong> A reward that agrees with you on 67% of pairs can teach big differences. It cannot teach fine ones.</li></ol></div>
+<div><ol start="4"><li><strong>One picture tells you nothing.</strong> Two tries of the same model differ almost as much as tries from two different updates. Compare many.</li><li><strong>Write the rules before you look.</strong> We fixed every pass mark beforehand. That is why some results here are misses, and why the others can be trusted.</li><li><strong>Small steps beat big ones.</strong> Many small updates worked; few large ones did not. Too high a learning rate made programs run out of control.</li></ol></div></div>
+<h3>What we would try next</h3>
+<p>First a better judge, tested on new votes. Then start from update 50, let the model learn from its best paintings as version 1 did, and run a short RL stage with a person voting every 25 updates. None of this has been tested.</p>
+</div></section>
+
+<section id="check"><div class="in">
+<h2>Check yourself</h2>
+<details><summary>A group scores 0.6, 0.6, 0.6, 0.6. What does the model learn?</summary><p>Nothing. Every score equals the average, so every advantage is 0.</p></details>
+<details><summary>All eight paintings are bad, but not equally bad. Can it still learn?</summary><p>Yes. The least bad one is above the average and is encouraged. Only <em>equal</em> scores teach nothing.</p></details>
+<details><summary>Your reward is "how clearly CLIP sees a pig". What might the model do?</summary><p>Write the word "pig" on the sheet: recognisers can read. The blog also scored the mirror image, where a painted pig survives and the word does not. Version 2 simply forbids text.</p></details>
+<details><summary>The reward goes up for 50 updates. Is the model better?</summary><p>You do not know yet. Ask someone outside the reward: another examiner, or a blind vote on subjects it never trained on.</p></details>
+<details><summary>The browser crashes on one try. Should it get 0?</summary><p>No, if the crash was yours. Leave the try out. Yes, if the program itself was broken.</p></details>
+<h3>Words used here</h3>
+<table class="stack"><thead><tr><th>Word</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>Token</td><td>A piece of a word. The model writes one at a time.</td></tr>
+<tr><td>Reward</td><td>One number for one finished try.</td></tr>
+<tr><td>Advantage</td><td>How much better than its siblings a try was. This, not the reward, drives the change.</td></tr>
+<tr><td>Update</td><td>One nudge of the model after one batch of tries.</td></tr>
+<tr><td>Learning rate</td><td>How big the nudge is. We used 0.00005 for most RL updates.</td></tr>
+<tr><td>LoRA</td><td>A small trainable add-on. The huge model itself stays frozen.</td></tr>
+<tr><td>Held-out test</td><td>Subjects never used in training, opened once at the end.</td></tr></tbody></table>
+</div></section>
+<footer><div class="in"><p>Code, votes and every score: <a href="https://github.com/ishaangupta-YB/inkling-mini-paint">GitHub</a>. Models: <a href="https://huggingface.co/ig12/inkling2-small-watercolor">version 1</a> and <a href="https://huggingface.co/ig12/inkling2-small-watercolor-v2">version 2</a>. More depth: <a href="https://github.com/ishaangupta-YB/inkling-mini-paint/blob/main/guide/01-rl-from-zero.md">RL from zero</a> and <a href="https://github.com/ishaangupta-YB/inkling-mini-paint/blob/main/guide/02-blog-line-by-line.md">the blog, line by line</a>.</p></div></footer>
+<script src="data.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),sees=f=>1/(1+Math.exp(-(f-4)/3));
+const KNOBS=[['judge','The judge prefers it','An AI compares it with its siblings',0,1,.05],['fit','It matches the words','CLIP sees the request in the picture',0,1,.05],['unlike','It is different','Not the same picture again',0,1,.05],['len','Long programs pay','Above 5,500 tokens. Below 0: length is rewarded',-1,1,.05]];
+const SETS={'Version 2':{judge:1,fit:0,unlike:.25,len:.25},'Recogniser only':{judge:0,fit:1,unlike:0,len:0},'Half and half':{judge:.5,fit:.5,unlike:0,len:0},'Longer is better':{judge:0,fit:0,unlike:0,len:-1},'All the same':{judge:0,fit:0,unlike:0,len:0}};
+let S={...SETS['Version 2']};
+const lenPart=(t,w)=>w>0?-w*Math.min(1,Math.max(0,(t.tokens-5500)/2692)):-w*t.tokens/8192;
+const score=t=>t.judge*S.judge+sees(t.fit)*S.fit+(t.unlike||0)*S.unlike+lenPart(t,S.len);
+const flat=()=>!S.judge&&!S.fit&&!S.unlike&&!S.len;
+const reward=t=>flat()?1:t.painted===false?0:score(t);
+const same=(a,b)=>KNOBS.every(([k])=>Math.abs(a[k]-b[k])<1e-9);
+$('sets').innerHTML=Object.keys(SETS).map((n,i)=>`<button type="button" id="set${i}">${n}</button>`).join('');
+Object.values(SETS).forEach((v,i)=>$('set'+i).onclick=()=>{S={...v};draw()});
+$('knobs').innerHTML=KNOBS.map(([k,n,s,a,b,c])=>`<label for="k-${k}">${n}<output id="o-${k}"></output><small>${s}</small><input type="range" id="k-${k}" min="${a}" max="${b}" step="${c}"></label>`).join('');
+KNOBS.forEach(([k])=>$('k-'+k).oninput=e=>{S[k]=+e.target.value;draw()});
+$('cards').innerHTML=DATA.group.map((t,i)=>`<div class="card"><div class="pic">${t.img?`<img src="img/${t.img}" alt="Try ${t.try}: a painted scarecrow" width="360" height="360">`:'Cut off at the limit.<br>Nothing painted.'}</div><div class="bar"><i id="b${i}"></i></div><div>Try ${t.try}: <b id="r${i}"></b></div><div id="a${i}"></div></div>`).join('');
+const f=x=>(x<0?'−':'')+Math.abs(x).toFixed(2);
+function draw(){
+  Object.values(SETS).forEach((v,i)=>$('set'+i).setAttribute('aria-pressed',same(v,S)));
+  for(const[k]of KNOBS){$('k-'+k).value=S[k];$('o-'+k).textContent=f(S[k])}
+  const r=DATA.group.map(reward),m=r.reduce((a,b)=>a+b)/8,A=r.map(x=>(x-m)/.25);
+  r.forEach((x,i)=>{const a=Math.abs(A[i])<.005?0:A[i],w=Math.min(50,Math.abs(a)*22),b=$('b'+i).style;b.width=w+'%';b.left=a>0?'50%':50-w+'%';b.background=a>0?'var(--up)':'var(--down)';$('r'+i).textContent=f(x);$('a'+i).className=a>0?'u':a<0?'d':'';$('a'+i).textContent=a>0?'encouraged +'+f(a):a<0?'discouraged '+f(a):'nothing learned'});
+  let h=0;for(const v of DATA.votes){const d=flat()?0:score(v.chosen)-score(v.other);h+=d>1e-12?1:d<-1e-12?0:.5}
+  const p=Math.round(100*h/DATA.votes.length);$('pct').textContent=p+'%';$('track').firstElementChild.style.width=p+'%';
+  const bad=!flat()&&r.some((x,i)=>DATA.group[i].painted&&x<=0);
+  $('say').textContent=flat()?'Everyone gets the same score, so nothing is learned.':S.len<0?'Warning: the model can raise this score just by writing more, until it is cut off.':bad?'Warning: some paintings score no better than painting nothing.':p>=65?'Passes the 65% mark we had set. It still misses about '+Math.round((100-p)/10)+' choices in 10.':'Below the 65% mark we had set. Do not train with it.';
+  const P=[];if(S.judge)P.push(`${S.judge.toFixed(2)} * t["judge"]`);if(S.fit)P.push(`${S.fit.toFixed(2)} * sees_it(t["fit"])`);if(S.unlike)P.push(`${S.unlike.toFixed(2)} * t["unlike"]`);if(S.len<0)P.push(`${(-S.len).toFixed(2)} * t["tokens"] / 8192`);
+  let e=P.join('\n            + ')||(flat()?'1':'0');if(S.len>0)e+=`\n            - ${S.len.toFixed(2)} * too_long`;
+  $('code').textContent=flat()?'def reward(t):\n    return 1':'def reward(t):\n    if not t["painted"]:\n        return 0\n'+(S.len>0?'    over = t["tokens"] - 5500\n    too_long = max(0, over / 2692)\n':'')+`    return (${e})`;
+}
+const h=window.claude?.hot;h?.snapshot?.(()=>({S}));
+const start=d=>{if(d?.S)S={...S,...d.S};draw()};h?.ready?h.ready(start):start(h?.data);
+for(const c of document.querySelectorAll('.stack td')){c.dataset.l=c.closest('table').rows[0].cells[c.cellIndex].textContent}
+}
+</script>
+<style>@media(max-width:640px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}.stack td:first-child{font-weight:700}.stack td:not(:first-child)::before{content:attr(data-l) ": ";color:var(--soft)}}.stack td:first-child{font-weight:700}</style>
+</body></html>

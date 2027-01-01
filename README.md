@@ -20,6 +20,7 @@ About the blog [Training Inkling 2 small to generate multimedia poem cards](http
 
 | | What | Time |
 |---|---|---|
+| **New** | [`explainer/v1-v2/index.html`](explainer/v1-v2/index.html): open in a browser. What RL and a reward function are, a reward to build with sliders, and the blog, version 1 and version 2 side by side. Then write your own in [`learn/my_reward.py`](learn/my_reward.py) | 20 min |
 | 0 | [`explainer/index.html`](explainer/index.html): open in a browser. Score paintings, write paint programs, watch a policy learn | 15 min |
 | 1 | [RL from zero](guide/01-rl-from-zero.md), beside [`learn/toy_grpo.py`](learn/toy_grpo.py) | 25 min |
 | 2 | [The blog, line by line](guide/02-blog-line-by-line.md) | 35 min |

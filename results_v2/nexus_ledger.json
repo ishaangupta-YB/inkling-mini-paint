@@ -33,13 +33,18 @@
  },
  "2027-01": {
   "deepseek-v4p1-flash-1214": {
-   "calls": 43741,
-   "dollars": 2.59995879,
+   "calls": 44613,
+   "dollars": 2.6570301,
+   "guessed_dollars": 0.0
+  },
+  "glm-5p3-flash": {
+   "calls": 872,
+   "dollars": 0.10982534,
    "guessed_dollars": 0.0
   },
   "kimi-k3p1-pro": {
-   "calls": 834,
-   "dollars": 4.286606,
+   "calls": 1592,
+   "dollars": 5.58519,
    "guessed_dollars": 0.0
   },
   "minimax-m4": {

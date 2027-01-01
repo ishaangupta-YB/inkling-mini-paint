@@ -1,0 +1,20 @@
+against untrained by glm : ours preferred, painted pairs (0.832, 0.787, 0.876) of 355; failures counted (0.796, 0.751, 0.839) of 399; unread 1
+against untrained by kimi: ours preferred, painted pairs (0.874, 0.837, 0.908) of 356; failures counted (0.833, 0.791, 0.87) of 400; unread 0
+against untrained by ds  : ours preferred, painted pairs (0.792, 0.739, 0.842) of 356; failures counted (0.76, 0.71, 0.807) of 400; unread 0
+against kimi      by glm : ours preferred, painted pairs (0.705, 0.58, 0.821) of 56; failures counted (0.686, 0.568, 0.805) of 59; unread 1
+against kimi      by ds  : ours preferred, painted pairs (0.667, 0.544, 0.789) of 57; failures counted (0.65, 0.533, 0.767) of 60; unread 0
+against minimax   by glm : ours preferred, painted pairs (0.391, 0.217, 0.609) of 23; failures counted (0.625, 0.475, 0.775) of 40; unread 0
+against minimax   by kimi: ours preferred, painted pairs (0.391, 0.217, 0.609) of 23; failures counted (0.625, 0.475, 0.775) of 40; unread 0
+against minimax   by ds  : ours preferred, painted pairs (0.5, 0.304, 0.696) of 23; failures counted (0.688, 0.537, 0.825) of 40; unread 0
+Nexus this month $11.89
+against untrained by glm : ours preferred, painted pairs (0.832, 0.787, 0.876) of 355; failures counted (0.796, 0.751, 0.839) of 399; unread 1
+against untrained by kimi: ours preferred, painted pairs (0.874, 0.837, 0.908) of 356; failures counted (0.833, 0.791, 0.87) of 400; unread 0
+against untrained by ds  : ours preferred, painted pairs (0.792, 0.739, 0.842) of 356; failures counted (0.76, 0.71, 0.807) of 400; unread 0
+against kimi      by glm : ours preferred, painted pairs (0.705, 0.58, 0.821) of 56; failures counted (0.686, 0.568, 0.805) of 59; unread 1
+against kimi      by ds  : ours preferred, painted pairs (0.667, 0.544, 0.789) of 57; failures counted (0.65, 0.533, 0.767) of 60; unread 0
+against minimax   by glm : ours preferred, painted pairs (0.391, 0.217, 0.609) of 23; failures counted (0.625, 0.475, 0.775) of 40; unread 0
+against minimax   by kimi: ours preferred, painted pairs (0.391, 0.217, 0.609) of 23; failures counted (0.625, 0.475, 0.775) of 40; unread 0
+against minimax   by ds  : ours preferred, painted pairs (0.5, 0.304, 0.696) of 23; failures counted (0.688, 0.537, 0.825) of 40; unread 0
+ours named right, no painting = wrong: (0.615, 0.535, 0.69) of 400
+untrained named right, no painting = wrong: (0.522, 0.45, 0.595) of 400
+gain (0.092, 0.037, 0.147)

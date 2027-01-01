@@ -59,6 +59,119 @@
 - Dev against the untrained model (`rehearsal/lr1e-4/versus.txt`), 136 pairs where both painted, trained preferred by: DeepSeek 75.0% (67.7 to 82.3), GLM 73.5% (65.4 to 81.0), Kimi 82.0% (76.3 to 87.7). Counting failures as losses, 160 pairs: 69.1%, 67.8%, 75.0%.
 - First run for comparison, failures counted: 72.2%, 68.1%, 69.4%. The two runs are close; no judge has compared them with each other directly.
 - Owner's blind vote: 158 pairs (80 first run, 78 second), sides drawn at random, page made and tried end to end. Only paintings that painted are in it, so it says nothing about the failures.
+- **The owner's blind vote, 158 votes, 31 ties, by the rule fixed beforehand: both runs count as better than the untrained model.** 5e-5: 63.7% (53.7 to 73.8, 80 pairs: 43 better, 16 the same, 21 worse). 1e-4: 66.0% (55.7 to 75.6, 78 pairs: 44, 15, 19). The two cannot be told apart, and failures were not in the vote (99% against 89% painted).
+
+## 30 December 2026: the long run
+
+- The owner asked for it, in the first session (`claude/intelligent-pascal-gwqi8t`). The second session has stopped.
+- The two rehearsal runs compared with each other for the first time (`rehearsal/fast-vs-gentle.json`, `pictures/rehearsal-fast-vs-gentle.jpg`), failures counted as losses: the outside examiner Kimi prefers 1e-4 in 72.5% (63.7 to 81.2, 80 pairs), DeepSeek in 57.2% (48.1 to 66.6, 160 pairs). By eye 1e-4 is richer too. Its fault was length alone, and that got out of hand after update 16.
+- **So the long run goes on from the 1e-4 rehearsal at update 15** (62 of 64 painted, none cut off, median 5,277 tokens), with its optimiser state, **at learning rate 5e-5**: the rate that stayed steady, and the one the studies of this size used. Same order of requests, 300 updates in all. Update 15 itself was never measured on the dev requests; the milestone at update 25 is the first check. If it does not at least equal the 5e-5 rehearsal there, go back to that run's save (`run-e4e16a00b0814feeb4a78e8f138d04c1/s20r58257`).
+- "u20" in the milestone files is the 5e-5 rehearsal after 20 updates.
+- Changes to `v2/rl.py`, all tested offline and with a stand-in for Fireworks (`v2/test_rl.py`):
+  - A try that painted pays for length above 5,500 tokens, up to 0.25 of reward at the 8,192 limit. Reason: the 1e-4 rehearsal grew until 10 of 64 programs were cut off. At the start about four in ten tries are longer than that.
+  - Every 25 updates: 40 dev requests x 4 tries. Scored by `v2/milestone.py` against the untrained model and the milestone 50 updates earlier, by DeepSeek (the training judge) and Kimi K3.1 Pro (outside examiner, never in the reward).
+  - Stops by itself: over ten updates fewer than 90% painted, variety under 0.08 (0.13 now), more than 6 of 64 cut off, or more than 16 left out; also on any cost, a refusal of the free tier, or $25 on Nexus.
+  - CLIP uses two processor cores: with four, it and the painting browsers slowed each other down badly.
+- `v2/keep.sh` pushes the save and the numbers after each round, and makes every 50th update a lasting model `inkling2-watercolor-v2-uNNN`.
+- **To go on after a lost machine:** set up as in `replicate/setup.sh` (cookbook only), copy `results_v2/long/{state.json,metrics.jsonl,snapshots.jsonl,dev-u*.jsonl}` to `runs_v2/long/`, `results_v2/rehearsal/lr5e-5/dev.jsonl` to `runs_v2/long/dev-u20.jsonl`, the corner rows of `results_v2/base-dev.jsonl` to `runs_v2/base-dev.jsonl`, touch `dev-uN.done` for the milestones already scored, then `setsid bash v2/long.sh`.
+
+### Long run, milestone 25 (31 Dec 02:30 UTC): keep this start
+154 of 160 dev tries painted. Share of pairs won (95% range), DeepSeek 160 pairs, Kimi 80 pairs:
+- over untrained: DeepSeek 70.6% (62.2-78.7), Kimi 78.7% (68.8-87.5)
+- over the gentle rehearsal at update 20: DeepSeek 51.2% (41.2-61.3), Kimi 66.9% (55.6-77.5)
+
+The rule was "at least equal to the gentle save, else go back": DeepSeek calls it a tie, Kimi prefers this run, so it goes on.
+By eye: deeper colour and fuller backgrounds; some subjects lose clarity (koala, fig, starfish small in the dark).
+
+31 Dec 02:41 UTC: the trainer crashed in update 27. It read the Nexus ledger at the instant another process was rewriting it (nexus.py).
+The ledger is now swapped in whole; v2/test_nexus.py fails on the old code and passes on the new. The runner went on from the save at
+update 25, so update 26 is done again.
+
+### Long run, milestone 50 (31 Dec 07:30 UTC): clearly better
+159 of 160 dev tries painted, median 5,415 tokens. Share of pairs won (95% range), DeepSeek 160 pairs, Kimi 80 pairs:
+- over untrained: DeepSeek 83.8% (77.2-89.4), Kimi 91.2% (85.0-96.3); at update 25 it was 70.6% and 78.7%
+- over the gentle rehearsal at update 20: DeepSeek 65.6% (56.9-74.4), Kimi 83.8% (75.0-92.5)
+
+First promotion worked at $0: inkling2-watercolor-v2-u050. Books unchanged at $0.002784.
+By eye: koala, starfish and kingfisher are clear again; richer scenes. Weak: hot spring hard to read, tortoise and fig very dark.
+Watch for a drift to dark scenes, and for length (5,100-5,400 again).
+
+### Long run, milestone 75 (31 Dec 11:10 UTC): no better than update 50
+158 of 160 painted, median 3,711 tokens (update 50: 5,360). Share of pairs won (95% range), DeepSeek 160 pairs, Kimi 80 pairs:
+- over untrained: DeepSeek 86.3% (80.0-91.9), Kimi 88.7% (81.2-95.0)
+- over the gentle rehearsal at update 20: DeepSeek 66.9% (59.4-74.4), Kimi 71.9% (61.3-81.9)
+- straight against update 50 (v2/head_to_head.py, added because both win too often against the old models to be told apart):
+  DeepSeek 42.2% (34.4-50.0), Kimi 38.8% (27.5-50.0). Update 50 is still the best; 75 is probably slightly worse.
+
+By eye 75 looks tidier and more accurate (hot spring, starfish, koala), so the judges and my look disagree.
+Length: within a request the judge alone does not favour short programs (correlation -0.10 to +0.22); only the cost above 5,500 pushes
+down. Length dipped at updates 30-45 too and came back. Nothing changed in the run.
+Decision at update 100, fixed now: if it does not beat update 50 in a direct match with both judges at 50% or more and at least one
+range clear of 50%, stop there, keep update 50 as the best and work out what to change before spending more updates.
+
+### Long run, milestone 100 (31 Dec 15:17 UTC): stopped by the rule
+158 of 160 painted, mean 4,021 tokens. Share of pairs won (95% range), DeepSeek 160 pairs, Kimi 80 pairs:
+- over untrained: DeepSeek 88.7% (83.1-93.8), Kimi 95.0% (90.0-98.8) - the highest of the four milestones
+- over update 50: DeepSeek 58.1% (48.1-67.5), Kimi 55.0% (42.5-66.2): both above 50%, neither range clear of it, so the rule says stop
+
+Stopped with SIGTERM during update 103; the session drained and closed, books unchanged at $0.002784. The last save is update 100
+(state.json, with optimiser state); updates 101 and 102 are lost. inkling2-watercolor-v2-u050 and -u100 are lasting models.
+What the numbers of the run show, updates 26-35 against 86-95: the judge's certainty within a request fell from 0.67 to 0.55, and the
+tries of a request became more alike (0.128 to 0.110). So each update now learns from closer calls. Likely, not proven: 64 tries an
+update is too few for that, and the steps wander (update 75 fell back, length swings between 3,400 and 5,400 tokens).
+Proposed: go on from update 100 with 16 requests an update instead of 8, everything else the same. Waits for the owner.
+
+### Long run, second half (31 Dec): 16 requests an update
+The owner chose to go on from update 100 with twice as many paintings per update: 16 requests x 8 tries = 128. Same learning rate (5e-5),
+judge, reward, prompt and end (update 300). Changed around it, tests extended:
+- the stop limits for cut-off and left-out programs are shares now (they counted out of 64);
+- milestones meet the best one so far (results_v2/long/best.json, now 100), and at 150, 200, 250, 300 Kimi sees all 160 pairs of that match;
+- the live Nexus ledger is runs_v2/nexus_ledger.json; keep.sh copies it to results_v2/, and a new machine goes on from the copy. $25 stop unchanged.
+The lost updates 101 and 102 are set aside in runs_v2/long/first-half/ and are done again.
+
+Rule for updates 150, 200, 250, fixed now: go on only if the new milestone beats the best one so far with both judges at 50% or more and
+at least one range clear of 50%; then it becomes the best. If not: stop. Updates 125, 175, 225, 275 are only looked at, unless both judges
+put them clearly below the best (whole range under 50%): then stop too.
+
+31 Dec 21:15-21:20 UTC: the container restarted during update 103; 101 and 102 were lost again (saves came every 5 updates). They took 32 and
+28 minutes, of which 20-22 waiting for the 16 training calls. Prepared: a save after every update, and one training call with all tries, as in
+Fireworks' recipe. The one call is used only if v2/test_batch.py shows the same gradient both ways.
+
+One call or sixteen (free session, 64 tries from the save at update 100, learning rate 1e-12, results_v2/rehearsal/one-call-test.log):
+the gradient's length before clipping was 4268.8 and 4256.3 apart, 4256.2 and 4254.4 together: the same within the noise of repeating
+one way (0.3%). Time: 433 and 319 s apart, 233 and 309 s together, and the optimiser step waited 4-251 s by itself. So one call is right
+and a little quicker at most; the slowness is mostly the free queue's load tonight. One call is used from here on.
+Saves stay at every 5 updates: a save took 100 s (median, up to 151) in the calm part of the run, so saving every update would cost 6 hours or more
+to protect against about one lost hour per restart.
+
+### Long run, milestone 125 (1 Jan 09:50 UTC): a tie with update 100
+159 of 160 painted, mean 3,725 tokens. Share of pairs won (95% range), DeepSeek 160 pairs, Kimi 80 pairs:
+- over untrained: DeepSeek 89.7% (84.1-94.7), Kimi 89.4% (81.9-96.3)
+- over update 100: DeepSeek 52.8% (44.7-61.3), Kimi 48.1% (36.2-60.0)
+
+Neither better nor clearly worse, so by the rule the run goes on to update 150, which decides. 25 updates with double the paintings have not
+shown a gain yet; painting rate and length are steadier (96-100%, 3,400-4,500 tokens).
+By eye: avocado and hot spring better; spider nearly lost in red on purple, ballerina pale, subjects somewhat smaller.
+
+### Long run, milestone 150 (1 Jan 15:22 UTC): stopped by the rule; update 100 stays the best
+158 of 160 painted, mean 4,928 tokens. Share of pairs won (95% range), 160 pairs each against update 100:
+- over untrained: DeepSeek 93.1% (88.1-97.5), Kimi 90.0% (83.8-96.3, 80 pairs; update 100 had 95.0%)
+- over update 100: DeepSeek 62.8% (53.4-71.9), Kimi 49.4% (40.0-58.8)
+
+The training judge sees a clear gain, the outside examiner none. Kimi has been flat since update 100, over 50 updates of 128 tries: the
+likely reading is that the model now learns DeepSeek's taste and not better painting. The handoff's rule for a flat examiner (about 60
+updates) points the same way: stop or change the judge.
+By eye: darker and more purple (music box, spider, camera, starfish, turtle), ballerina pale; kingfisher, fig and sink about as good.
+Stopped with SIGTERM during update 152, session closed, books unchanged at $0.002784. Last save: update 150. Lasting models at $0:
+inkling2-watercolor-v2-u050, -u100, -u150.
+Proposed: a blind vote by the owner, update 100 against 150, to pick the version and to see which judge shares the owner's eye.
+
+Correction (1 Jan 17:40 UTC): "darker" above was my eye on 20 pictures and does not hold. Over all painted dev tries the mean brightness is
+191, 198, 194, 195, 192 (updates 50, 75, 100, 125, 150); 150 against 100: -0.7 +- 3.3, darker in 20 of 40 requests.
+The vote proposed above is not built here: the other session (branch claude/gracious-pasteur-ox6lzu) reports the owner agreed there to a
+blind vote on updates 50, 75, 100 and 150, and is building it. Its notes of 1 January (results_v2/check_1jan on that branch) also say that
+DeepSeek and Kimi agree with the owner's round-three votes only 59% and 55% of the time (56 pairs).
+
 
 ## 1 January 2027: the owner's blind vote on the long run (round four)
 

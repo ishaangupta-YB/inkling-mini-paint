@@ -1,0 +1,10 @@
+books before: {'dollars': 0.002784, 'deployments': 0, 'deployed_models': 0, 'open': []}
+Free tier run: lower rate limits and slower than paid; it can wait behind paid work. Use training_tier='paid' for a faster run.
+free run open: accounts/me/trainingSessions/ts-1b4c2fa477b448c3b40d1f399d8cb107
+64 tries in 142 s
+apart {'calls': 16, 'loss': -7384.8032, 'grad_norm_pre_norm': 4268.7836080584675, 'grad_norm': 0.01592170260846615, 'secs': 433, 'step secs': 251}
+together {'calls': 1, 'loss': -7381.7969, 'grad_norm_pre_norm': 4256.200835170224, 'grad_norm': 0.015874771401286125, 'secs': 233, 'step secs': 217}
+apart {'calls': 16, 'loss': -7381.8577, 'grad_norm_pre_norm': 4256.330678040162, 'grad_norm': 0.015875255689024925, 'secs': 319, 'step secs': 4}
+together {'calls': 1, 'loss': -7378.0156, 'grad_norm_pre_norm': 4254.404009608552, 'grad_norm': 0.015868069604039192, 'secs': 309, 'step secs': 190}
+free run closed
+books after: {'dollars': 0.002784, 'deployments': 0, 'deployed_models': 0, 'open': []}

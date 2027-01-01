@@ -171,3 +171,10 @@ Correction (1 Jan 17:40 UTC): "darker" above was my eye on 20 pictures and does 
 The vote proposed above is not built here: the other session (branch claude/gracious-pasteur-ox6lzu) reports the owner agreed there to a
 blind vote on updates 50, 75, 100 and 150, and is building it. Its notes of 1 January (results_v2/check_1jan on that branch) also say that
 DeepSeek and Kimi agree with the owner's round-three votes only 59% and 55% of the time (56 pairs).
+
+### This session's part ends (1 Jan 20:00 UTC)
+The other session passes on the owner's word: no more training now, go on with what is left. It also reports the owner's blind vote, 240 votes,
+share of wins: update 50 62.5%, 100 47.9%, 150 47.1%, 75 42.5%; update 50 is the version to use (its files are on its own branch).
+So both judges led this run astray after update 50: they had 100 level or ahead and 150 ahead (DeepSeek), the owner's eye has 50 first.
+It does the merge, main, Hugging Face, the final test and the report. Nothing runs here; the 4-hourly check is off; the test split was not
+opened. results_v2/long/tries-not-counted.jsonl.gz holds the tries of updates that never counted (stopped run, restart, after 150).

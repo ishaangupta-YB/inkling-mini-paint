@@ -1,8 +1,8 @@
 {
  "2026-12": {
   "deepseek-v4p1-flash-1214": {
-   "calls": 69498,
-   "dollars": 4.30798231,
+   "calls": 69700,
+   "dollars": 4.31998246,
    "guessed_dollars": 0.0
   },
   "earlier session (its own estimate)": {
@@ -29,6 +29,13 @@
    "calls": 45,
    "dollars": 0.0,
    "guessed_dollars": 4.688576
+  }
+ },
+ "2027-01": {
+  "deepseek-v4p1-flash-1214": {
+   "calls": 82,
+   "dollars": 0.00483701,
+   "guessed_dollars": 0.0
   }
  }
 }

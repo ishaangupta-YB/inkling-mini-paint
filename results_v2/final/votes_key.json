@@ -1,0 +1,2082 @@
+{
+"q001": {
+"request": "test-6d241846",
+"ask": "Paint a large submarine rising close in the foreground, its hull dark and wet, with a second smaller submarine far away on the horizon beneath a pale sky.",
+"against": "kimi",
+"L": {
+"who": "ours",
+"png": "f58e6e85d22233cf.png"
+},
+"R": {
+"who": "kimi",
+"png": "f6cc74fdc2d512a1.png"
+}
+},
+"q002": {
+"request": "test-17d2d49b",
+"ask": "Paint a silver harmonica seen from the front, showing its row of holes, with dry-brush texture on the metal.",
+"against": "minimax",
+"L": {
+"who": "minimax",
+"png": "523010cd6e794564.png"
+},
+"R": {
+"who": "ours",
+"png": "4cfefe059f2236e8.png"
+}
+},
+"q003": {
+"request": "test-44f5d9f5",
+"ask": "Paint exactly three lemurs with soft ink outlines.",
+"against": "untrained",
+"L": {
+"who": "ours",
+"png": "5f07fff9de4cc359.png"
+},
+"R": {
+"who": "untrained",
+"png": "7e1a69f7a6a025b5.png"
+}
+},
+"q004": {
+"request": "test-86d49be5",
+"ask": "Paint dumplings resting sleepily in soft grey rain.",
+"against": "untrained",
+"L": {
+"who": "ours",
+"png": "610f9923f22d9567.png"
+},
+"R": {
+"who": "untrained",
+"png": "326ad046ba521025.png"
+}
+},
+"q005": {
+"request": "test-5eadb226",
+"ask": "Paint a gnome standing beside a small fountain, water spilling into the basin at his feet.",
+"against": "untrained",
+"L": {
+"who": "ours",
+"png": "600db6028f260fa6.png"
+},
+"R": {
+"who": "untrained",
+"png": "db35b613187e5eab.png"
+}
+},
+"q006": {
+"request": "test-239e8ab8",
+"ask": "Paint a dark brown stag beetle off-centre, its big antler jaws clear, using wet-on-wet washes.",
+"against": "untrained",
+"L": {
+"who": "ours",
+"png": "eff07e65ede3a048.png"
+},
+"R": {
+"who": "untrained",
+"png": "ccc0d084531e8f19.png"
+}
+},
+"q007": {
+"request": "test-8bf11ad7",
+"ask": "Paint a white apron hanging on a hook in a kitchen, with soft wet-on-wet washes blending the wall colors behind it.",
+"against": "untrained",
+"L": {
+"who": "untrained",
+"png": "99ef792f5c8d1464.png"
+},
+"R": {
+"who": "ours",
+"png": "12b706c1a6dfbaa7.png"
+}
+},
+"q008": {
+"request": "test-1e60e59e",
+"ask": "Paint an old iron resting on a wooden table.",
+"against": "untrained",
+"L": {
+"who": "untrained",
+"png": "c61bc03a6d97ff67.png"
+},
+"R": {
+"who": "ours",
+"png": "c4f88d2102c9c2d4.png"
+}
+},
+"q009": {
+"request": "test-2a22461c",
+"ask": "Paint a glass salt shaker standing on a large flat rock at the shore, with waves and gray cliffs behind it and wet sand around the base.",
+"against": "minimax",
+"L": {
+"who": "ours",
+"png": "148da808fd15bf61.png"
+},
+"R": {
+"who": "minimax",
+"png": "3fea97aaf2be683e.png"
+}
+},
+"q010": {
+"request": "test-06965f35",
+"ask": "Paint exactly three ants with soft ink outlines around each one.",
+"against": "untrained",
+"L": {
+"who": "ours",
+"png": "a97a33f82faa68d9.png"
+},
+"R": {
+"who": "untrained",
+"png": "5da006cbf4853c58.png"
+}
+},
+"q011": {
+"request": "test-e145c9b0",
+"ask": "Paint a stingray in a tide pool with pale, delicate washes",
+"against": "untrained",
+"L": {
+"who": "untrained",
+"png": "ce776005d942c3e5.png"
+},
+"R": {
+"who": "ours",
+"png": "59e25804282b43a5.png"
+}
+},
+"q012": {
+"request": "test-ec96cb08",
+"ask": "Paint a tall yellow giraffe filling most of the sheet, showing its long neck and brown spots.",
+"against": "untrained",
+"L": {
+"who": "untrained",
+"png": "ff6d75f0ff7fc352.png"
+},
+"R": {
+"who": "ours",
+"png": "6f1d617ec49a052a.png"
+}
+},
+"q013": {
+"request": "test-63db3ef8",
+"ask": "Paint a pinwheel leaning on a fountain.",
+"against": "minimax",
+"L": {
+"who": "ours",
+"png": "b4f2ad3f28f4c053.png"
+},
+"R": {
+"who": "minimax",
+"png": "3a1d92af3f9cd7b4.png"
+}
+},
+"q014": {
+"request": "test-2a22461c",
+"ask": "Paint a glass salt shaker standing on a large flat rock at the shore, with waves and gray cliffs behind it and wet sand around the base.",
+"against": "untrained",
+"L": {
+"who": "untrained",
+"png": "1c0dfcdaa2b7f59b.png"
+},
+"R": {
+"who": "ours",
+"png": "148da808fd15bf61.png"
+}
+},
+"q015": {
+"request": "test-5925c546",
+"ask": "Paint a fern seen from the side, green with curled young fronds at the tip, using a limited palette of two colours, green and yellow.",
+"against": "kimi",
+"L": {
+"who": "ours",
+"png": "fdb5d36ef1129f61.png"
+},
+"R": {
+"who": "kimi",
+"png": "f3e107917c54c86c.png"
+}
+},
+"q016": {
+"request": "test-45685428",
+"ask": "Paint an astronaut on the left with empty space on the right, using only blue and orange.",
+"against": "untrained",
+"L": {
+"who": "untrained",
+"png": "5c2ce41b871b1d8c.png"
+},
+"R": {
+"who": "ours",
+"png": "aa07f2e8721485cd.png"
+}
+},
+"q017": {
+"request": "test-3ca7d353",
+"ask": "Paint a poppy in a vase in a kitchen.",
+"against": "untrained",
+"L": {
+"who": "ours",
+"png": "07dc493ad5d343b7.png"
+},
+"R": {
+"who": "untrained",
+"png": "aaa5713aba3529d2.png"
+}
+},
+"q018": {
+"request": "test-1813228b",
+"ask": "Paint a teapot on a beach with dry-brush texture",
+"against": "minimax",
+"L": {
+"who": "minimax",
+"png": "30e6801f2946d18c.png"
+},
+"R": {
+"who": "ours",
+"png": "2ad4cdc9acc2a34a.png"
+}
+},
+"q019": {
+"request": "test-7a66c5b0",
+"ask": "Paint a windswept bathtub in deep, saturated blues under a stormy sky.",
+"against": "kimi",
+"L": {
+"who": "kimi",
+"png": "a9a9b9389427668d.png"
+},
+"R": {
+"who": "ours",
+"png": "112f5785842ad390.png"
+}
+},
+"q020": {
+"request": "test-754433b5",
+"ask": "Paint a jellyfish with a path leading to it.",
+"against": "untrained",
+"L": {
+"who": "untrained",
+"png": "5396f086411be90b.png"
+},
+"R": {
+"who": "ours",
+"png": "b8049eaee0c083ff.png"
+}
+},
+"q021": {
+"request": "test-7fb26ab2",
+"ask": "Paint a glass of lemonade standing on a flat stone at the edge of a river bank, with the water flowing behind it and grass and small pebbles around the stone.",
+"against": "kimi",
+"L": {
+"who": "kimi",
+"png": "e4c945f54079654c.png"
+},
+"R": {
+"who": "ours",
+"png": "500870351bdeacce.png"
+}
+},
+"q022": {
+"request": "test-0c49c6c6",
+"ask": "Paint a raven perched on a large anchor leaning against a dock post, with crisp edges.",
+"against": "untrained",
+"L": {
+"who": "ours",
+"png": "da5fc24bcf3adbde.png"
+},
+"R": {
+"who": "untrained",
+"png": "b6802c83f801ee6d.png"
+}
+},
+"q023": {
+"request": "test-5925c546",
+"ask": "Paint a fern seen from the side, green with curled young fronds at the tip, using a limited palette of two colours, green and yellow.",
+"against": "minimax",
+"L": {
+"who": "ours",
+"png": "fdb5d36ef1129f61.png"
+},
+"R": {
+"who": "minimax",
+"png": "f86c8dcd09ac69b7.png"
+}
+},
+"q024": {
+"request": "test-b91c54e4",
+"ask": "Paint a rocket standing tall and proud under a bright golden sky.",
+"against": "untrained",
+"L": {
+"who": "ours",
+"png": "34d8ec2a85880e42.png"
+},
+"R": {
+"who": "untrained",
+"png": "a3972d7ae2419311.png"
+}
+},
+"q025": {
+"request": "test-99bfbc9c",
+"ask": "Paint a magpie perched in a workshop, with soft ink outlines.",
+"against": "untrained",
+"L": {
+"who": "ours",
+"png": "3c7379dd537401dd.png"
+},
+"R": {
+"who": "untrained",
+"png": "46d7afeb15bbcfbe.png"
+}
+},
+"q026": {
+"request": "test-e65a0eb5",
+"ask": "Paint a hedgehog curled on a folded cloth, using pale, delicate washes for the soft background.",
+"against": "untrained",
+"L": {
+"who": "untrained",
+"png": "1f569802377e98da.png"
+},
+"R": {
+"who": "ours",
+"png": "f20896089c47a31f.png"
+}
+},
+"q027": {
+"request": "test-05f91fac",
+"ask": "Paint a wooden cutting board resting on a folded cloth.",
+"against": "kimi",
+"L": {
+"who": "kimi",
+"png": "ab8a4b6240ad8f7c.png"
+},
+"R": {
+"who": "ours",
+"png": "32244fa62103e9a5.png"
+}
+},
+"q028": {
+"request": "test-895e9c00",
+"ask": "Paint a single acorn resting on a wooden market stall among scattered autumn leaves.",
+"against": "untrained",
+"L": {
+"who": "ours",
+"png": "6eea59c8b65943c9.png"
+},
+"R": {
+"who": "untrained",
+"png": "b3e12c05b16f78c9.png"
+}
+},
+"q029": {
+"request": "test-dac61989",
+"ask": "Paint a small campfire burning in the middle of a wooden workshop, sparks rising toward the rafters.",
+"against": "untrained",
+"L": {
+"who": "ours",
+"png": "00337f56e12ebc19.png"
+},
+"R": {
+"who": "untrained",
+"png": "d9714583120e8318.png"
+}
+},
+"q030": {
+"request": "test-83f44bf7",
+"ask": "Paint a red accordion off-centre, its bellows folded, crisp edges.",
+"against": "kimi",
+"L": {
+"who": "ours",
+"png": "8d712f884dd5d85c.png"
+},
+"R": {
+"who": "kimi",
+"png": "cbdfdaf9c8f239b1.png"
+}
+},
+"q031": {
+"request": "test-6d241846",
+"ask": "Paint a large submarine rising close in the foreground, its hull dark and wet, with a second smaller submarine far away on the horizon beneath a pale sky.",
+"against": "untrained",
+"L": {
+"who": "untrained",
+"png": "4ffbd3427db61cf1.png"
+},
+"R": {
+"who": "ours",
+"png": "f58e6e85d22233cf.png"
+}
+},
+"q032": {
+"request": "test-ac3b5e0d",
+"ask": "Paint a moss-covered log lying on the ground with an owl perched on top facing forward.",
+"against": "untrained",
+"L": {
+"who": "ours",
+"png": "543c615f5ae1c67e.png"
+},
+"R": {
+"who": "untrained",
+"png": "69445f5803fe8876.png"
+}
+},
+"q033": {
+"request": "test-bd5ae898",
+"ask": "Paint coral in warm orange-pink at a three-quarter angle, showing its branching arms and bumpy texture.",
+"against": "untrained",
+"L": {
+"who": "ours",
+"png": "7e2e598f26a228b4.png"
+},
+"R": {
+"who": "untrained",
+"png": "54492518066795fc.png"
+}
+},
+"q034": {
+"request": "test-5fcdeb78",
+"ask": "Paint an armadillo standing in front of a canyon.",
+"against": "minimax",
+"L": {
+"who": "ours",
+"png": "50746c42df91c0d4.png"
+},
+"R": {
+"who": "minimax",
+"png": "0f565f2b1a98dd8a.png"
+}
+},
+"q035": {
+"request": "test-3cb202a6",
+"ask": "Paint a skier standing on a snowy slope.",
+"against": "minimax",
+"L": {
+"who": "ours",
+"png": "aa4df8b01156622d.png"
+},
+"R": {
+"who": "minimax",
+"png": "0ec91f0a2bb08688.png"
+}
+},
+"q036": {
+"request": "test-5c167479",
+"ask": "Paint a purple iris flower from the side, showing its drooping petal, with loose brushwork.",
+"against": "kimi",
+"L": {
+"who": "ours",
+"png": "37f9a1874259f9ff.png"
+},
+"R": {
+"who": "kimi",
+"png": "72410fdc83b7f28f.png"
+}
+},
+"q037": {
+"request": "test-8415ae6f",
+"ask": "Paint a pale ghost floating between the fruit stalls of an empty night market.",
+"against": "kimi",
+"L": {
+"who": "kimi",
+"png": "5ad7902f6e6eea0d.png"
+},
+"R": {
+"who": "ours",
+"png": "bd356281996a2e83.png"
+}
+},
+"q038": {
+"request": "test-811b0e5c",
+"ask": "Paint a pair of red cherries at a three-quarter angle, stems and highlights telling, in pale, delicate washes.",
+"against": "kimi",
+"L": {
+"who": "ours",
+"png": "ff83cdd70e6e4fc1.png"
+},
+"R": {
+"who": "kimi",
+"png": "ee009292b58c7980.png"
+}
+},
+"q039": {
+"request": "test-629f9c92",
+"ask": "Paint a metal whisk resting against a ripe papaya, cut open to show its black seeds, both on a plain surface. Use a limited palette of orange and grey only.",
+"against": "minimax",
+"L": {
+"who": "ours",
+"png": "811f7201c9f7e84f.png"
+},
+"R": {
+"who": "minimax",
+"png": "1497c5fe5b96deca.png"
+}
+},
+"q040": {
+"request": "test-87bf87db",
+"ask": "Paint a leather belt coiled on a wooden table in a quiet market stall, using pale, delicate washes for the soft morning light falling across the scene.",
+"against": "kimi",
+"L": {
+"who": "ours",
+"png": "7a23582e17f1e9de.png"
+},
+"R": {
+"who": "kimi",
+"png": "e414bc815a303aab.png"
+}
+},
+"q041": {
+"request": "test-629f9c92",
+"ask": "Paint a metal whisk resting against a ripe papaya, cut open to show its black seeds, both on a plain surface. Use a limited palette of orange and grey only.",
+"against": "kimi",
+"L": {
+"who": "ours",
+"png": "811f7201c9f7e84f.png"
+},
+"R": {
+"who": "kimi",
+"png": "7d54850a3240f8c8.png"
+}
+},
+"q042": {
+"request": "test-754433b5",
+"ask": "Paint a jellyfish with a path leading to it.",
+"against": "kimi",
+"L": {
+"who": "kimi",
+"png": "444a20141c005337.png"
+},
+"R": {
+"who": "ours",
+"png": "b8049eaee0c083ff.png"
+}
+},
+"q043": {
+"request": "test-7fba918f",
+"ask": "Paint a desert dune with a small campfire near its base, glowing warm against the sand.",
+"against": "kimi",
+"L": {
+"who": "kimi",
+"png": "e1ae88a51d071ce4.png"
+},
+"R": {
+"who": "ours",
+"png": "bd1c3e7856d4da47.png"
+}
+},
+"q044": {
+"request": "test-87bf87db",
+"ask": "Paint a leather belt coiled on a wooden table in a quiet market stall, using pale, delicate washes for the soft morning light falling across the scene.",
+"against": "untrained",
+"L": {
+"who": "untrained",
+"png": "bbf600d26d36a0d8.png"
+},
+"R": {
+"who": "ours",
+"png": "7a23582e17f1e9de.png"
+}
+},
+"q045": {
+"request": "test-92b0a248",
+"ask": "Paint a light brown rolling pin seen from the side, with its two sturdy wooden handles.",
+"against": "untrained",
+"L": {
+"who": "ours",
+"png": "24280f32398ec1b7.png"
+},
+"R": {
+"who": "untrained",
+"png": "6a79b762a8df23f8.png"
+}
+},
+"q046": {
+"request": "test-a1ed08f2",
+"ask": "Paint a white pelican seen from the side, standing still. Show its long orange beak with the large pouch underneath, its black wing tips, and one webbed foot on pale sand.",
+"against": "untrained",
+"L": {
+"who": "untrained",
+"png": "86ffb08e07b2581b.png"
+},
+"R": {
+"who": "ours",
+"png": "7fd7238d59f43e45.png"
+}
+},
+"q047": {
+"request": "test-53f189be",
+"ask": "Paint a yellow banana from slightly above, brown tip showing, in layered glazes.",
+"against": "kimi",
+"L": {
+"who": "ours",
+"png": "16b9867710ff2c91.png"
+},
+"R": {
+"who": "kimi",
+"png": "d8e2d58b8b7a5c90.png"
+}
+},
+"q048": {
+"request": "test-895e9c00",
+"ask": "Paint a single acorn resting on a wooden market stall among scattered autumn leaves.",
+"against": "kimi",
+"L": {
+"who": "kimi",
+"png": "22e94f3d34f2ced4.png"
+},
+"R": {
+"who": "ours",
+"png": "6eea59c8b65943c9.png"
+}
+},
+"q049": {
+"request": "test-0c49c6c6",
+"ask": "Paint a raven perched on a large anchor leaning against a dock post, with crisp edges.",
+"against": "kimi",
+"L": {
+"who": "ours",
+"png": "da5fc24bcf3adbde.png"
+},
+"R": {
+"who": "kimi",
+"png": "9565bece2cb174d8.png"
+}
+},
+"q050": {
+"request": "test-53f189be",
+"ask": "Paint a yellow banana from slightly above, brown tip showing, in layered glazes.",
+"against": "minimax",
+"L": {
+"who": "minimax",
+"png": "43333557afa1f0db.png"
+},
+"R": {
+"who": "ours",
+"png": "16b9867710ff2c91.png"
+}
+},
+"q051": {
+"request": "test-86d49be5",
+"ask": "Paint dumplings resting sleepily in soft grey rain.",
+"against": "kimi",
+"L": {
+"who": "ours",
+"png": "610f9923f22d9567.png"
+},
+"R": {
+"who": "kimi",
+"png": "f3783103f7c6313f.png"
+}
+},
+"q052": {
+"request": "test-c2ed891c",
+"ask": "Paint a gold ring resting around the stem of an iris flower, loose brushwork, soft petals behind.",
+"against": "untrained",
+"L": {
+"who": "untrained",
+"png": "7d36e0ab89136cf0.png"
+},
+"R": {
+"who": "ours",
+"png": "2bb075c013dca27f.png"
+}
+},
+"q053": {
+"request": "test-e07ab24a",
+"ask": "Paint a knight in armour standing beside a pond, his reflection in the water.",
+"against": "untrained",
+"L": {
+"who": "untrained",
+"png": "54a0108c6a6a6946.png"
+},
+"R": {
+"who": "ours",
+"png": "ab318aa9f1b2951c.png"
+}
+},
+"q054": {
+"request": "test-da96f1b4",
+"ask": "Paint sleepy scales in soft grey morning light.",
+"against": "untrained",
+"L": {
+"who": "ours",
+"png": "5dd1a5a3298d9060.png"
+},
+"R": {
+"who": "untrained",
+"png": "1b48a6962244148d.png"
+}
+},
+"q055": {
+"request": "test-c87db09c",
+"ask": "Paint a red fox seen from the side, with a white-tipped bushy tail.",
+"against": "untrained",
+"L": {
+"who": "ours",
+"png": "aa410fb290960769.png"
+},
+"R": {
+"who": "untrained",
+"png": "ead7487be459edef.png"
+}
+},
+"q056": {
+"request": "test-08e091b2",
+"ask": "Paint a sea urchin resting on a wooden shelf beside a small window, its dark spines catching the soft morning light.",
+"against": "minimax",
+"L": {
+"who": "ours",
+"png": "4b4b33ffe909361a.png"
+},
+"R": {
+"who": "minimax",
+"png": "41a6b7bb804e70f8.png"
+}
+},
+"q057": {
+"request": "test-5eadb226",
+"ask": "Paint a gnome standing beside a small fountain, water spilling into the basin at his feet.",
+"against": "kimi",
+"L": {
+"who": "kimi",
+"png": "58f785325850da75.png"
+},
+"R": {
+"who": "ours",
+"png": "600db6028f260fa6.png"
+}
+},
+"q058": {
+"request": "test-f5f2d696",
+"ask": "Paint an old man reading a book while sitting on a quiet beach at sunset.",
+"against": "untrained",
+"L": {
+"who": "untrained",
+"png": "8ea9ec64fe172ffb.png"
+},
+"R": {
+"who": "ours",
+"png": "131aa858a948fcf1.png"
+}
+},
+"q059": {
+"request": "test-d9afddff",
+"ask": "Paint a ferret curled up asleep on a wooden shelf next to a small potted plant.",
+"against": "untrained",
+"L": {
+"who": "ours",
+"png": "043b546ba0075a15.png"
+},
+"R": {
+"who": "untrained",
+"png": "9881d4bbad694683.png"
+}
+},
+"q060": {
+"request": "test-4582a1e2",
+"ask": "Paint a barn owl perched on a grassy hill.",
+"against": "untrained",
+"L": {
+"who": "ours",
+"png": "ebff514d1253d5d8.png"
+},
+"R": {
+"who": "untrained",
+"png": "308d75c477c15345.png"
+}
+},
+"q061": {
+"request": "test-01b1825a",
+"ask": "Paint a greenhouse under a stormy sky with dark clouds.",
+"against": "minimax",
+"L": {
+"who": "ours",
+"png": "40914397e4f0c5fc.png"
+},
+"R": {
+"who": "minimax",
+"png": "48dd53c31c9cd40d.png"
+}
+},
+"q062": {
+"request": "test-63db3ef8",
+"ask": "Paint a pinwheel leaning on a fountain.",
+"against": "untrained",
+"L": {
+"who": "ours",
+"png": "b4f2ad3f28f4c053.png"
+},
+"R": {
+"who": "untrained",
+"png": "c7eb65477369a30a.png"
+}
+},
+"q063": {
+"request": "test-17d2d49b",
+"ask": "Paint a silver harmonica seen from the front, showing its row of holes, with dry-brush texture on the metal.",
+"against": "untrained",
+"L": {
+"who": "untrained",
+"png": "72cd378822a6f9ad.png"
+},
+"R": {
+"who": "ours",
+"png": "4cfefe059f2236e8.png"
+}
+},
+"q064": {
+"request": "test-32ffb2e6",
+"ask": "Paint a mango leaning on a pair of cherries, with crisp edges and soft shadows.",
+"against": "untrained",
+"L": {
+"who": "untrained",
+"png": "3c2aa77473ee723b.png"
+},
+"R": {
+"who": "ours",
+"png": "441795ec414a3156.png"
+}
+},
+"q065": {
+"request": "test-0b029798",
+"ask": "Paint a red toaster alone, off-centre, with its chrome lever half raised.",
+"against": "minimax",
+"L": {
+"who": "minimax",
+"png": "0d70f3c5f252ba5e.png"
+},
+"R": {
+"who": "ours",
+"png": "27f25ccc459d10a1.png"
+}
+},
+"q066": {
+"request": "test-d3cee8c6",
+"ask": "Paint a tin soldier in low winter sun, using dry-brush texture.",
+"against": "untrained",
+"L": {
+"who": "untrained",
+"png": "6ca3c39ef8c54e58.png"
+},
+"R": {
+"who": "ours",
+"png": "aad37c30836dcab7.png"
+}
+},
+"q067": {
+"request": "test-5925c546",
+"ask": "Paint a fern seen from the side, green with curled young fronds at the tip, using a limited palette of two colours, green and yellow.",
+"against": "untrained",
+"L": {
+"who": "ours",
+"png": "fdb5d36ef1129f61.png"
+},
+"R": {
+"who": "untrained",
+"png": "8237b1389a4a7edc.png"
+}
+},
+"q068": {
+"request": "test-32ffb2e6",
+"ask": "Paint a mango leaning on a pair of cherries, with crisp edges and soft shadows.",
+"against": "kimi",
+"L": {
+"who": "kimi",
+"png": "8ae8b2c89c62c8f8.png"
+},
+"R": {
+"who": "ours",
+"png": "441795ec414a3156.png"
+}
+},
+"q069": {
+"request": "test-950b1789",
+"ask": "Paint a single lychee seen from slightly above, its rough bumpy skin in pinkish red, with a small brown stem and the seam splitting to show the white flesh inside.",
+"against": "kimi",
+"L": {
+"who": "kimi",
+"png": "b4867be860dcc331.png"
+},
+"R": {
+"who": "ours",
+"png": "c10b984a3c902346.png"
+}
+},
+"q070": {
+"request": "test-5fcdeb78",
+"ask": "Paint an armadillo standing in front of a canyon.",
+"against": "kimi",
+"L": {
+"who": "ours",
+"png": "50746c42df91c0d4.png"
+},
+"R": {
+"who": "kimi",
+"png": "2f22145d7ab19724.png"
+}
+},
+"q071": {
+"request": "test-391a3920",
+"ask": "Paint a tall wooden ladder standing in a meadow, leaning gently as if reaching toward the sky, with tall grass and wildflowers growing around its base.",
+"against": "kimi",
+"L": {
+"who": "kimi",
+"png": "0a7acd75e0812225.png"
+},
+"R": {
+"who": "ours",
+"png": "dd700b800a137d1a.png"
+}
+},
+"q072": {
+"request": "test-17d2d49b",
+"ask": "Paint a silver harmonica seen from the front, showing its row of holes, with dry-brush texture on the metal.",
+"against": "kimi",
+"L": {
+"who": "kimi",
+"png": "7b0877ce098a2aca.png"
+},
+"R": {
+"who": "ours",
+"png": "4cfefe059f2236e8.png"
+}
+},
+"q073": {
+"request": "test-006fb213",
+"ask": "Paint a brown beaver, whole, alone with lots of white paper around it, its flat tail and crisp edges visible.",
+"against": "kimi",
+"L": {
+"who": "kimi",
+"png": "c020eab74351ec37.png"
+},
+"R": {
+"who": "ours",
+"png": "879997c776ccbbb7.png"
+}
+},
+"q074": {
+"request": "test-2d55a9d7",
+"ask": "Paint a pink sushi roll at a three-quarter angle, white rice showing, in pink and white.",
+"against": "untrained",
+"L": {
+"who": "untrained",
+"png": "62fe2a2af84aaa58.png"
+},
+"R": {
+"who": "ours",
+"png": "be6a418aeab53d77.png"
+}
+},
+"q075": {
+"request": "test-1bfdf9f7",
+"ask": "Paint a black piano standing alone on a cobbled street at dusk.",
+"against": "kimi",
+"L": {
+"who": "ours",
+"png": "9f994333db60494b.png"
+},
+"R": {
+"who": "kimi",
+"png": "1db5307de428fd7c.png"
+}
+},
+"q076": {
+"request": "test-055d4bbb",
+"ask": "Paint a sloth hanging next to a strawberry, its arm curled around the fruit.",
+"against": "minimax",
+"L": {
+"who": "ours",
+"png": "36c629b4509a5687.png"
+},
+"R": {
+"who": "minimax",
+"png": "583378135b3ee0f2.png"
+}
+},
+"q077": {
+"request": "test-5edd5abb",
+"ask": "Paint a xylophone under grey rain, looking drooped and sad.",
+"against": "minimax",
+"L": {
+"who": "minimax",
+"png": "67d32c6880271fef.png"
+},
+"R": {
+"who": "ours",
+"png": "756440a6a7ea82e8.png"
+}
+},
+"q078": {
+"request": "test-4582a1e2",
+"ask": "Paint a barn owl perched on a grassy hill.",
+"against": "minimax",
+"L": {
+"who": "minimax",
+"png": "4aa1c50bfca86cc7.png"
+},
+"R": {
+"who": "ours",
+"png": "ebff514d1253d5d8.png"
+}
+},
+"q079": {
+"request": "test-53f189be",
+"ask": "Paint a yellow banana from slightly above, brown tip showing, in layered glazes.",
+"against": "untrained",
+"L": {
+"who": "untrained",
+"png": "4c73dad5c2cfad7e.png"
+},
+"R": {
+"who": "ours",
+"png": "16b9867710ff2c91.png"
+}
+},
+"q080": {
+"request": "test-7fb26ab2",
+"ask": "Paint a glass of lemonade standing on a flat stone at the edge of a river bank, with the water flowing behind it and grass and small pebbles around the stone.",
+"against": "untrained",
+"L": {
+"who": "untrained",
+"png": "c612af665ffa3547.png"
+},
+"R": {
+"who": "ours",
+"png": "500870351bdeacce.png"
+}
+},
+"q081": {
+"request": "test-7087b3e2",
+"ask": "Paint reeds seen from the side, tall and green with dark brown seed heads nodding at the tips, their thin stems swaying in a quiet marsh.",
+"against": "kimi",
+"L": {
+"who": "ours",
+"png": "7fca027c437c7fcc.png"
+},
+"R": {
+"who": "kimi",
+"png": "b3f93bd31d6f726e.png"
+}
+},
+"q082": {
+"request": "test-099de106",
+"ask": "Paint a ferret sniffing a papaya in deep saturated colour",
+"against": "kimi",
+"L": {
+"who": "kimi",
+"png": "a15d37ee5e5d5318.png"
+},
+"R": {
+"who": "ours",
+"png": "3dbe3abf98480a52.png"
+}
+},
+"q083": {
+"request": "test-950b1789",
+"ask": "Paint a single lychee seen from slightly above, its rough bumpy skin in pinkish red, with a small brown stem and the seam splitting to show the white flesh inside.",
+"against": "untrained",
+"L": {
+"who": "untrained",
+"png": "a3bda1fea2c056ee.png"
+},
+"R": {
+"who": "ours",
+"png": "c10b984a3c902346.png"
+}
+},
+"q084": {
+"request": "test-7b86b853",
+"ask": "Paint a pomegranate close up, its skin a deep red with a split crown on top and a small crack showing the pale seeds inside.",
+"against": "untrained",
+"L": {
+"who": "untrained",
+"png": "8d7aa13d62fa2d4c.png"
+},
+"R": {
+"who": "ours",
+"png": "0e210c659082dfce.png"
+}
+},
+"q085": {
+"request": "test-5edd5abb",
+"ask": "Paint a xylophone under grey rain, looking drooped and sad.",
+"against": "kimi",
+"L": {
+"who": "kimi",
+"png": "14a18a210f59f0e3.png"
+},
+"R": {
+"who": "ours",
+"png": "756440a6a7ea82e8.png"
+}
+},
+"q086": {
+"request": "test-ae7d5495",
+"ask": "Paint a red fire truck parked in front of a desert dune, its warm orange sky built with layered glazes of rose and amber, soft shadows pooling on the sand beneath the wheels.",
+"against": "untrained",
+"L": {
+"who": "ours",
+"png": "4e6a8860d9eb590b.png"
+},
+"R": {
+"who": "untrained",
+"png": "c73c8ba9101e4815.png"
+}
+},
+"q087": {
+"request": "test-7b86b853",
+"ask": "Paint a pomegranate close up, its skin a deep red with a split crown on top and a small crack showing the pale seeds inside.",
+"against": "kimi",
+"L": {
+"who": "kimi",
+"png": "bcb0544a0f5837b5.png"
+},
+"R": {
+"who": "ours",
+"png": "0e210c659082dfce.png"
+}
+},
+"q088": {
+"request": "test-a156d4e2",
+"ask": "Paint a giraffe facing a canyon, layered glazes.",
+"against": "untrained",
+"L": {
+"who": "untrained",
+"png": "42a56840449ba767.png"
+},
+"R": {
+"who": "ours",
+"png": "9122ccfd61d76cce.png"
+}
+},
+"q089": {
+"request": "test-8bf11ad7",
+"ask": "Paint a white apron hanging on a hook in a kitchen, with soft wet-on-wet washes blending the wall colors behind it.",
+"against": "kimi",
+"L": {
+"who": "kimi",
+"png": "b89f6f0c9e532c1d.png"
+},
+"R": {
+"who": "ours",
+"png": "12b706c1a6dfbaa7.png"
+}
+},
+"q090": {
+"request": "test-0b029798",
+"ask": "Paint a red toaster alone, off-centre, with its chrome lever half raised.",
+"against": "untrained",
+"L": {
+"who": "ours",
+"png": "27f25ccc459d10a1.png"
+},
+"R": {
+"who": "untrained",
+"png": "15b469a40a66b245.png"
+}
+},
+"q091": {
+"request": "test-a9970b55",
+"ask": "Paint a black anvil seen from slightly above, its dark grey horn and worn steel face catching pale light on the flat top.",
+"against": "untrained",
+"L": {
+"who": "ours",
+"png": "ed01e5cbde4d7e1d.png"
+},
+"R": {
+"who": "untrained",
+"png": "e10a7c7d5cdb7aa9.png"
+}
+},
+"q092": {
+"request": "test-498c9713",
+"ask": "Paint a red tractor standing in a green meadow with tall grass and a blue sky.",
+"against": "minimax",
+"L": {
+"who": "ours",
+"png": "ad1b9dc1158aea20.png"
+},
+"R": {
+"who": "minimax",
+"png": "8fe48a0eafdb3e18.png"
+}
+},
+"q093": {
+"request": "test-3ca7d353",
+"ask": "Paint a poppy in a vase in a kitchen.",
+"against": "kimi",
+"L": {
+"who": "ours",
+"png": "07dc493ad5d343b7.png"
+},
+"R": {
+"who": "kimi",
+"png": "47d5392c528b72dd.png"
+}
+},
+"q094": {
+"request": "test-099de106",
+"ask": "Paint a ferret sniffing a papaya in deep saturated colour",
+"against": "untrained",
+"L": {
+"who": "ours",
+"png": "3dbe3abf98480a52.png"
+},
+"R": {
+"who": "untrained",
+"png": "a8f08131e9991890.png"
+}
+},
+"q095": {
+"request": "test-7fba918f",
+"ask": "Paint a desert dune with a small campfire near its base, glowing warm against the sand.",
+"against": "untrained",
+"L": {
+"who": "untrained",
+"png": "15bde5bb2f65cd63.png"
+},
+"R": {
+"who": "ours",
+"png": "bd1c3e7856d4da47.png"
+}
+},
+"q096": {
+"request": "test-08e091b2",
+"ask": "Paint a sea urchin resting on a wooden shelf beside a small window, its dark spines catching the soft morning light.",
+"against": "untrained",
+"L": {
+"who": "ours",
+"png": "4b4b33ffe909361a.png"
+},
+"R": {
+"who": "untrained",
+"png": "14d3b7728c9f0fdc.png"
+}
+},
+"q097": {
+"request": "test-3cb202a6",
+"ask": "Paint a skier standing on a snowy slope.",
+"against": "kimi",
+"L": {
+"who": "ours",
+"png": "aa4df8b01156622d.png"
+},
+"R": {
+"who": "kimi",
+"png": "9db4f7bde08cdc31.png"
+}
+},
+"q098": {
+"request": "test-3cb202a6",
+"ask": "Paint a skier standing on a snowy slope.",
+"against": "untrained",
+"L": {
+"who": "untrained",
+"png": "d521a2a16f0fae8c.png"
+},
+"R": {
+"who": "ours",
+"png": "aa4df8b01156622d.png"
+}
+},
+"q099": {
+"request": "test-1e60e59e",
+"ask": "Paint an old iron resting on a wooden table.",
+"against": "kimi",
+"L": {
+"who": "ours",
+"png": "c4f88d2102c9c2d4.png"
+},
+"R": {
+"who": "kimi",
+"png": "f46f9929772358b8.png"
+}
+},
+"q100": {
+"request": "test-45685428",
+"ask": "Paint an astronaut on the left with empty space on the right, using only blue and orange.",
+"against": "minimax",
+"L": {
+"who": "ours",
+"png": "aa07f2e8721485cd.png"
+},
+"R": {
+"who": "minimax",
+"png": "d529bd1b4089be33.png"
+}
+},
+"q101": {
+"request": "test-391a3920",
+"ask": "Paint a tall wooden ladder standing in a meadow, leaning gently as if reaching toward the sky, with tall grass and wildflowers growing around its base.",
+"against": "untrained",
+"L": {
+"who": "ours",
+"png": "dd700b800a137d1a.png"
+},
+"R": {
+"who": "untrained",
+"png": "f374533f1e566d9e.png"
+}
+},
+"q102": {
+"request": "test-b248c13a",
+"ask": "Paint a plate of spaghetti with soft ink outlines, noodles in the foreground, sauce in the middle, and a blurred distance.",
+"against": "untrained",
+"L": {
+"who": "ours",
+"png": "2b299dd3edd059e8.png"
+},
+"R": {
+"who": "untrained",
+"png": "0bff8533a331d980.png"
+}
+},
+"q103": {
+"request": "test-5c167479",
+"ask": "Paint a purple iris flower from the side, showing its drooping petal, with loose brushwork.",
+"against": "untrained",
+"L": {
+"who": "untrained",
+"png": "081807e626c9e04c.png"
+},
+"R": {
+"who": "ours",
+"png": "37f9a1874259f9ff.png"
+}
+},
+"q104": {
+"request": "test-58140a70",
+"ask": "Paint a cream scroll at a three-quarter angle, its curled end loose, with a red wax seal.",
+"against": "kimi",
+"L": {
+"who": "ours",
+"png": "ed8d17213cee0001.png"
+},
+"R": {
+"who": "kimi",
+"png": "f2ceb687cb1b82c8.png"
+}
+},
+"q105": {
+"request": "test-974b325d",
+"ask": "Paint exactly six brooms standing upright against a plain wall, their wooden handles and straw bristles visible, spaced evenly across the picture, with soft daylight falling on them.",
+"against": "kimi",
+"L": {
+"who": "kimi",
+"png": "c822e2ebc9b084f3.png"
+},
+"R": {
+"who": "ours",
+"png": "671734fb6e63b181.png"
+}
+},
+"q106": {
+"request": "test-d02ef888",
+"ask": "Paint a large owl close up in the foreground and a small owl far away in the distance.",
+"against": "untrained",
+"L": {
+"who": "ours",
+"png": "1305e59469a50fa6.png"
+},
+"R": {
+"who": "untrained",
+"png": "35dd7b4629fcf0d3.png"
+}
+},
+"q107": {
+"request": "test-5edd5abb",
+"ask": "Paint a xylophone under grey rain, looking drooped and sad.",
+"against": "untrained",
+"L": {
+"who": "ours",
+"png": "756440a6a7ea82e8.png"
+},
+"R": {
+"who": "untrained",
+"png": "54b329fb27089f11.png"
+}
+},
+"q108": {
+"request": "test-05f91fac",
+"ask": "Paint a wooden cutting board resting on a folded cloth.",
+"against": "untrained",
+"L": {
+"who": "ours",
+"png": "32244fa62103e9a5.png"
+},
+"R": {
+"who": "untrained",
+"png": "a2feb44a61217be1.png"
+}
+},
+"q109": {
+"request": "test-06965f35",
+"ask": "Paint exactly three ants with soft ink outlines around each one.",
+"against": "minimax",
+"L": {
+"who": "ours",
+"png": "a97a33f82faa68d9.png"
+},
+"R": {
+"who": "minimax",
+"png": "a2f3c4c71509d9e1.png"
+}
+},
+"q110": {
+"request": "test-83f44bf7",
+"ask": "Paint a red accordion off-centre, its bellows folded, crisp edges.",
+"against": "untrained",
+"L": {
+"who": "ours",
+"png": "8d712f884dd5d85c.png"
+},
+"R": {
+"who": "untrained",
+"png": "853c31baf77171fe.png"
+}
+},
+"q111": {
+"request": "test-391a3920",
+"ask": "Paint a tall wooden ladder standing in a meadow, leaning gently as if reaching toward the sky, with tall grass and wildflowers growing around its base.",
+"against": "minimax",
+"L": {
+"who": "ours",
+"png": "dd700b800a137d1a.png"
+},
+"R": {
+"who": "minimax",
+"png": "e0b154cd4ec38875.png"
+}
+},
+"q112": {
+"request": "test-06965f35",
+"ask": "Paint exactly three ants with soft ink outlines around each one.",
+"against": "kimi",
+"L": {
+"who": "kimi",
+"png": "261c54b041ce2cae.png"
+},
+"R": {
+"who": "ours",
+"png": "a97a33f82faa68d9.png"
+}
+},
+"q113": {
+"request": "test-376381a9",
+"ask": "Paint a green meadow from the front with tall grass and wildflowers.",
+"against": "kimi",
+"L": {
+"who": "kimi",
+"png": "6f78e8b22348e1f2.png"
+},
+"R": {
+"who": "ours",
+"png": "0d2b91a48cbdc3fc.png"
+}
+},
+"q114": {
+"request": "test-006fb213",
+"ask": "Paint a brown beaver, whole, alone with lots of white paper around it, its flat tail and crisp edges visible.",
+"against": "minimax",
+"L": {
+"who": "minimax",
+"png": "1c69a742b4d28d75.png"
+},
+"R": {
+"who": "ours",
+"png": "879997c776ccbbb7.png"
+}
+},
+"q115": {
+"request": "test-055d4bbb",
+"ask": "Paint a sloth hanging next to a strawberry, its arm curled around the fruit.",
+"against": "kimi",
+"L": {
+"who": "ours",
+"png": "36c629b4509a5687.png"
+},
+"R": {
+"who": "kimi",
+"png": "b8034d69314ed2e4.png"
+}
+},
+"q116": {
+"request": "test-239e8ab8",
+"ask": "Paint a dark brown stag beetle off-centre, its big antler jaws clear, using wet-on-wet washes.",
+"against": "minimax",
+"L": {
+"who": "ours",
+"png": "eff07e65ede3a048.png"
+},
+"R": {
+"who": "minimax",
+"png": "3576ca692ecb43d9.png"
+}
+},
+"q117": {
+"request": "test-1813228b",
+"ask": "Paint a teapot on a beach with dry-brush texture",
+"against": "kimi",
+"L": {
+"who": "kimi",
+"png": "8ae28ae89ca73fb1.png"
+},
+"R": {
+"who": "ours",
+"png": "2ad4cdc9acc2a34a.png"
+}
+},
+"q118": {
+"request": "test-92b0a248",
+"ask": "Paint a light brown rolling pin seen from the side, with its two sturdy wooden handles.",
+"against": "kimi",
+"L": {
+"who": "ours",
+"png": "24280f32398ec1b7.png"
+},
+"R": {
+"who": "kimi",
+"png": "272b015311c142e0.png"
+}
+},
+"q119": {
+"request": "test-8224c180",
+"ask": "Paint exactly three ravens on a snowy branch.",
+"against": "kimi",
+"L": {
+"who": "kimi",
+"png": "2c705f14553ca9b5.png"
+},
+"R": {
+"who": "ours",
+"png": "2740970d6967de0a.png"
+}
+},
+"q120": {
+"request": "test-06cfc087",
+"ask": "Paint a yellow bulldozer seen from the front, its wide blade filling the lower half, with dark treads visible on both sides and round headlights above the blade.",
+"against": "kimi",
+"L": {
+"who": "kimi",
+"png": "44ef9f4e8693d9b0.png"
+},
+"R": {
+"who": "ours",
+"png": "0fbde2dae2c31b01.png"
+}
+},
+"q121": {
+"request": "test-006fb213",
+"ask": "Paint a brown beaver, whole, alone with lots of white paper around it, its flat tail and crisp edges visible.",
+"against": "untrained",
+"L": {
+"who": "untrained",
+"png": "5baafc61f2b20337.png"
+},
+"R": {
+"who": "ours",
+"png": "879997c776ccbbb7.png"
+}
+},
+"q122": {
+"request": "test-d1eb3414",
+"ask": "Paint a nutcracker soldier standing on the left side of the paper, with a red coat and tall black hat, leaving the right side of the picture empty.",
+"against": "untrained",
+"L": {
+"who": "untrained",
+"png": "b44376f3b75f86ac.png"
+},
+"R": {
+"who": "ours",
+"png": "e77916e5368e513c.png"
+}
+},
+"q123": {
+"request": "test-21df3ea2",
+"ask": "Paint a weathered brown wooden signpost seen from slightly above, its post split at the top.",
+"against": "kimi",
+"L": {
+"who": "kimi",
+"png": "aff40a77cb7c6d4f.png"
+},
+"R": {
+"who": "ours",
+"png": "0fcd0ae1fdc5f433.png"
+}
+},
+"q124": {
+"request": "test-8415ae6f",
+"ask": "Paint a pale ghost floating between the fruit stalls of an empty night market.",
+"against": "untrained",
+"L": {
+"who": "ours",
+"png": "bd356281996a2e83.png"
+},
+"R": {
+"who": "untrained",
+"png": "55ef2f88e06de7c2.png"
+}
+},
+"q125": {
+"request": "test-efb89ce8",
+"ask": "Paint a spinning top reflected in still water.",
+"against": "untrained",
+"L": {
+"who": "ours",
+"png": "fab025442f2938c9.png"
+},
+"R": {
+"who": "untrained",
+"png": "b6b17d399dd3ca59.png"
+}
+},
+"q126": {
+"request": "test-055d4bbb",
+"ask": "Paint a sloth hanging next to a strawberry, its arm curled around the fruit.",
+"against": "untrained",
+"L": {
+"who": "ours",
+"png": "36c629b4509a5687.png"
+},
+"R": {
+"who": "untrained",
+"png": "cd5c3ff9119d90a6.png"
+}
+},
+"q127": {
+"request": "test-58140a70",
+"ask": "Paint a cream scroll at a three-quarter angle, its curled end loose, with a red wax seal.",
+"against": "untrained",
+"L": {
+"who": "ours",
+"png": "ed8d17213cee0001.png"
+},
+"R": {
+"who": "untrained",
+"png": "de9e65bc02ac5c12.png"
+}
+},
+"q128": {
+"request": "test-8224c180",
+"ask": "Paint exactly three ravens on a snowy branch.",
+"against": "untrained",
+"L": {
+"who": "ours",
+"png": "2740970d6967de0a.png"
+},
+"R": {
+"who": "untrained",
+"png": "c77c4590626da604.png"
+}
+},
+"q129": {
+"request": "test-6d3cfe5a",
+"ask": "Paint a gingerbread man just after rain with loose brushwork.",
+"against": "kimi",
+"L": {
+"who": "ours",
+"png": "da6a6a6d49dbc8dc.png"
+},
+"R": {
+"who": "kimi",
+"png": "839f9eb206f1930d.png"
+}
+},
+"q130": {
+"request": "test-498c9713",
+"ask": "Paint a red tractor standing in a green meadow with tall grass and a blue sky.",
+"against": "kimi",
+"L": {
+"who": "ours",
+"png": "ad1b9dc1158aea20.png"
+},
+"R": {
+"who": "kimi",
+"png": "157d8071b1e39b7a.png"
+}
+},
+"q131": {
+"request": "test-239e8ab8",
+"ask": "Paint a dark brown stag beetle off-centre, its big antler jaws clear, using wet-on-wet washes.",
+"against": "kimi",
+"L": {
+"who": "ours",
+"png": "eff07e65ede3a048.png"
+},
+"R": {
+"who": "kimi",
+"png": "e7886f201d9c87a0.png"
+}
+},
+"q132": {
+"request": "test-63db3ef8",
+"ask": "Paint a pinwheel leaning on a fountain.",
+"against": "kimi",
+"L": {
+"who": "kimi",
+"png": "f8fdad3c0135a5d7.png"
+},
+"R": {
+"who": "ours",
+"png": "b4f2ad3f28f4c053.png"
+}
+},
+"q133": {
+"request": "test-0b029798",
+"ask": "Paint a red toaster alone, off-centre, with its chrome lever half raised.",
+"against": "kimi",
+"L": {
+"who": "kimi",
+"png": "50d3b0fa7d65950e.png"
+},
+"R": {
+"who": "ours",
+"png": "27f25ccc459d10a1.png"
+}
+},
+"q134": {
+"request": "test-376381a9",
+"ask": "Paint a green meadow from the front with tall grass and wildflowers.",
+"against": "untrained",
+"L": {
+"who": "ours",
+"png": "0d2b91a48cbdc3fc.png"
+},
+"R": {
+"who": "untrained",
+"png": "57657885e8ad01b9.png"
+}
+},
+"q135": {
+"request": "test-9cc42015",
+"ask": "Paint four market stalls standing in a row at an outdoor market, each with a striped canopy, wooden tables, and fruits and vegetables displayed on top.",
+"against": "untrained",
+"L": {
+"who": "untrained",
+"png": "10610663ebf0778a.png"
+},
+"R": {
+"who": "ours",
+"png": "55ef887c551699c9.png"
+}
+},
+"q136": {
+"request": "test-e4aa04eb",
+"ask": "Paint a tall wooden signpost standing on a grassy hill with a big dark thundercloud towering above it, the cloud casting a gray shadow over the signpost.",
+"against": "untrained",
+"L": {
+"who": "untrained",
+"png": "bd08b140705562eb.png"
+},
+"R": {
+"who": "ours",
+"png": "1a38d5f4606809b1.png"
+}
+},
+"q137": {
+"request": "test-fccb6d7f",
+"ask": "Paint an opossum curled near a fern, resting among the fronds on the forest floor.",
+"against": "untrained",
+"L": {
+"who": "ours",
+"png": "f0f2781acaf88bed.png"
+},
+"R": {
+"who": "untrained",
+"png": "efdfda473af33a15.png"
+}
+},
+"q138": {
+"request": "test-2a22461c",
+"ask": "Paint a glass salt shaker standing on a large flat rock at the shore, with waves and gray cliffs behind it and wet sand around the base.",
+"against": "kimi",
+"L": {
+"who": "ours",
+"png": "148da808fd15bf61.png"
+},
+"R": {
+"who": "kimi",
+"png": "e09ef85ec244a566.png"
+}
+},
+"q139": {
+"request": "test-629f9c92",
+"ask": "Paint a metal whisk resting against a ripe papaya, cut open to show its black seeds, both on a plain surface. Use a limited palette of orange and grey only.",
+"against": "untrained",
+"L": {
+"who": "ours",
+"png": "811f7201c9f7e84f.png"
+},
+"R": {
+"who": "untrained",
+"png": "b2c78159a2e248d8.png"
+}
+},
+"q140": {
+"request": "test-01b1825a",
+"ask": "Paint a greenhouse under a stormy sky with dark clouds.",
+"against": "kimi",
+"L": {
+"who": "kimi",
+"png": "b6f69eb8c4fb01c1.png"
+},
+"R": {
+"who": "ours",
+"png": "40914397e4f0c5fc.png"
+}
+},
+"q141": {
+"request": "test-5878a660",
+"ask": "Paint a holly sprig with a gold wedding ring resting on one leaf, in green and red only.",
+"against": "kimi",
+"L": {
+"who": "ours",
+"png": "bd31e1db6a7801a9.png"
+},
+"R": {
+"who": "kimi",
+"png": "b6acffa2d56ec624.png"
+}
+},
+"q142": {
+"request": "test-2d55a9d7",
+"ask": "Paint a pink sushi roll at a three-quarter angle, white rice showing, in pink and white.",
+"against": "kimi",
+"L": {
+"who": "kimi",
+"png": "93f745125e0675f6.png"
+},
+"R": {
+"who": "ours",
+"png": "be6a418aeab53d77.png"
+}
+},
+"q143": {
+"request": "test-8e1cc9d4",
+"ask": "Paint mistletoe hanging from a snowy oak branch, its green leaves and white berries dusted with frost, above tall grass peeking through the snow below.",
+"against": "kimi",
+"L": {
+"who": "kimi",
+"png": "37853cc4fe55cf1e.png"
+},
+"R": {
+"who": "ours",
+"png": "5174cb59f2f3e36f.png"
+}
+},
+"q144": {
+"request": "test-08e091b2",
+"ask": "Paint a sea urchin resting on a wooden shelf beside a small window, its dark spines catching the soft morning light.",
+"against": "kimi",
+"L": {
+"who": "ours",
+"png": "4b4b33ffe909361a.png"
+},
+"R": {
+"who": "kimi",
+"png": "8f51730d8febce96.png"
+}
+},
+"q145": {
+"request": "test-4582a1e2",
+"ask": "Paint a barn owl perched on a grassy hill.",
+"against": "kimi",
+"L": {
+"who": "kimi",
+"png": "94222f75aa7bac09.png"
+},
+"R": {
+"who": "ours",
+"png": "ebff514d1253d5d8.png"
+}
+},
+"q146": {
+"request": "test-7438e553",
+"ask": "Paint a hoopoe with its crest raised proudly under a bright golden sky.",
+"against": "kimi",
+"L": {
+"who": "ours",
+"png": "cc8b18bcf65bc8d2.png"
+},
+"R": {
+"who": "kimi",
+"png": "783331512ee7c480.png"
+}
+},
+"q147": {
+"request": "test-6d241846",
+"ask": "Paint a large submarine rising close in the foreground, its hull dark and wet, with a second smaller submarine far away on the horizon beneath a pale sky.",
+"against": "minimax",
+"L": {
+"who": "minimax",
+"png": "693196ae5f89a1c4.png"
+},
+"R": {
+"who": "ours",
+"png": "f58e6e85d22233cf.png"
+}
+},
+"q148": {
+"request": "test-ec290a87",
+"ask": "Paint a delicate silver brooch shaped like a small bird, resting beside a single red poppy on a pale surface, both with soft ink outlines and gentle watercolor washes.",
+"against": "untrained",
+"L": {
+"who": "ours",
+"png": "8e7ae625f613d22d.png"
+},
+"R": {
+"who": "untrained",
+"png": "0e8a1c209c9ea4c9.png"
+}
+},
+"q149": {
+"request": "test-44f5d9f5",
+"ask": "Paint exactly three lemurs with soft ink outlines.",
+"against": "kimi",
+"L": {
+"who": "kimi",
+"png": "4bb274aae50c9772.png"
+},
+"R": {
+"who": "ours",
+"png": "5f07fff9de4cc359.png"
+}
+},
+"q150": {
+"request": "test-7438e553",
+"ask": "Paint a hoopoe with its crest raised proudly under a bright golden sky.",
+"against": "untrained",
+"L": {
+"who": "ours",
+"png": "cc8b18bcf65bc8d2.png"
+},
+"R": {
+"who": "untrained",
+"png": "44683eab2f5432f4.png"
+}
+},
+"q151": {
+"request": "test-1bfdf9f7",
+"ask": "Paint a black piano standing alone on a cobbled street at dusk.",
+"against": "untrained",
+"L": {
+"who": "ours",
+"png": "9f994333db60494b.png"
+},
+"R": {
+"who": "untrained",
+"png": "1558f1732e50f2fd.png"
+}
+},
+"q152": {
+"request": "test-32ffb2e6",
+"ask": "Paint a mango leaning on a pair of cherries, with crisp edges and soft shadows.",
+"against": "minimax",
+"L": {
+"who": "ours",
+"png": "441795ec414a3156.png"
+},
+"R": {
+"who": "minimax",
+"png": "5f18f949665ee0a4.png"
+}
+},
+"q153": {
+"request": "test-06cfc087",
+"ask": "Paint a yellow bulldozer seen from the front, its wide blade filling the lower half, with dark treads visible on both sides and round headlights above the blade.",
+"against": "untrained",
+"L": {
+"who": "untrained",
+"png": "95e6647a0f35909e.png"
+},
+"R": {
+"who": "ours",
+"png": "0fbde2dae2c31b01.png"
+}
+},
+"q154": {
+"request": "test-811b0e5c",
+"ask": "Paint a pair of red cherries at a three-quarter angle, stems and highlights telling, in pale, delicate washes.",
+"against": "untrained",
+"L": {
+"who": "untrained",
+"png": "622462c37385842d.png"
+},
+"R": {
+"who": "ours",
+"png": "ff83cdd70e6e4fc1.png"
+}
+},
+"q155": {
+"request": "test-5fcdeb78",
+"ask": "Paint an armadillo standing in front of a canyon.",
+"against": "untrained",
+"L": {
+"who": "ours",
+"png": "50746c42df91c0d4.png"
+},
+"R": {
+"who": "untrained",
+"png": "d3ce93ed9074fb4d.png"
+}
+},
+"q156": {
+"request": "test-b2364200",
+"ask": "Paint a sandcastle on the beach with a raven standing beside it, using wet-on-wet washes for the sky.",
+"against": "untrained",
+"L": {
+"who": "ours",
+"png": "ed3a6a64ab07d1aa.png"
+},
+"R": {
+"who": "untrained",
+"png": "c34e86784599fc58.png"
+}
+},
+"q157": {
+"request": "test-d02c3c76",
+"ask": "Paint a ship's wheel in bold, warm golden colours, standing tall against a bright, clear sky with strong sunlight and calm seas, giving it a proud, confident feeling.",
+"against": "untrained",
+"L": {
+"who": "ours",
+"png": "8d97c77e7549585f.png"
+},
+"R": {
+"who": "untrained",
+"png": "67a0a059523e8f46.png"
+}
+},
+"q158": {
+"request": "test-bd630311",
+"ask": "Paint an ant sitting on top of a strawberry, with soft wet-on-wet washes in the background.",
+"against": "untrained",
+"L": {
+"who": "ours",
+"png": "fbda73110dc72215.png"
+},
+"R": {
+"who": "untrained",
+"png": "2349ac454070baf6.png"
+}
+},
+"q159": {
+"request": "test-5878a660",
+"ask": "Paint a holly sprig with a gold wedding ring resting on one leaf, in green and red only.",
+"against": "untrained",
+"L": {
+"who": "ours",
+"png": "bd31e1db6a7801a9.png"
+},
+"R": {
+"who": "untrained",
+"png": "1a7ae066e1c08af3.png"
+}
+},
+"q160": {
+"request": "test-6d3cfe5a",
+"ask": "Paint a gingerbread man just after rain with loose brushwork.",
+"against": "untrained",
+"L": {
+"who": "untrained",
+"png": "7770049b661f8047.png"
+},
+"R": {
+"who": "ours",
+"png": "da6a6a6d49dbc8dc.png"
+}
+}
+}

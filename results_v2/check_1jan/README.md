@@ -1,0 +1,9 @@
+# Why the best update is different for every subject (1 January 2027, updates 50 to 125)
+
+Asked by the owner after ranking 13 requests (try 1 of each update, labels visible). No Fireworks or Nexus call was made. Scripts beside this file, as run; they read a scratch copy of the long run's files.
+
+- **Owner's ranking:** first places (ties split) 50: 5, 75: 4, 100: 3, 125: 1, 25: 0. Pairwise 75 against 50: 6 to 6.
+- **Mostly luck of the try:** by DeepSeek, two tries of one subject name the same winner in 52% of cases for 125 against 100, 62% for 100 against 50. CLIP-L distance (13 requests): 0.119 between two tries of the same update, 0.122 to 0.134 between updates.
+- **A real drift beside it:** on plain paper the subject shrinks. Share of the sheet clearly painted, updates 50 / 75 / 100 / 125: kingfisher 13.5 / 9.1 / 5.7 / 5.9, weather vane 7.7 / 6.8 / 5.7 / 5.3, anteater 19.4 / 15.7 / 15.3 / 15.0. Cheese, asked to fill the sheet, does not. Mean brightness is level (201, 207, 203, 204): no general darkening. Programs went from 5,415 to 3,725 tokens over the same updates. Cause not tested.
+- **The judges against the owner's round-three votes**, 56 pairs with stored answers and no tie: DeepSeek 58.9% (44 to 72), Kimi 55.4% (40 to 69), GLM 53.6% (40 to 67). Few pairs, but the 90% wins over the untrained model are the judges' view, not the owner's.
+- **A small model of the owner's taste** (ridge on the difference of CLIP-L picture embeddings, free, local): 68.1% on unseen requests over 452 pairs, DeepSeek 67.6% on the same, both with equal weight 70.4% (66.0 to 74.7). Learned on rounds 1 and 2 only and tested on all 127 decided votes of round 3: 72.4% (66.1 to 78.4); always choosing the trained painting would give 68.5% there. EXPLORATORY: settings were chosen after looking. Needs a fresh vote before it may be a reward.

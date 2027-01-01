@@ -192,3 +192,8 @@ opened. results_v2/long/tries-not-counted.jsonl.gz holds the tries of updates th
 - **The taste model did NOT pass:** 56.7% (49.4 to 63.9) of 187 decided pairs, 65% was needed. It may not be a reward. Its 72% on round 3 came partly from telling trained from untrained, which is easier. Learned again with round 4 included it reaches 64.7% on unseen requests of round 4 (exploratory).
 - What the chosen paintings have in common (`check_1jan/why4.py`, exploratory): a longer program in 61.5% (52.2 to 70.3) of decided pairs, but not once update 50 is left out (51.6%). Painted share, brightness, contrast, colour and fine detail: nothing clear. Update 50 writes the longest programs (5,382 tokens; 75: 3,766; 100: 4,002; 150: 4,914).
 - So the shrinking subjects noted on 1 January are real but do not explain the votes by themselves.
+
+## 1 January 2027: the final test
+
+- The owner ended training. Plan written first ([FINAL_TEST_PLAN.md](FINAL_TEST_PLAN.md)), then the 100 test subjects were opened once. 900 replies, none missing. Fireworks books unchanged at $0.002784; Nexus January $11.89.
+- The owner's blind vote, 160 pairs, 19 ties: update 50 against the untrained model 80.6% (73.1 to 88.1), against Kimi K3.1 Pro 63.2% (51.8 to 75.4), against MiniMax M4 60.9% (41.3 to 78.3, 23 pairs, not decided). [REPORT.md](REPORT.md) has the rest.

@@ -20,6 +20,8 @@ A LoRA adapter (rank 32, alpha 32) that teaches Inkling 2 Small to paint. The mo
 
 *Sixty things that appear in no list of this project, asked for as "Paint a …". The first of eight tries at each, not picked. Green: an image model that took no part in training named it. Red: it did not.*
 
+> **This is version 1.** A version 2, trained afresh from the same base model to paint with JavaScript and p5.brush, is described in the [project's repository](https://github.com/ishaangupta-YB/inkling-mini-paint/blob/main/results_v2/REPORT.md). In a blind vote by one person on 100 new subjects it was preferred over the untrained model in 80.6% of pairs (73.1 to 88.1). The two versions have not been compared with each other, and the files here are version 1 only.
+
 ## Results
 
 "Recognised" means that SigLIP2-base, which was never used in training, picks the right name for the painting from a list of several hundred. Brackets are 95% intervals, drawn over things.

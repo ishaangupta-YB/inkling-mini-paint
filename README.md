@@ -12,7 +12,9 @@ About the blog [Training Inkling 2 small to generate multimedia poem cards](http
 
 ![First try at each of the 34 test things](results/pictures/final-test-first-try.png)
 
-**Version 2 (1 January 2027): trained, final test still to come.** The same base model now paints by writing JavaScript with [p5.brush](https://github.com/acamposuribe/p5.brush), for objects, scenes and pairs of things. Training has ended. In a blind vote by the project owner (240 pairs), update 50 came first: it won 62.5% of its pairs, and 100 further updates brought no gain. [The log](results_v2/LOG.md), [the plan](plan_v2/PLAN.md). Its weights are not published yet; the Hugging Face repository above holds version 1.
+**Version 2 (1 January 2027): preferred over the untrained model in 80.6% of blind pairs, and over Kimi K3.1 Pro in 63.2%.** It paints by writing JavaScript with [p5.brush](https://github.com/acamposuribe/p5.brush): objects, scenes and pairs of things. Tested on 100 subjects it had never seen; one voter, the project owner. Against MiniMax M4 the vote is not decided. [Read the report](results_v2/REPORT.md), [the log](results_v2/LOG.md), [the plan](plan_v2/PLAN.md). Its weights are not on Hugging Face yet; the repository linked above holds version 1.
+
+![Untrained above, version 2 below](results_v2/pictures/final-vs-untrained.jpg)
 
 ## Read in this order
 

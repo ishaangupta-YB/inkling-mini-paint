@@ -165,3 +165,9 @@ By eye: darker and more purple (music box, spider, camera, starfish, turtle), ba
 Stopped with SIGTERM during update 152, session closed, books unchanged at $0.002784. Last save: update 150. Lasting models at $0:
 inkling2-watercolor-v2-u050, -u100, -u150.
 Proposed: a blind vote by the owner, update 100 against 150, to pick the version and to see which judge shares the owner's eye.
+
+Correction (1 Jan 17:40 UTC): "darker" above was my eye on 20 pictures and does not hold. Over all painted dev tries the mean brightness is
+191, 198, 194, 195, 192 (updates 50, 75, 100, 125, 150); 150 against 100: -0.7 +- 3.3, darker in 20 of 40 requests.
+The vote proposed above is not built here: the other session (branch claude/gracious-pasteur-ox6lzu) reports the owner agreed there to a
+blind vote on updates 50, 75, 100 and 150, and is building it. Its notes of 1 January (results_v2/check_1jan on that branch) also say that
+DeepSeek and Kimi agree with the owner's round-three votes only 59% and 55% of the time (56 pairs).

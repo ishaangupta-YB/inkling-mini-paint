@@ -4,7 +4,7 @@ How a language model learned to paint watercolors, explained from zero, and a te
 
 About the blog [Training Inkling 2 small to generate multimedia poem cards](https://huggingface.co/spaces/xikron/inkling-2-small-multimedia).
 
-**The trained model is on Hugging Face: [ig12/inkling2-small-watercolor](https://huggingface.co/ig12/inkling2-small-watercolor).** It has the LoRA weights (8.3 GB), the model card and the test results. The weights are not kept in this git repository. They need converting before standard PEFT can load them.
+**The trained models are on Hugging Face: [version 2](https://huggingface.co/ig12/inkling2-small-watercolor-v2), the newest, and [version 1](https://huggingface.co/ig12/inkling2-small-watercolor).** Each has its LoRA weights (8.3 GB) and a model card. The weights are not kept in this git repository. Expect to convert them before standard PEFT can load them: version 1 does not load as it is, and version 2 is exported the same way.
 
 ![Eight tries at a backpack](figures/one_group.png)
 
@@ -12,7 +12,7 @@ About the blog [Training Inkling 2 small to generate multimedia poem cards](http
 
 ![First try at each of the 34 test things](results/pictures/final-test-first-try.png)
 
-**Version 2 (1 January 2027): preferred over the untrained model in 80.6% of blind pairs, and over Kimi K3.1 Pro in 63.2%.** It paints by writing JavaScript with [p5.brush](https://github.com/acamposuribe/p5.brush): objects, scenes and pairs of things. Tested on 100 subjects it had never seen; one voter, the project owner. Against MiniMax M4 the vote is not decided. [Read the report](results_v2/REPORT.md), [the log](results_v2/LOG.md), [the plan](plan_v2/PLAN.md). Its weights are not on Hugging Face yet; the repository linked above holds version 1.
+**Version 2 (1 January 2027): preferred over the untrained model in 80.6% of blind pairs, and over Kimi K3.1 Pro in 63.2%.** It paints by writing JavaScript with [p5.brush](https://github.com/acamposuribe/p5.brush): objects, scenes and pairs of things. Tested on 100 subjects it had never seen; one voter, the project owner. Against MiniMax M4 the vote is not decided. [Read the report](results_v2/REPORT.md), [the log](results_v2/LOG.md), [the plan](plan_v2/PLAN.md). Its weights are on [Hugging Face](https://huggingface.co/ig12/inkling2-small-watercolor-v2).
 
 ![Untrained above, version 2 below](results_v2/pictures/final-vs-untrained.jpg)
 

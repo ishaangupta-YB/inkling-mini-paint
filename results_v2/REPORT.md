@@ -62,5 +62,5 @@ Fireworks training and sampling: free tier; the books show $0.0028 in all, from 
 ## Where things are
 
 - Every vote, key, score and raw reply: this folder; [LOG.md](LOG.md) tells the story in order.
-- The model: `inkling2-watercolor-v2-u050` on the owner's Fireworks account.
+- The model: [ig12/inkling2-small-watercolor-v2](https://huggingface.co/ig12/inkling2-small-watercolor-v2) on Hugging Face, and `inkling2-watercolor-v2-u050` on the owner's Fireworks account.
 - Work the final numbers out again: `python v2/final_test.py --read results_v2/final/votes.json`.

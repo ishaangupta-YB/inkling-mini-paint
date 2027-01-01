@@ -41,6 +41,7 @@ shutil.copy(ROOT / "third_party/halo/APACHE-2.0.txt", OUT / "third_party_license
 text = {p: p.read_text() for p in OUT.rglob("*") if p.is_file() and p.suffix not in (".png", ".jpg")}
 bad = re.compile(r"ishaan|8tlt62|\b(?:run|ts)-[0-9a-f]{20,}|/home/|/tmp/|/root/|claude\.ai|session_0|anthropic|fw_[A-Za-z0-9]{8,}|hf_[A-Za-z0-9]{20,}|gh[pousr]_\w{20,}|[\w.]+@(?!whitecircle)[\w-]+\.(?:com|ai|org)|weights_in_this_repo", re.I)
 for p, t in text.items():
+    t = t.replace("https://github.com/ishaangupta-YB/inkling-mini-paint", "")  # the project's public address may be named
     for m in bad.finditer(t):
         raise SystemExit(f"PRIVATE? {p.relative_to(OUT)}: {t[max(0, m.start() - 40):m.end() + 40]!r}")
 readme = text[OUT / "README.md"]

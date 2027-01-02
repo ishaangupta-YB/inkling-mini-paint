@@ -1,6 +1,6 @@
 # A wider test of the finished model
 
-28 and 29 December 2026. Rules and word list were committed before sampling (`99e5c57`). Run: [`replicate/s8_stress.py`](../replicate/s8_stress.py). Raw tries: `runs/stress/`. Fireworks' books afterwards: **$0**.
+28 and 29 December 2026. Rules and word list were committed before sampling (`6705964`). Run: [`replicate/s8_stress.py`](../replicate/s8_stress.py). Raw tries: `runs/stress/`. Fireworks' books afterwards: **$0**.
 
 Model: RL run 2, update 100. "Recognised" = SigLIP2-base (the blog's examiner) names the thing. The second opinion is SigLIP2-large. Neither was used in training. Brackets: 95% interval, drawn over things.
 
